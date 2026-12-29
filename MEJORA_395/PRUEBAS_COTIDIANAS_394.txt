@@ -1,0 +1,6 @@
+OK economicas_sencillas 11 combinaciones con ingredientes y restricciones existentes
+OK tradicionales 11 combinaciones con ingredientes y restricciones existentes
+OK cantidades domésticas
+OK sin cambios con semilla fija: alimentos
+OK sin cambios con semilla fija: ayuno
+OK sin cambios con semilla fija: keto

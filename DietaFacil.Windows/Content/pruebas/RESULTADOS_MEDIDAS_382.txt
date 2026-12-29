@@ -1,0 +1,85 @@
+rapidas [
+  {
+    nombre: 'Batido de leche, avena y fresas',
+    cantidades: [
+      '≈ 1 ½ vasos de leche semidesnatada (275 ml)',
+      '≈ 9 ½ cucharadas soperas de avena (95 g · seca)',
+      '≈ 1 ½ puñados grandes de fresas (150 g)'
+    ]
+  },
+  {
+    nombre: 'Burrito de ternera y pimientos',
+    cantidades: [
+      'Tortilla de trigo: 65 g',
+      '≈ ½ bandeja de 400 g de carne picada de ternera (170 g)',
+      '≈ 1 pimiento de tamaño mediano (120 g)',
+      '≈ ½ cebolla de tamaño mediano (50 g)',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  },
+  {
+    nombre: 'Yogur con kiwi y cereales',
+    cantidades: [
+      'Yogur natural: 150 g',
+      '1 kiwi (90 g)',
+      '≈ 1 vaso de copos de maíz sin azúcares añadidos (30 g)'
+    ]
+  },
+  {
+    nombre: 'Pavo con arroz y zanahoria',
+    cantidades: [
+      'Filete de pavo: 150 g',
+      '≈ ½ vaso de arroz en seco (75 g · seco)',
+      '≈ 1 ½ zanahoria de tamaño mediano (120 g)',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  }
+]
+tradicionales [
+  {
+    nombre: 'Bocadillo de lomo a la plancha',
+    cantidades: [
+      '≈ 3 rebanadas de pan (110 g)',
+      '≈ 1 filete fino de lomo de cerdo (90 g)',
+      '≈ ½ tomate de tamaño mediano (60 g)',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  },
+  {
+    nombre: 'Garbanzos con espinacas',
+    cantidades: [
+      '≈ 1 ¼ vasos de garbanzos cocidos (210 g)',
+      '≈ 2 ½ puñados de espinacas (150 g)',
+      '≈ 2 ½ rebanadas de pan (90 g)',
+      'Ajo: 5 g',
+      '≈ 1 cucharadita rasa de pimentón (2 g)',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  },
+  {
+    nombre: 'Bocadillo de sardinas',
+    cantidades: [
+      '≈ 1 rebanada de pan (40 g)',
+      'Sardinas en aceite: 70 g · escurridas',
+      '≈ ½ tomate de tamaño mediano (80 g)'
+    ]
+  },
+  {
+    nombre: 'Arroz con verduras de la huerta',
+    cantidades: [
+      '≈ ⅔ vaso de arroz en seco (100 g · seco)',
+      'Judías verdes: 80 g',
+      'Alcachofas: 100 g',
+      '≈ ½ pimiento de tamaño mediano (80 g)',
+      '≈ ½ tomate de tamaño mediano (80 g)',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  }
+]
+{
+  "items": 978,
+  "converted": 712,
+  "adjusted": 1028,
+  "meals": 40,
+  "alternatives": 5
+}

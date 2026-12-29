@@ -1,0 +1,136 @@
+--- a/DietaFacil.Windows/Content/motor_29.js
++++ b/DietaFacil.Windows/Content/motor_29.js
+@@ -516,28 +516,17 @@
+  'tomato_crushed':['vaso de tomate triturado',200]});
+ function dfHomeQuantity(id,grams){
+  const hit=DF_EVERYDAY_UNITS[id];if(!hit||!Number.isFinite(grams)||grams<=0)return '';
+- const ratio=grams/hit[1];
+- const nice=(Math.round(ratio*4)/4);
+- if(nice<.25)return 'menos de ¼ de '+hit[0];
+- let number=nice===.25?'¼':nice===.5?'½':nice===.75?'¾':String(nice).replace('.',',');
+- let descriptor=hit[0];if(nice>1){
+-   if(id==='egg')descriptor='huevos medianos';
+-   else if(id==='potato')descriptor='patatas medianas';
+-   else if(id==='banana')descriptor='plátanos medianos';
+-   else if(id==='apple')descriptor='manzanas medianas';
+-   else if(id==='kiwi')descriptor='kiwis medianos';
+-   else if(id==='pear')descriptor='peras medianas';
+-   else if(id==='yogurt_plain'||id==='yogurt')descriptor='yogures naturales';
+-   else if(id==='walnuts')descriptor='nueces';
+-   else if(id==='olive_oil')descriptor='cucharadas de aceite';
+-   else if(id==='oats_dry')descriptor='cucharadas soperas de avena';
+-   else if(id==='tuna_water')descriptor='latas de atún escurridas';
+-   else if(id==='whole_wheat_bread')descriptor='rebanadas de pan integral';
+-   else if(id==='rice_raw'||id==='rice_dry')descriptor='vasos de arroz en seco';
+- }
+- return '≈ '+number+' '+descriptor;
+-}
+-
++ const [label,base]=hit;
++ const ratio=grams/base;
++ const values=[.25,1/3,.5,2/3,.75,1,1.25,1.5,1.75,2,2.5,3,3.5,4,4.5,5,6,7,8,9,10];
++ const choices=id==='egg'?[1,2,3,4,5,6,7,8,9,10]:values;
++ const v=choices.reduce((a,b)=>Math.abs(b-ratio)<Math.abs(a-ratio)?b:a);
++ if(Math.abs(v*base-grams)>grams*.15)return '';
++ const plural=label.replace(/^huevo mediano$/,'huevos medianos').replace(/^filete mediano/,'filetes medianos').replace(/^filete fino/,'filetes finos').replace(/^lomo mediano/,'lomos medianos').replace(/^lata de atún escurrida/,'latas de atún escurridas').replace(/^vaso/,'vasos').replace(/^cucharada sopera/,'cucharadas soperas').replace(/^cucharada de/,'cucharadas de').replace(/^patata mediana/,'patatas medianas').replace(/^boniato mediano/,'boniatos medianos').replace(/^yogur natural/,'yogures naturales').replace(/^tarrina/,'tarrinas').replace(/^plátano mediano/,'plátanos medianos').replace(/^manzana mediana/,'manzanas medianas').replace(/^kiwi mediano/,'kiwis medianos').replace(/^pera mediana/,'peras medianas').replace(/^nuez$/,'nueces').replace(/^rebanada/,'rebanadas').replace(/^puñado grande/,'puñados grandes').replace(/^puñado/,'puñados').replace(/^calabacín mediano/,'calabacines medianos').replace(/^tomate mediano/,'tomates medianos').replace(/^zanahoria mediana/,'zanahorias medianas').replace(/^pimiento mediano/,'pimientos medianos');
++ return '≈ '+dfFraction(v)+' '+(v>1?plural:label);
++}
++function dfFraction(v){const whole=Math.floor(v),f=v-whole;const fractions=[[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾']];const match=fractions.find(([a])=>Math.abs(a-f)<1e-7);return match?(whole?whole+' ':'')+match[1]:String(round(v)).replace('.',',');}
++function dfFoodState(id,name){const n=String(name).toLowerCase();if(/escurrid/.test(n)||id==='tuna_water')return 'escurrido';if(/_dry$|_raw$/.test(id)&&/arroz|pasta|avena|espagueti|fideo/.test(n))return 'seco';if(/_raw$/.test(id)||/crud[oa]/.test(n))return 'crudo';if(/_cooked$/.test(id)||/cocid[oa]/.test(n))return 'cocido';return '';}
+ 
+ const isRecipesPlan=()=>state.mode==='recipes'||state.mode==='fasting'&&state.fastBase==='recipes';
+ const state={profile:{age:'35',sex:'f',weight:'70',height:'168',activity:'1.55',goal:'1',meals:'3',diet:'normal',exclude:[]},mode:'recipes',fastBase:'recipes',collection:'economica',target:1650,planDays:7,generation:0,supplements:JSON.parse(JSON.stringify(SUP_BASE)),suppArrangement:'extra'};
+@@ -593,7 +582,7 @@
+ function outputFood(m){
+  const ingredients=m.items.map(it=>{const f=FOODMAP.get(it.id);if(!f)throw Error('Alimento inexistente: '+it.id);return {id:it.id,nombre:f.nombre,gramos:round(it.g),estado:f.estado||'',unidad:'g'};});
+  const metric=ingredients.reduce((out,it)=>add(out,foodMetrics(FOODMAP.get(it.id),it.gramos)),zero());
+- const household=ingredients.map(it=>{const h=dfHomeQuantity(it.id,it.gramos);const exact=it.gramos+' g'+(it.estado?' · '+it.estado:'');if(h)return h+' ('+exact+') · '+it.nombre;return masterHomeQuantity({name:it.nombre,original:it.estado,unit:'g'},it.gramos);});
++ const household=ingredients.map(it=>{const h=dfHomeQuantity(it.id,it.gramos);const state=dfFoodState(it.id,it.nombre);const exact=String(it.gramos).replace('.',',')+' g'+(state?' · '+state:'');if(h)return h+' ('+exact+')';return masterHomeQuantity({name:it.nombre,original:state,unit:'g'},it.gramos);});
+  return {id:'food:'+m.items.map(it=>it.id+'-'+it.g).join('_'),slot:m.slot,toma:HOUSE_LABELS[m.slot],nombre:m.name||ingredients.map(x=>x.nombre.replace(/ (cruda|cocida|natural)$/i,'')).join(' + '),
+   ingredientes:ingredients,medidasCaseras:household,cantidades:household,pasos:m.steps||[],macros:{kcal:round(metric.kcal),proteinas:round(metric.p),hidratos:round(metric.c),grasas:round(metric.f)},
+   comprobacion:'Composición por alimento del catálogo original 2.9; los alérgenos y las trazas no están certificados.', restriccionVerificada:true};
+@@ -766,7 +755,7 @@
+ // 3.8.2: presentation only. The numeric ingredient amounts and macros are unchanged.
+ function masterHomeQuantity(i,amount){
+  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+- const name=String(i.name||''), n=norm(name), original=String(i.original||''), o=norm(original);
++ const name=String(i.name||'').replace(/\s*\(English walnuts\)|\s*\(Nuts, almonds; sin preparación especificada\)/gi,''), n=norm(name), original=String(i.original||''), o=norm(original);
+  const num=v=>String(round(v)).replace('.',',');
+  const isUnit=/^unidad(?:es)?$/.test(i.originalUnit||'');
+  const liquid=i.originalUnit==='ml'||i.unit==='ml';
+@@ -791,7 +780,15 @@
+   if(/vinagre/.test(n))h=home(15,'cucharada sopera de '+label,'cucharadas soperas de '+label,.5,.18)||home(5,'cucharadita de '+label,'cucharaditas de '+label,.5,.18);
+   else if(/cafe/.test(n))h=home(100,'taza pequeña de café','tazas pequeñas de café',.25,.18);
+   else h=home(200,'vaso de '+label,'vasos de '+label,.25,.16);
+- }else if(/^aceite(?:$| de )/.test(n))h=home(10,'cucharada rasa de '+label,'cucharadas rasas de '+label,.5,.15);
++ }else if(/^claras?( de huevo)?$/.test(n))h=home(220,'vaso de claras','vasos de claras');
++ else if(/^huevos?( enteros?)?$/.test(n))h=home(55,'huevo mediano','huevos medianos',1,.15);
++ else if(/^(mantequilla|maicena|harina( de trigo)?|azucar)$/.test(n))h=home(5,'cucharadita de '+label,'cucharaditas de '+label,.5,.18);
++ else if(/^(queso fresco|requeson|queso quark|queso manchego)$/.test(n))h=home(30,'porción de '+label,'porciones de '+label,.5,.15);
++ else if(/^(sardinas|atun|caballa) en (aceite|conserva)/.test(n)&&/escurrid/.test(o))h=home(55,'lata pequeña escurrida de '+label,'latas pequeñas escurridas de '+label,.5,.15);
++ else if(/^(espaguetis|macarrones|pasta|fideos)( secos?)?$/.test(n)&&/sec[oa]/.test(o+' '+n))h=home(90,'vaso de '+label.replace(/ secos?$/,'')+' en seco','vasos de '+label.replace(/ secos?$/,'')+' en seco');
++ else if(/^(almendras|nueces)( |$)/.test(n))h=home(25,'puñado pequeño de '+label,'puñados pequeños de '+label,.25,.18);
++ else if(/^(calabaza|coliflor|acelgas|judias verdes|champi[nñ]ones)$/.test(n))h=home(120,'puñado grande de '+label,'puñados grandes de '+label,.5,.18);
++ else if(/^aceite(?:$| de )/.test(n))h=home(10,'cucharada rasa de '+label,'cucharadas rasas de '+label,.5,.15)||home(5,'cucharadita de '+label,'cucharaditas de '+label,.5,.15);
+  else if(/^(arroz|arroz seco|cuscus|lentejas|garbanzos)$/.test(n)&&(/sec[oa]/.test(o)||n==='arroz seco'))h=home(160,'vaso de '+label.replace(/ seco$/,'')+' en seco','vasos de '+label.replace(/ seco$/,'')+' en seco');
+  else if(/^(macarrones|pasta|fideos|fideos para fideua)$/.test(n)&&/sec[oa]/.test(o))h=home(90,'vaso de '+label+' en seco','vasos de '+label+' en seco');
+  else if(/^galletas de avena$/.test(n))h=home(15,'galleta de avena de tamaño medio','galletas de avena de tamaño medio',1,.20);
+@@ -824,6 +821,11 @@
+  }else if(/^(nueces|almendras|almendras crudas)$/.test(n))h=home(25,'puñado pequeño de '+label,'puñados pequeños de '+label,.5,.20);
+  else if(/^(miel|mermelada|mayonesa comercial|crema de cacahuete.*)$/.test(n))h=home(15,'cucharada de '+label,'cucharadas de '+label,.5,.18)||home(5,'cucharadita de '+label,'cucharaditas de '+label,.5,.18);
+  else if(/^(canela|pimenton|cacao puro)$/.test(n))h=home(2.5,'cucharadita rasa de '+label,'cucharaditas rasas de '+label,.5,.20);
++ else if(/^(pollo|pavo|ternera|cerdo|salmon|merluza|bacalao)( |$)/.test(n))h=home(150,'ración de '+label,'raciones de '+label,.5,.15);
++ else if(/^yogur griego$/.test(n))h=home(125,'yogur griego','yogures griegos',.5,.15);
++ else if(/^queso (cheddar|feta|parmesano|de cabra|crema)/.test(n)||/^mozzarella/.test(n))h=home(30,'porción de '+label,'porciones de '+label,.5,.15);
++ else if(/^pechuga de (pollo|pavo)( |$)/.test(n))h=home(120,'filete mediano de '+label,'filetes medianos de '+label,.5,.15);
++ else if(/^aguacate$/.test(n))h=home(140,'aguacate mediano (parte comestible)','aguacates medianos (parte comestible)',.5,.15);
+  // No forced household equivalence where size, packing or density is unknown.
+  return h||`${cap(label)}: ${exact}`;
+ }
+@@ -1036,21 +1038,32 @@
+ 
+ 
+ function homeKeto(name,grams){
+- const n=String(name||'').toLocaleLowerCase('es'),g=Number(grams),approximately=x=>`≈ ${x} (${round(g)} g)`;
++ const n=String(name||'').toLowerCase();const g=Number(grams);
+  if(!(g>0))return name+': '+grams+' g';
+- if(/clara/.test(n))return approximately((g/220).toLocaleString('es-ES',{maximumFractionDigits:2})+' vasos de claras');
+- if(/huevo/.test(n))return approximately((g/55).toLocaleString('es-ES',{maximumFractionDigits:1})+' huevos medianos sin cáscara');
+- if(/aceite/.test(n))return approximately((g/10).toLocaleString('es-ES',{maximumFractionDigits:1})+' cucharadas soperas de aceite');
+- if(/semilla|almendra|nuez|avellana|cacahuete/.test(n))return approximately((g/25).toLocaleString('es-ES',{maximumFractionDigits:1})+' puñados pequeños de '+name.toLowerCase());
+- if(/leche|nata/.test(n))return approximately((g/200).toLocaleString('es-ES',{maximumFractionDigits:1})+' vasos de '+name.toLowerCase());
+- if(/yogur/.test(n))return approximately((g/125).toLocaleString('es-ES',{maximumFractionDigits:1})+' yogures individuales');
+- if(/pollo|pavo|salmón|merluza|bacalao|ternera|cerdo|pescado/.test(n))return approximately((g/150).toLocaleString('es-ES',{maximumFractionDigits:1})+' filetes medianos de '+name.toLowerCase());
+- if(/espinaca|rúcula|lechuga/.test(n))return approximately((g/30).toLocaleString('es-ES',{maximumFractionDigits:1})+' puñados de '+name.toLowerCase());
+- if(/tomate/.test(n))return approximately((g/120).toLocaleString('es-ES',{maximumFractionDigits:1})+' tomates medianos');
+- if(/aguacate/.test(n))return approximately((g/140).toLocaleString('es-ES',{maximumFractionDigits:1})+' aguacates medianos (parte comestible)');
+- if(/queso fresco batido/.test(n))return approximately((g/500).toLocaleString('es-ES',{maximumFractionDigits:2})+' tarrinas de 500 g de '+name.toLowerCase());
+- if(/queso|feta/.test(n))return approximately((g/30).toLocaleString('es-ES',{maximumFractionDigits:1})+' porciones de queso');
+- return masterHomeQuantity({name,unit:'g'},g);
++ const state=/escurrid/.test(n)?'escurrido':/crud[oa]/.test(n)?'crudo':/huevo duro/.test(n)?'cocido':'';
++ let clean=name;
++ if(/^huevo entero sin cascara|^huevo duro/.test(n.normalize('NFD').replace(/[\u0300-\u036f]/g,'')))clean='Huevo entero';
++ else if(/^aguacate/.test(n))clean='Aguacate';
++ else if(/^yogur natural/.test(n))clean='Yogur natural';
++ else if(/^yogur griego/.test(n))clean='Yogur griego';
++ else if(/^mantequilla/.test(n))clean='Mantequilla';
++ else if(/^almendra/.test(n))clean='Almendras';
++ else if(/^nuez natural/.test(n))clean='Nueces';
++ else if(/^tomate rojo/.test(n))clean='Tomate';
++ else if(/^champiñón blanco/.test(n))clean='Champiñones';
++ else if(/^fresa fresca/.test(n))clean='Fresas';
++ else if(/^espinacas frescas/.test(n))clean='Espinacas';
++ else if(/^lechuga romana/.test(n))clean='Lechuga';
++ else if(/^calabacín con piel/.test(n))clean='Calabacín';
++ else if(/^brócoli crudo/.test(n))clean='Brócoli';
++ else if(/^coliflor cruda/.test(n))clean='Coliflor';
++ else if(/^cebolla cruda/.test(n))clean='Cebolla';
++ else if(/^ajo crudo/.test(n))clean='Ajo';
++ else if(/^pepino con piel/.test(n))clean='Pepino';
++ else if(/^pimiento rojo/.test(n))clean='Pimiento';
++ const result=masterHomeQuantity({name:clean,unit:'g',original:state},g);
++ if(clean!==name&&/^≈ /.test(result))return result+' · '+name;
++ return clean===name?result:masterHomeQuantity({name,unit:'g',original:/crud[oa]|escurrid|cocid|huevo duro/.test(n)?'':state},g);
+ }
+ function run(opt){
+  const p=opt.profile||{},g=opt.goal||{},c=opt.config||{};

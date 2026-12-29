@@ -1,0 +1,1 @@
+Chromium: intento de abrir la pantalla de compra bloqueado por ERR_BLOCKED_BY_ADMINISTRATOR. No hay resultado visual ni prueba de impresión nativa. Se ejecutó la prueba de DOM simulado en su lugar.

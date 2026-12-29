@@ -1,0 +1,2 @@
+OK: indicador antes de calcular, dos frames, doble clic bloqueado y retirada al completar.
+OK: indicador retirado al fallar, plan anterior intacto y aviso visible.

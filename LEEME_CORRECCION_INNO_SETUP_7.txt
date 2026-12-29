@@ -1,0 +1,25 @@
+﻿DIETA FACIL 3.2 - COMPATIBILIDAD CON INNO SETUP 7
+
+Si el registro anterior indica "Publicacion terminada: SALIDA_PUBLICACION\DietaFacil.exe",
+no es necesario repetir la compilacion de .NET.
+
+PASOS:
+1. Instala Inno Setup 7 (para el usuario actual o para todos; ambas opciones funcionan).
+2. En la carpeta del proyecto ya publicada, ejecuta:
+   02_SOLO_CREAR_INSTALADOR_WINDOWS.cmd
+3. Se detectara ISCC.exe de Inno Setup 7/6.
+4. Resultado previsto: INSTALADORES\DietaFacil_3_2_Setup_Win_x64.exe
+
+Si prefieres recompilar la app y crear el instalador desde cero, usa
+01_CREAR_INSTALADOR_WINDOWS.cmd.
+
+Si se instalo Inno Setup en una ubicacion especial, define la variable de
+entorno INNO_SETUP_ISCC con la ruta completa a ISCC.exe.
+
+La advertencia MSB3277 relativa a WindowsBase fue solo una advertencia;
+la compilacion .NET se completo segun el registro mostrado. Se recomienda
+probar la aplicacion y el instalador en Windows antes de distribuir.
+
+El codigo, las pantallas, el motor nutricional y el icono son los originales
+del paquete anterior. Solo cambia el mecanismo de deteccion del compilador
+y se anade un acceso para crear directamente el instalador.

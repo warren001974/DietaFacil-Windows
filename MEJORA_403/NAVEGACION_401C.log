@@ -1,0 +1,14 @@
+OK: Inicio conserva cubierta mientras se carga el documento
+OK: Una carga about:blank no activa el panel
+OK: Una señal load no activa sin contexto aplicado
+OK: Una confirmación con token incorrecto no activa
+OK: Al confirmar, la cubierta sigue dos fotogramas después de activar Inicio
+OK: Objetivo mantiene Inicio visible durante carga y contexto
+OK: Objetivo cambia tras confirmación, no antes
+OK: Configuración descarta confirmación de otro panel
+OK: Regreso a un panel en caché no recarga ni reenvía contexto igual
+OK: Fallo de renderizado conserva panel anterior y libera cubierta
+OK: Timeout conserva panel anterior y descarta la confirmación tardía
+OK: Un segundo intento vuelve a solicitar contexto correctamente
+OK: Generación conserva ambos avisos hasta que Mi semana confirma sus comidas
+13 comprobaciones de coordinación superadas.

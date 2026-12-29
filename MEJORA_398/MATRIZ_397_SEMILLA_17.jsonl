@@ -1,0 +1,72 @@
+{"kcal":1200,"tomas":3,"style":"rapidas","seed":17,"ok":true,"gap":0.02216666666666659,"ms":1147}
+{"kcal":1200,"tomas":3,"style":"tradicionales","seed":17,"ok":true,"gap":0.009750000000000038,"ms":966}
+{"kcal":1200,"tomas":3,"style":"deportiva","seed":17,"ok":true,"gap":0.0325,"ms":48}
+{"kcal":1200,"tomas":4,"style":"rapidas","seed":17,"ok":true,"gap":0.030583333333333372,"ms":1049}
+{"kcal":1200,"tomas":4,"style":"tradicionales","seed":17,"ok":true,"gap":0.026749999999999923,"ms":1073}
+{"kcal":1200,"tomas":4,"style":"deportiva","seed":17,"ok":true,"gap":0.021499999999999964,"ms":62}
+{"kcal":1200,"tomas":5,"style":"rapidas","seed":17,"ok":false,"error":"No hay combinación del recetario nuevo con raciones razonables para Martes. Ajusta las tomas, restricciones u objetivo.","ms":1410}
+{"kcal":1200,"tomas":5,"style":"tradicionales","seed":17,"ok":false,"error":"No hay combinación del recetario nuevo con raciones razonables para Sábado. Ajusta las tomas, restricciones u objetivo.","ms":8107}
+{"kcal":1200,"tomas":5,"style":"deportiva","seed":17,"ok":true,"gap":0.04274999999999996,"ms":109}
+{"kcal":1500,"tomas":3,"style":"rapidas","seed":17,"ok":true,"gap":0.021466666666666696,"ms":739}
+{"kcal":1500,"tomas":3,"style":"tradicionales","seed":17,"ok":true,"gap":0.010533333333333303,"ms":815}
+{"kcal":1500,"tomas":3,"style":"deportiva","seed":17,"ok":true,"gap":0.023533333333333302,"ms":33}
+{"kcal":1500,"tomas":4,"style":"rapidas","seed":17,"ok":true,"gap":0.031133333333333364,"ms":999}
+{"kcal":1500,"tomas":4,"style":"tradicionales","seed":17,"ok":true,"gap":0.008666666666666666,"ms":1010}
+{"kcal":1500,"tomas":4,"style":"deportiva","seed":17,"ok":true,"gap":0.03339999999999994,"ms":44}
+{"kcal":1500,"tomas":5,"style":"rapidas","seed":17,"ok":true,"gap":0.034466666666666694,"ms":4964}
+{"kcal":1500,"tomas":5,"style":"tradicionales","seed":17,"ok":true,"gap":0.037266666666666726,"ms":5188}
+{"kcal":1500,"tomas":5,"style":"deportiva","seed":17,"ok":true,"gap":0.02439999999999994,"ms":52}
+{"kcal":1800,"tomas":3,"style":"rapidas","seed":17,"ok":true,"gap":0.02438888888888894,"ms":585}
+{"kcal":1800,"tomas":3,"style":"tradicionales","seed":17,"ok":true,"gap":0.007388888888888863,"ms":800}
+{"kcal":1800,"tomas":3,"style":"deportiva","seed":17,"ok":true,"gap":0.02094444444444447,"ms":36}
+{"kcal":1800,"tomas":4,"style":"rapidas","seed":17,"ok":true,"gap":0.025555555555555557,"ms":1194}
+{"kcal":1800,"tomas":4,"style":"tradicionales","seed":17,"ok":true,"gap":0.011833333333333309,"ms":1081}
+{"kcal":1800,"tomas":4,"style":"deportiva","seed":17,"ok":true,"gap":0.021222222222222246,"ms":28}
+{"kcal":1800,"tomas":5,"style":"rapidas","seed":17,"ok":true,"gap":0.026055555555555606,"ms":1198}
+{"kcal":1800,"tomas":5,"style":"tradicionales","seed":17,"ok":true,"gap":0.0175,"ms":1327}
+{"kcal":1800,"tomas":5,"style":"deportiva","seed":17,"ok":true,"gap":0.03016666666666664,"ms":41}
+{"kcal":2000,"tomas":3,"style":"rapidas","seed":17,"ok":true,"gap":0.009899999999999977,"ms":542}
+{"kcal":2000,"tomas":3,"style":"tradicionales","seed":17,"ok":true,"gap":0.014299999999999955,"ms":626}
+{"kcal":2000,"tomas":3,"style":"deportiva","seed":17,"ok":true,"gap":0.028950000000000045,"ms":42}
+{"kcal":2000,"tomas":4,"style":"rapidas","seed":17,"ok":true,"gap":0.011100000000000023,"ms":872}
+{"kcal":2000,"tomas":4,"style":"tradicionales","seed":17,"ok":true,"gap":0.0061499999999999775,"ms":959}
+{"kcal":2000,"tomas":4,"style":"deportiva","seed":17,"ok":true,"gap":0.02684999999999991,"ms":41}
+{"kcal":2000,"tomas":5,"style":"rapidas","seed":17,"ok":true,"gap":0.020950000000000045,"ms":1402}
+{"kcal":2000,"tomas":5,"style":"tradicionales","seed":17,"ok":true,"gap":0.020549999999999954,"ms":1269}
+{"kcal":2000,"tomas":5,"style":"deportiva","seed":17,"ok":true,"gap":0.026799999999999956,"ms":35}
+{"kcal":2225,"tomas":3,"style":"rapidas","seed":17,"ok":true,"gap":0.020269662921348273,"ms":447}
+{"kcal":2225,"tomas":3,"style":"tradicionales","seed":17,"ok":true,"gap":0.006696629213483187,"ms":531}
+{"kcal":2225,"tomas":3,"style":"deportiva","seed":17,"ok":true,"gap":0.01986516853932576,"ms":62}
+{"kcal":2225,"tomas":4,"style":"rapidas","seed":17,"ok":true,"gap":0.01658426966292139,"ms":830}
+{"kcal":2225,"tomas":4,"style":"tradicionales","seed":17,"ok":true,"gap":0.008224719101123677,"ms":936}
+{"kcal":2225,"tomas":4,"style":"deportiva","seed":17,"ok":true,"gap":0.015820224719101043,"ms":42}
+{"kcal":2225,"tomas":5,"style":"rapidas","seed":17,"ok":true,"gap":0.012269662921348396,"ms":1135}
+{"kcal":2225,"tomas":5,"style":"tradicionales","seed":17,"ok":true,"gap":0.004314606741572993,"ms":1389}
+{"kcal":2225,"tomas":5,"style":"deportiva","seed":17,"ok":true,"gap":0.03438202247191011,"ms":81}
+{"kcal":2500,"tomas":3,"style":"rapidas","seed":17,"ok":true,"gap":0.021839999999999964,"ms":434}
+{"kcal":2500,"tomas":3,"style":"tradicionales","seed":17,"ok":true,"gap":0.0029200000000000727,"ms":541}
+{"kcal":2500,"tomas":3,"style":"deportiva","seed":17,"ok":true,"gap":0.0444,"ms":113}
+{"kcal":2500,"tomas":4,"style":"rapidas","seed":17,"ok":true,"gap":0.01647999999999993,"ms":683}
+{"kcal":2500,"tomas":4,"style":"tradicionales","seed":17,"ok":true,"gap":0.0026799999999999272,"ms":736}
+{"kcal":2500,"tomas":4,"style":"deportiva","seed":17,"ok":true,"gap":0.029360000000000035,"ms":55}
+{"kcal":2500,"tomas":5,"style":"rapidas","seed":17,"ok":true,"gap":0.010760000000000037,"ms":974}
+{"kcal":2500,"tomas":5,"style":"tradicionales","seed":17,"ok":true,"gap":0.0052399999999999634,"ms":1025}
+{"kcal":2500,"tomas":5,"style":"deportiva","seed":17,"ok":true,"gap":0.018479999999999927,"ms":56}
+{"kcal":2800,"tomas":3,"style":"rapidas","seed":17,"ok":false,"error":"No hay combinación del recetario nuevo con raciones razonables para Sábado. Ajusta las tomas, restricciones u objetivo.","ms":1030}
+{"kcal":2800,"tomas":3,"style":"tradicionales","seed":17,"ok":true,"gap":0.0175,"ms":597}
+{"kcal":2800,"tomas":3,"style":"deportiva","seed":17,"ok":false,"error":"No se puede alcanzar el objetivo con raciones razonables. Revisa las restricciones, las calorías o el número de tomas.","ms":168}
+{"kcal":2800,"tomas":4,"style":"rapidas","seed":17,"ok":true,"gap":0.023821428571428507,"ms":723}
+{"kcal":2800,"tomas":4,"style":"tradicionales","seed":17,"ok":true,"gap":0.004642857142857143,"ms":770}
+{"kcal":2800,"tomas":4,"style":"deportiva","seed":17,"ok":true,"gap":0.048285714285714224,"ms":82}
+{"kcal":2800,"tomas":5,"style":"rapidas","seed":17,"ok":true,"gap":0.008964285714285682,"ms":897}
+{"kcal":2800,"tomas":5,"style":"tradicionales","seed":17,"ok":true,"gap":0.011892857142857208,"ms":953}
+{"kcal":2800,"tomas":5,"style":"deportiva","seed":17,"ok":true,"gap":0.015714285714285715,"ms":62}
+{"kcal":3000,"tomas":3,"style":"rapidas","seed":17,"ok":false,"error":"No hay combinación del recetario nuevo con raciones razonables para Martes. Ajusta las tomas, restricciones u objetivo.","ms":396}
+{"kcal":3000,"tomas":3,"style":"tradicionales","seed":17,"ok":false,"error":"No hay combinación del recetario nuevo con raciones razonables para Jueves. Ajusta las tomas, restricciones u objetivo.","ms":662}
+{"kcal":3000,"tomas":3,"style":"deportiva","seed":17,"ok":false,"error":"No se puede alcanzar el objetivo con raciones razonables. Revisa las restricciones, las calorías o el número de tomas.","ms":248}
+{"kcal":3000,"tomas":4,"style":"rapidas","seed":17,"ok":true,"gap":0.02430000000000003,"ms":788}
+{"kcal":3000,"tomas":4,"style":"tradicionales","seed":17,"ok":true,"gap":0.0038999999999999395,"ms":877}
+{"kcal":3000,"tomas":4,"style":"deportiva","seed":17,"ok":false,"error":"No se puede alcanzar el objetivo con raciones razonables. Revisa las restricciones, las calorías o el número de tomas.","ms":239}
+{"kcal":3000,"tomas":5,"style":"rapidas","seed":17,"ok":true,"gap":0.017433333333333394,"ms":987}
+{"kcal":3000,"tomas":5,"style":"tradicionales","seed":17,"ok":true,"gap":0.005333333333333333,"ms":1059}
+{"kcal":3000,"tomas":5,"style":"deportiva","seed":17,"ok":true,"gap":0.029333333333333333,"ms":83}

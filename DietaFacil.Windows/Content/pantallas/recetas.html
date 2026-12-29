@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Dieta Fácil 4.0.3 · Tipo de recetas</title>
+<style>
+:root{--forest:#003c2d;--deep:#002e25;--green:#00633e;--gold:#c99021;--goldsoft:#f4d37b;--paper:#fffaf3;--ink:#073a28;--shadow:0 7px 15px #4c3b2233;--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:var(--sans);color:#14291d;background:#f7f2e8}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #dca22d;outline-offset:3px}
+.sprite{position:absolute!important;width:0;height:0;overflow:hidden}svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}
+.app{display:grid;grid-template-columns:296px minmax(0,1fr);height:100dvh;min-height:530px;overflow:hidden}
+.sidebar{position:relative;z-index:3;background:linear-gradient(135deg,#003c2d,#002c23 65%,#003c2d);display:flex;flex-direction:column;color:#fff;min-height:0;box-shadow:3px 0 10px #001b1852}
+.brand{height:105px;flex:none;background:#002e24;overflow:hidden}.brand img{width:296px;height:105px;display:block;object-fit:contain;object-position:left center}
+.side-scroll{min-height:0;flex:1;overflow-y:auto;scrollbar-color:#a98942 transparent;scrollbar-width:thin}.nav{padding:12px 14px 0;display:flex;flex-direction:column;gap:1px}
+.nav h2{font:800 13px/1.2 var(--sans);color:#f4c56d;letter-spacing:.8px;margin:6px 10px 8px}
+.nav-link{width:100%;min-height:47px;border:0;background:transparent;border-radius:16px;color:#fff;display:flex;align-items:center;gap:17px;text-align:left;font-weight:730;font-size:17.3px;padding:7px 12px 7px 20px;text-shadow:0 1px 2px #001b198c}
+.nav-link svg{width:28px;height:28px;flex:none;color:#f5f0e2;stroke-width:1.95}.nav-link span{line-height:1.14}
+.nav-link:hover:not(.active){background:#e6c15e29}.nav-link.active{background:linear-gradient(105deg,#ffe6a0,#edbe5a);color:#003b29;border:1px solid #ffd884;box-shadow:inset 0 1px 1px #fff,0 3px 8px #001e1955;text-shadow:none}.nav-link.active svg{color:#003f2c}
+.nav-divider{height:2px;background:linear-gradient(90deg,#a57318,#e9c56c,#a57318);margin:11px 10px 12px}
+.side-art{flex:0 0 clamp(110px,25vh,272px);background-image:linear-gradient(0deg,transparent 70%,#003326 100%),url('../assets/imagenes-compartidas/4f1658781dd492bbee28.webp');background-repeat:no-repeat;background-size:100% 100%,100% 100%;background-position:center bottom;min-height:95px}
+.main{min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#fffaf5 url('../assets/imagenes-compartidas/2f8c1f8b0bad94980faa.svg') center top/850px auto repeat;position:relative}
+.hero{height:141px;display:flex;align-items:center;position:relative;overflow:hidden;padding:5px 26px 10px 29px;border-bottom:1px solid #e7c980;background:linear-gradient(90deg,#fffefaed 0%,#fffcf9b8 58%,#ffffff00 78%)}
+.hero-art{position:absolute;inset:0 0 0 auto;width:64%;background:url('../assets/imagenes-compartidas/514a2bba151a66798c07.webp') right center/cover no-repeat;z-index:0;pointer-events:none}
+.hero:before{content:'';height:100%;position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#fffbf7 0%,#fffbf7e0 25%,#fff9f733 54%,transparent 78%);pointer-events:none}
+.hero-title{position:relative;z-index:2;display:flex;gap:22px;align-items:center;min-width:0}.hero-mark{color:#b58b15;flex:none;width:66px;height:66px;stroke-width:1.35;filter:drop-shadow(0 2px 1px #fff)}
+.hero h1{color:#003b28;font:700 clamp(33px,3vw,53px)/1.03 var(--serif);margin:0 0 5px;letter-spacing:-1.8px;text-shadow:0 1px 0 #fff}.hero p{font-size:clamp(14px,1.3vw,21px);margin:0;color:#12211b;font-weight:540}
+.content{max-width:1530px;margin:auto;min-height:calc(100% - 141px);display:flex;flex-direction:column;padding:0 28px 27px}
+.section-bar{min-height:103px;display:flex;align-items:center;gap:27px;padding:16px 4px;border-bottom:1px solid #eadabe;background:linear-gradient(#fffdfc7a,#fff9f400)}
+.back{width:64px;height:57px;border:1.6px solid #d5a638;border-radius:15px;background:linear-gradient(#fffefa,#faf2dc);color:#005337;box-shadow:0 5px 9px #6e542d45;display:grid;place-items:center;flex:none}.back:hover{background:#f9e7b8}.back svg{width:36px;height:36px;stroke-width:2.5}
+.gold-rule{height:62px;width:4px;border-radius:4px;background:linear-gradient(90deg,#a4741b,#e5b74f,#a4741b)}
+.section-bar h2{font:700 clamp(30px,2.75vw,45px)/1.03 var(--serif);margin:0;color:#003923;letter-spacing:-1px}.section-bar p{font-size:clamp(14px,1.25vw,19px);margin:6px 0 0}
+.recipes{flex:1;display:flex;flex-direction:column;min-height:0}
+.intro{text-align:center;margin:18px 0 26px;color:#053c28}
+.chef-divider{display:flex;justify-content:center;align-items:center;gap:32px;color:#ad8521;height:47px}
+.chef-divider:before,.chef-divider:after{content:'';height:2px;width:clamp(65px,12vw,156px);background:linear-gradient(90deg,transparent,#d29b25)}.chef-divider:after{transform:rotate(180deg)}
+.chef-divider svg{height:48px;width:48px;stroke-width:1.4}
+.intro h3{font:italic 700 clamp(34px,3.7vw,61px)/1.1 var(--serif);margin:12px 0 6px;letter-spacing:-1.5px;text-shadow:0 1px 0 white}
+.intro .query{font:700 clamp(17px,2vw,30px)/1.23 var(--serif);color:#94640e;letter-spacing:2.7px;margin:6px 0 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0 0 22px}
+.recipe-card{min-width:0;overflow:hidden;position:relative;text-align:left;border-radius:24px;border:2px solid #e7c16b;background:linear-gradient(156deg,#fffdf8,#fff8e9);box-shadow:0 8px 14px #35291a38, inset 0 1px #fff;display:flex;flex-direction:column;padding:0;color:#002f23;transition:box-shadow .18s,transform .18s,border-color .18s}
+.recipe-card:hover{transform:translateY(-2px);box-shadow:0 11px 17px #35291a40}.recipe-card.selected{border:3px solid #00843b;background:linear-gradient(135deg,#f6fde8,#ddf4c5);box-shadow:0 6px 15px #00623155,0 0 0 2px #dcbd6f70}
+.recipe-photo{width:100%;height:clamp(130px,15vw,210px);overflow:hidden;background:#f6f3ec;position:relative;border-radius:20px 20px 0 0}
+.recipe-photo img{height:100%;width:100%;display:block;object-fit:cover;object-position:center center}
+.recipe-card.selected .recipe-photo{border-radius:19px 19px 0 0}
+.check-mark{position:absolute;right:13px;top:12px;width:51px;height:51px;background:linear-gradient(#15a951,#006332);border:2px solid #ddf9d8;border-radius:50%;display:none;place-items:center;color:#fff;filter:drop-shadow(0 3px 3px #002c1670)}.check-mark svg{width:32px;height:32px;stroke-width:3.8}.recipe-card.selected .check-mark{display:grid}
+.recipe-bottom{flex:1;min-height:140px;display:grid;grid-template-columns:86px 2px minmax(0,1fr);align-items:center;gap:17px;padding:17px 17px 18px 13px}
+.recipe-symbol{width:73px;height:73px;color:#4d6a16;stroke-width:1.7;filter:drop-shadow(0 2px 1px #e2c389);justify-self:center}
+.recipe-line{height:75%;width:1.5px;background:linear-gradient(transparent,#d0ab55,transparent)}
+.recipe-name{font:700 clamp(21px,2.05vw,31px)/1.03 var(--serif);letter-spacing:-.9px;display:block;margin:0 0 8px;color:#003927}
+.recipe-desc{display:block;font-size:clamp(13px,1.15vw,18px);font-weight:520;line-height:1.22;color:#1d2620}
+.info{width:100%;min-height:69px;display:flex;align-items:center;gap:23px;padding:12px 23px;border:1.6px solid #d9aa4a;border-radius:21px;color:#003b2a;background:linear-gradient(110deg,#fffefb,#fbf4e4);box-shadow:0 5px 8px #4f381e25;cursor:pointer;text-align:left;margin:auto 0 0;font-size:clamp(14px,1.28vw,20px);font-weight:780}
+.info:hover{background:#fff5dd}.info>svg{width:39px;height:39px;flex:none;color:#0c593c;stroke-width:2}.info-divider{height:37px;border-left:2px solid #b98a2d}
+.toast{position:fixed;z-index:10;right:25px;bottom:24px;max-width:min(550px,calc(100vw - 40px));padding:14px 19px;background:#013c2d;border:1px solid #eac96e;box-shadow:0 9px 25px #0006;border-radius:16px;color:#fff;font-size:15px;font-weight:600;transition:opacity .15s}.toast[hidden]{display:none}
+.modal{position:fixed;inset:0;background:#001d17a8;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}.modal[hidden]{display:none}
+.modal-card{width:min(600px,100%);border:2px solid #d4a037;border-radius:22px;background:#fffdfa url('../assets/imagenes-compartidas/2f8c1f8b0bad94980faa.svg') center/450px;box-shadow:0 20px 60px #0007;overflow:hidden}
+.modal-title{padding:16px 22px;background:linear-gradient(90deg,#08764a,#003d2b);font:700 27px var(--serif);color:white}.modal-content{padding:20px 24px;font-size:16px;line-height:1.5}.modal-actions{padding:4px 24px 24px;display:flex;justify-content:flex-end}.modal-actions button{padding:10px 25px;border:1px solid #d4a037;border-radius:13px;background:linear-gradient(#007849,#004c2e);font-weight:700;color:white}
+.next-action{display:flex;justify-content:center;align-items:center;margin:3px 0 20px}
+.next-btn{width:min(420px,100%);min-height:59px;display:flex;justify-content:center;align-items:center;gap:15px;border-radius:28px;border:2px solid #dbb14e;background:linear-gradient(180deg,#12854c 0%,#006f3d 35%,#003c2d 100%);box-shadow:inset 0 1px 1px #ffffffa6,0 5px 9px #15361e52;color:#fff;font:700 clamp(20px,1.8vw,27px)/1.1 var(--serif);text-shadow:0 2px 2px #001c137a;transition:transform .15s,box-shadow .15s}
+.next-btn svg{height:30px;width:30px;stroke-width:2.7}
+.next-btn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 1px #ffffffa6,0 8px 14px #15361e63}
+.next-btn:active{transform:translateY(1px)}
+.next-choice{font-size:13px;color:#486351;margin-left:13px;font-weight:650}
+@media(max-height:850px) and (min-width:810px){.next-action{margin:0 0 12px}.next-btn{min-height:46px;font-size:21px;width:350px}.next-btn svg{width:25px;height:25px}}
+@media(max-width:710px){.next-action{margin:7px 0 15px}.next-btn{min-height:51px}.next-choice{display:none}}
+@media(max-width:1300px){.app{grid-template-columns:268px minmax(0,1fr)}.brand,.brand img{height:101px}.brand img{width:268px}.content{padding:0 20px 18px}.cards{gap:16px}.recipe-bottom{grid-template-columns:60px 1px minmax(0,1fr);gap:12px;padding:12px 12px}.recipe-symbol{height:58px;width:58px}.recipe-desc{font-size:14px}.recipe-name{font-size:23px}}
+@media(max-height:850px) and (min-width:810px){.brand,.brand img{height:87px}.side-art{flex-basis:clamp(150px,25vh,200px)}.nav{padding:6px 12px 0}.nav h2{font-size:11px;margin:4px 8px 5px}.nav-link{min-height:39px;font-size:15px;gap:13px;padding:5px 8px 5px 15px}.nav-link svg{height:24px;width:24px}.nav-divider{margin:6px 8px 7px}.hero{height:104px}.hero-title{gap:14px}.hero-mark{width:45px;height:45px}.hero h1{font-size:34px}.hero p{font-size:14px}.content{min-height:calc(100% - 104px);padding-bottom:13px}.section-bar{min-height:80px;padding:8px 0}.section-bar h2{font-size:31px}.section-bar p{font-size:14px}.back{height:49px;width:52px}.gold-rule{height:48px}.intro{margin:9px 0 18px}.intro h3{font-size:37px;margin:4px 0}.intro .query{font-size:19px}.chef-divider{height:33px}.chef-divider svg{height:36px;width:36px}.cards{margin-bottom:15px}.recipe-photo{height:clamp(125px,15vh,170px)}.recipe-bottom{min-height:98px;padding:9px 11px}.recipe-symbol{width:45px;height:45px}.recipe-name{font-size:22px;margin-bottom:4px}.recipe-desc{font-size:12.5px}.info{min-height:52px;font-size:14px;padding:8px 15px}.info>svg{height:29px;width:29px}}
+@media(max-width:980px){.app{grid-template-columns:245px minmax(0,1fr)}.brand img{width:245px}.nav-link{font-size:14px}.cards{gap:10px}.recipe-bottom{display:flex;flex-direction:column;text-align:center;gap:6px}.recipe-line{height:1px;width:80%;background:#dbc078}.recipe-symbol{width:40px;height:40px}.intro h3{font-size:37px}.intro .query{font-size:17px;letter-spacing:1px}}
+@media(max-width:710px){.app{grid-template-columns:1fr;min-height:100dvh;height:auto;overflow:visible}.sidebar{height:auto}.brand{display:none}.side-scroll{overflow:visible}.side-art{display:none}.nav{padding:4px;flex-direction:row;flex-wrap:wrap}.nav h2,.nav-divider{display:none}.nav-link{width:auto;flex:1 1 42%;min-height:35px;padding:6px 9px;border-radius:11px;font-size:12px;gap:5px}.nav-link svg{width:20px;height:20px}.main{overflow:visible}.hero{height:102px}.hero h1{font-size:29px}.hero-mark{width:36px;height:36px}.hero p{font-size:12px}.hero-art{width:65%}.content{padding:0 12px 18px}.section-bar{min-height:75px;gap:10px}.section-bar h2{font-size:28px}.section-bar p{font-size:13px}.back{width:38px;height:40px;border-radius:10px}.back svg{width:24px}.gold-rule{height:40px}.cards{grid-template-columns:1fr;gap:14px}.recipe-photo{height:170px}.recipe-bottom{flex-direction:row;text-align:left;min-height:95px}.recipe-line{height:60px;width:1px}.recipe-symbol{height:60px;width:60px}.info{margin-top:9px}}
+@media(prefers-reduced-motion:reduce){.recipe-card,.toast{transition:none}}
+</style>
+<link rel="stylesheet" href="../assets/estilo_402.css"></head>
+<body>
+<svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
+<symbol id="ico-home" viewbox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"></path></symbol>
+<symbol id="ico-target" viewbox="0 0 24 24"><circle cx="11" cy="13" r="8"></circle><circle cx="11" cy="13" r="4"></circle><path d="m11 13 9-9m-3 0h3v3"></path></symbol>
+<symbol id="ico-settings" viewbox="0 0 24 24"><path d="M10 2h4l.8 2.5 2.2 1.2 2.6-.6 2 3.5-1.9 1.9v2.6l1.9 1.9-2 3.5-2.6-.6-2.2 1.2L14 22h-4l-.8-2.5-2.2-1.2-2.6.6-2-3.5 1.9-1.9v-2.6L2.4 9l2-3.5 2.6.6 2.2-1.2Z"></path><circle cx="12" cy="12" r="3"></circle></symbol>
+<symbol id="ico-calendar" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 10h18M8 15h3m2 0h3m-8 3h3"></path></symbol>
+<symbol id="ico-cart" viewbox="0 0 24 24"><path d="M2 3h2l2.3 12.5h12.2L22 7H5"></path><circle cx="8" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></symbol>
+<symbol id="ico-folder" viewbox="0 0 24 24"><path d="M2 7a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"></path></symbol>
+<symbol id="ico-save" viewbox="0 0 24 24"><path d="M4 3h14l3 3v15H3V4a1 1 0 0 1 1-1Z"></path><path d="M7 3v7h10V3M7 21v-7h10v7"></path></symbol>
+<symbol id="ico-printer" viewbox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 14h12v8H6zM18 12h.1"></path></symbol>
+<symbol id="ico-user" viewbox="0 0 24 24"><circle cx="12" cy="7" r="4"></circle><path d="M4 21v-3a8 8 0 0 1 16 0v3"></path></symbol>
+<symbol id="ico-scale" viewbox="0 0 24 24"><rect height="17" rx="3" width="18" x="3" y="4"></rect><path d="M8 11a4 4 0 0 1 8 0M12 11l2-2"></path></symbol>
+<symbol id="ico-ruler" viewbox="0 0 24 24"><rect height="20" rx="1" width="8" x="8" y="2"></rect><path d="M8 6h4M8 10h4M8 14h4M8 18h4"></path></symbol>
+<!-- Iconos premium exclusivos de Datos personales: verde esmeralda y detalles dorados. -->
+<symbol id="ico-personal-peso" viewbox="0 0 48 48">
+<rect fill="#F6F3E5" height="34" rx="8" stroke="#075D3F" stroke-width="2.6" width="37" x="5.5" y="7"></rect>
+<rect fill="#DFEEE1" height="16" rx="5.5" width="28.6" x="9.7" y="11.4"></rect>
+<path d="M15 24a9 9 0 0 1 18 0" fill="none" stroke="#08593C" stroke-linecap="round" stroke-width="2.6"></path>
+<path d="M24 24.4l5.5-6" fill="none" stroke="#C58E22" stroke-linecap="round" stroke-width="3.2"></path>
+<circle cx="24" cy="24.4" fill="#086240" r="2.2"></circle>
+<path d="M14 34h20" stroke="#B8841E" stroke-linecap="round" stroke-width="2.4"></path>
+<path d="M19 34v2m10-2v2" stroke="#0B6A44" stroke-linecap="round" stroke-width="2"></path>
+</symbol>
+<symbol id="ico-personal-altura" viewbox="0 0 48 48">
+<rect fill="#F7F5E9" height="39" rx="4" stroke="#075D3F" stroke-width="2.5" width="18" x="15" y="4.5"></rect>
+<path d="M17 12h14" stroke="#C79730" stroke-linecap="round" stroke-width="5.8"></path>
+<path d="M16.5 37h15" stroke="#C79730" stroke-linecap="round" stroke-width="5.5"></path>
+<path d="M17 18h7m-7 5h11m-11 5h7m-7 5h11" stroke="#0B6242" stroke-linecap="round" stroke-width="2.3"></path>
+<path d="M33.4 9.5l4-4m-4 33 4 4" stroke="#C18D2D" stroke-linecap="round" stroke-width="1.7"></path>
+</symbol>
+<symbol id="ico-personal-edad" viewbox="0 0 48 48">
+<rect fill="#FCF9EE" height="31.5" rx="6" stroke="#075D3F" stroke-width="2.6" width="36" x="6" y="10.5"></rect>
+<path d="M6 19h36" stroke="#BF8B28" stroke-width="5"></path>
+<path d="M15 6v9m18-9v9" stroke="#0A6644" stroke-linecap="round" stroke-width="3.1"></path>
+<rect fill="#CDA035" height="6.8" rx="1.6" width="7" x="12" y="25"></rect>
+<rect fill="#D9EBD9" height="6.8" rx="1.6" stroke="#0B6242" stroke-width="1.2" width="7" x="22" y="25"></rect>
+<rect fill="#D9EBD9" height="6.8" rx="1.4" width="5" x="32" y="25"></rect>
+<path d="M13 36h21" stroke="#0B6242" stroke-linecap="round" stroke-width="1.9"></path>
+</symbol>
+<symbol id="ico-personal-sexo" viewbox="0 0 48 48">
+<circle cx="19.1" cy="21" fill="#E2F0E1" r="8.2" stroke="#086343" stroke-width="2.7"></circle>
+<path d="M19.1 29.5v12m-6-5.6h12" fill="none" stroke="#0A6244" stroke-linecap="round" stroke-width="2.7"></path>
+<circle cx="32.6" cy="15.3" fill="#FFF4D6" r="6.3" stroke="#B4811C" stroke-width="2.6"></circle>
+<path d="m37.3 10.6 6.2-6.1m-6.6 0h6.6v6.6" fill="none" stroke="#BA831B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7"></path>
+<path d="M28.3 30.7c2.6 0 5.6 1.6 7.5 4.4" fill="none" stroke="#C28D22" stroke-linecap="round" stroke-width="2.2"></path>
+</symbol>
+<symbol id="ico-activity" viewbox="0 0 24 24"><circle cx="14" cy="4" r="2"></circle><path d="m11 8-4 4 3 3-3 6m4-13 5 3 4-1m-9 5 4 2 2 4M7 11 4 9"></path></symbol>
+<symbol id="ico-leaf" viewbox="0 0 24 24"><path d="M21 3C7 3 3 10 3 17c0 3 5 4 8 3 6-2 10-9 10-17Z"></path><path d="M4 20c3-5 8-9 14-13"></path></symbol>
+<symbol id="ico-arrow" viewbox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"></path></symbol>
+<symbol id="ico-reset" viewbox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 6.2M3 4v7h7"></path></symbol>
+<symbol id="ico-close" viewbox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"></path></symbol>
+<symbol id="ico-check" viewbox="0 0 24 24"><path d="m4 12 5 5L20 6"></path></symbol>
+<symbol id="ico-info" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v6m0-10v.2"></path></symbol>
+<symbol id="ico-flag" viewbox="0 0 40 40"><path d="M9 6v29"></path><path d="M10 6c8-5 14 3 23-1v17c-9 5-15-3-23 2Z" fill="#119b23" stroke="#095a31" stroke-width="1.8"></path></symbol>
+<symbol id="ico-bars" viewbox="0 0 40 40"><rect fill="#e9c64d" height="12" rx="1" stroke="#bc891b" width="7" x="5" y="23"></rect><rect fill="#eac356" height="22" rx="1" stroke="#bc891b" width="7" x="16" y="13"></rect><rect fill="#e9bb46" height="29" rx="1" stroke="#bc891b" width="7" x="27" y="6"></rect></symbol>
+<symbol id="ico-pie" viewbox="0 0 40 40"><path d="M18 5a16 16 0 1 0 17 17H18Z" fill="#f5ce38" stroke="#925b00"></path><path d="M21 4v15h15A16 16 0 0 0 21 4Z" fill="#79c63d" stroke="#125f35"></path></symbol>
+<symbol id="ico-fire" viewbox="0 0 36 40"><path d="M19 3c3 8-1 10-1 14 6-2 8-6 8-8 10 11 9 22 0 27-6 4-17 0-19-9-1-6 3-11 7-16 0 6 1 8 5 10-1-7 1-10 0-18Z" fill="#ff851a" stroke="#d76b00" stroke-width="1.4"></path><path d="M20 22c1 4-4 7-2 10 2 3 7 1 8-3 0-3-1-5-3-8 0 3-1 4-3 5" fill="#f8d239" stroke="none"></path></symbol>
+<symbol id="ico-dna" viewbox="0 0 36 40"><path d="M11 4c18 8 15 23 2 32M25 4C7 12 10 28 23 36M12 10h12m-15 7h18m-17 7h16m-12 7h9" stroke="#d89f1d" stroke-width="2.3"></path></symbol>
+<symbol id="ico-drop" viewbox="0 0 36 40"><path d="M18 3c-7 12-12 18-12 25a12 12 0 0 0 24 0c0-7-5-14-12-25Z" fill="#f2d52e" stroke="#137345" stroke-width="2"></path><path d="M13 30c-1-4 0-7 3-11" stroke="#fff5a4" stroke-width="2"></path></symbol>
+<symbol id="ico-grain" viewbox="0 0 36 40"><path d="M18 36V4" stroke="#c48d1f" stroke-width="2.4"></path><path d="M17 13C6 13 9 5 11 4c7 0 7 7 6 9Zm2 0c11 0 8-8 6-9-7 0-7 7-6 9ZM17 24C6 24 9 16 11 15c7 0 7 7 6 9Zm2 0c11 0 8-8 6-9-7 0-7 7-6 9ZM17 34C6 34 9 26 11 25c7 0 7 7 6 9Zm2 0c11 0 8-8 6-9-7 0-7 7-6 9Z" fill="#e1b31a" stroke="#c3891f" stroke-width=".9"></path></symbol>
+<symbol id="ico-pen" viewbox="0 0 36 36"><path d="m6 25 19-19 5 5-19 19-7 2Z" fill="#ecc02d" stroke="#146a40" stroke-width="1.8"></path><path d="m20 11 5 5" stroke="#146a40" stroke-width="1.9"></path></symbol>
+<symbol id="ico-back" viewbox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h14"></path></symbol>
+<symbol id="ico-bowl" viewbox="0 0 40 40"><path d="M5 19h30c0 9-5 15-15 15S5 28 5 19Z"></path><path d="M17 18c-3-5 3-6 0-12m9 12c-3-5 3-6 0-12M9 35h22"></path></symbol>
+<symbol id="ico-pill" viewbox="0 0 40 40"><rect height="34" rx="8" transform="rotate(42 20 20)" width="16" x="12" y="3"></rect><path d="M8 15l18 15"></path></symbol>
+<symbol id="ico-next" viewbox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"></path></symbol>
+</svg>
+<div class="app">
+<aside class="sidebar" aria-label="Barra lateral de Dieta Fácil 3.0">
+ <div class="brand"><img src="../assets/marca_402.svg" alt="Dieta Fácil · Tu menú, a tu medida"></div>
+ <div class="side-scroll"><nav class="nav" aria-label="Navegación principal">
+  <h2>NAVEGACIÓN PRINCIPAL</h2>
+  <button class="nav-link" type="button" data-nav="Inicio y perfil"><svg><use href="#ico-home"/></svg><span>Inicio y perfil</span></button>
+  <button class="nav-link" type="button" data-nav="Objetivo diario"><svg><use href="#ico-target"/></svg><span>Objetivo diario</span></button>
+  <button class="nav-link active" type="button" data-nav="Configuración" aria-current="page"><svg><use href="#ico-settings"/></svg><span>Configuración</span></button>
+  <button class="nav-link" type="button" data-nav="Mi semana"><svg><use href="#ico-calendar"/></svg><span>Mi semana</span></button>
+  <button class="nav-link" type="button" data-nav="Lista de la compra"><svg><use href="#ico-cart"/></svg><span>Lista de la compra</span></button>
+  <div class="nav-divider" aria-hidden="true"></div><h2>GESTIÓN DE MENÚS</h2>
+  <button class="nav-link" type="button" data-nav="Mis menús guardados"><svg><use href="#ico-folder"/></svg><span>Mis menús guardados</span></button>
+  <div class="nav-divider" aria-hidden="true"></div><h2>HERRAMIENTAS</h2>
+  <button class="nav-link" type="button" data-nav="Guardar menú"><svg><use href="#ico-save"/></svg><span>Guardar menú</span></button>
+  <button class="nav-link" type="button" data-nav="Imprimir menú"><svg><use href="#ico-printer"/></svg><span>Imprimir menú</span></button>
+ </nav></div><div class="side-art" aria-hidden="true"></div>
+</aside>
+<main class="main" id="principal">
+<header class="hero"><div class="hero-art" aria-hidden="true"></div><div class="hero-title">
+ <svg class="hero-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 22C9 7 26 4 32 16c8-11 23-9 23 6 0 9-5 16-13 17v15H19V39C12 37 9 30 9 22Z" stroke="currentColor" stroke-width="4"/><path d="M17 53h30v6H17Z" stroke="currentColor" stroke-width="3"/></svg>
+ <div><h1>Tipo de recetas</h1><p>Elige el estilo de recetas que mejor se adapta a ti.</p></div>
+</div></header>
+<div class="content"><div class="section-bar"><button type="button" class="back" id="back" title="Volver a Configuración" aria-label="Volver a Configuración"><svg viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+ <div class="gold-rule" aria-hidden="true"></div><div><h2>Colección de recetas</h2><p>Explora y elige tu estilo de recetas.</p></div></div>
+ <section class="recipes" aria-labelledby="choose-heading"><div class="intro">
+ <div class="chef-divider" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M12 30C3 18 15 3 27 12c7-12 21-8 24 3 14-1 20 20 6 26v10H11V40c-6-3-6-8 1-10Z" stroke="currentColor" stroke-width="3.2"/><path d="M13 50h41v8H13" stroke="currentColor" stroke-width="3.2"/></svg></div>
+ <h3 id="choose-heading">Elige tu estilo de recetas</h3><p class="query">¿QUÉ TIPO DE RECETAS PREFIERES?</p></div>
+ <div class="cards" role="group" aria-label="Tipos de recetas">
+<button type="button" class="recipe-card" data-style="rapidas" aria-pressed="false" aria-label="Elegir recetas económicas y sencillas">
+   <div class="recipe-photo"><img src="../assets/imagenes-compartidas/3c65c9802ee9fe177c84.webp" alt="Pechuga de pollo a la plancha con verduras" decoding="async"><span class="check-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 12 6 6L21 5"/></svg></span></div>
+   <div class="recipe-bottom"><svg class="recipe-symbol" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="43" r="25"/><path d="M40 43V25m0 18 13 9M30 6h20m-10 0v10m-20 3-7-7M60 19l7-7"/><circle cx="40" cy="43" r="3" fill="currentColor" stroke="none"/></svg>
+    <span class="recipe-line"></span><span><strong class="recipe-name">Económicas y sencillas</strong><span class="recipe-desc">Platos fáciles, con pocos ingredientes y en poco tiempo.</span></span></div></button>
+  <button type="button" class="recipe-card" data-style="tradicionales" aria-pressed="false" aria-label="Elegir recetas tradicionales">
+   <div class="recipe-photo"><img src="../assets/imagenes-compartidas/9ea332981574ef7e689b.webp" alt="Guiso tradicional de garbanzos" decoding="async"><span class="check-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 12 6 6L21 5"/></svg></span></div>
+   <div class="recipe-bottom"><svg class="recipe-symbol" viewBox="0 0 80 80" aria-hidden="true"><path d="M12 44h56c0 17-12 26-28 26S12 61 12 44Z"/><path d="M18 71h44"/><path d="M27 34c-8-9 9-12 1-23m14 23c-8-9 9-12 1-23m13 23c-8-9 9-12 1-23"/></svg>
+    <span class="recipe-line"></span><span><strong class="recipe-name">Tradicionales</strong><span class="recipe-desc">Recetas caseras de siempre, saludables y equilibradas.</span></span></div></button>
+ </div>
+ <div class="next-action"><button type="button" class="next-btn" id="next" aria-label="Confirmar el tipo de recetas y continuar">Siguiente <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+ <button type="button" class="info" id="information"><svg><use href="#ico-info"/></svg><span class="info-divider"></span><span>Información, privacidad y condiciones de uso (leer antes de utilizar)</span></button>
+ </section></div>
+</main></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-card"><div class="modal-title" id="modal-title">Información y privacidad</div><div class="modal-content" id="modal-description">Esta pantalla es un prototipo HTML local para validar el diseño. La elección del tipo de recetas se confirma al pulsar «Siguiente».</div><div class="modal-actions"><button type="button" id="modal-close">Entendido</button></div></div></div>
+<script>
+(()=>{'use strict';
+ const KEY='dieta-facil-3-estilo-recetas';
+ const styles={rapidas:'Económicas y sencillas',tradicionales:'Tradicionales'};
+ const cards=[...document.querySelectorAll('.recipe-card')];
+ const toast=document.getElementById('toast');let toastTimer;
+ const message=text=>{toast.textContent=text;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.hidden=true},3900)};
+ let chosen='rapidas';
+ try{const prev=localStorage.getItem(KEY);if(styles[prev])chosen=prev;}catch(err){}
+ function paint(){for(const card of cards){const selected=card.dataset.style===chosen;card.classList.toggle('selected',selected);card.setAttribute('aria-pressed',String(selected));}}
+ function select(v){if(!styles[v])return;chosen=v;paint();/* Solo seleccionar: no confirmar ni avanzar. */}
+ cards.forEach(card=>card.addEventListener('click',()=>select(card.dataset.style)));
+ window.DF3_STYLE={apply:select};
+ paint();
+ // La decisión solo se confirma al pulsar Siguiente, nunca al elegir una tarjeta.
+ document.getElementById('next').addEventListener('click',()=>{
+   if(!styles[chosen]){message('Selecciona primero un tipo de recetas.');return;}
+   try{localStorage.setItem(KEY,chosen);sessionStorage.setItem('dieta-facil-3-recetas-confirmadas',chosen)}catch(e){}
+   window.dispatchEvent(new CustomEvent('dieta-facil:recetas-continuar',{detail:{estilo:chosen}}));
+   const modal=document.getElementById('modal');
+   document.getElementById('modal-title').textContent='Tipo de recetas confirmado';
+   document.getElementById('modal-description').textContent='Has elegido «'+styles[chosen]+'». La selección queda confirmada. Al integrar los paneles, este botón abrirá Mi semana con el estilo seleccionado.';
+   modal.hidden=false;document.getElementById('modal-close').focus();
+ });
+ document.querySelectorAll('[data-nav]').forEach(el=>el.addEventListener('click',()=>{
+   if(el.dataset.nav==='Configuración'){message('Esta pantalla pertenece al recorrido de Configuración.');}
+   else{message('«'+el.dataset.nav+'» se conectará al integrar todos los HTML.');}
+ }));
+ document.getElementById('back').addEventListener('click',()=>message('El botón Volver se conectará al Panel 3: Configuración.'));
+ const modal=document.getElementById('modal');
+ document.getElementById('information').addEventListener('click',()=>{
+   document.getElementById('modal-title').textContent='Información y privacidad';
+   document.getElementById('modal-description').textContent='Esta pantalla es un prototipo HTML local para validar el diseño. La elección del tipo de recetas se confirma únicamente al pulsar «Siguiente». Al integrar los paneles con el programa Windows, se aplicarán las condiciones de uso y las comprobaciones nutricionales de la aplicación.';
+   modal.hidden=false;document.getElementById('modal-close').focus();
+ });
+ function close(){modal.hidden=true;document.getElementById('information').focus();}
+ document.getElementById('modal-close').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close()});
+})();
+</script>
+<script>window.DF3_PAGE="recetas";</script><script src="../puente.js"></script></body></html>

@@ -1,0 +1,25 @@
+/* Modernización visual compartida, sin cambiar tamaños de rejillas ni navegación. */
+@media screen {
+.sidebar{background:linear-gradient(155deg,#123f30,#063629 72%,#103e30);box-shadow:2px 0 8px #18372a24}
+.brand{background:#123f30}.brand img{object-fit:contain;object-position:center center}
+.nav-item,.nav-link{font-weight:620;text-shadow:none;border-radius:12px}
+.nav-item.active,.nav-link.active{background:#ead5a2;color:#123e2d;border-color:#e4c98f;box-shadow:none}
+.nav-divider{background:#bca26566;height:1px}
+.hero-heading h1,.hero h1{font-weight:700;letter-spacing:-1.1px;text-shadow:none}
+.hero-heading p,.hero p{color:#40584b;font-weight:450}
+.panel,.config-card,.recipe-card,.fast-card,.wk-card,.wk-stat,.k-stat,.k-week-panel,.menu-card,.shop-cat,.shop-stat{border-color:#e0d9c6;box-shadow:0 3px 14px #2b493314;background:#fffdf7;border-radius:18px}
+.panel-title,.config-card-header{background:linear-gradient(110deg,#24674b,#174b37);box-shadow:none}
+.panel-title h2,.config-card-header h2{font-weight:700;text-shadow:none}
+button:focus-visible{outline:3px solid #b68b39;outline-offset:3px}
+.generate,.next-btn,.wk-save{background:linear-gradient(110deg,#266b4b,#124a34);box-shadow:0 3px 9px #163c3026;text-shadow:none}
+.wk-stat-title,.k-stat span{font-family:'Segoe UI',Arial,sans-serif;font-weight:600;color:#40584b}
+.wk-stat-value{background:#e5efdf;border-radius:10px;color:#174b34;font-family:'Segoe UI',Arial,sans-serif}
+.wk-meal,.k-meal{background:#fffefa;border-color:#e7e3d6;box-shadow:0 2px 7px #2345330d;border-radius:14px}
+.wk-meal-kind,.k-meal-kind{color:#215e42;font-weight:650}
+.k-meal-kind{background:#e8efdf;border-color:#dbe5d2}
+.wk-kcal,.wk-day-summary .tag{background:#e4eddd;color:#1b5038;border-radius:10px}
+.wk-day.active,.k-day[aria-pressed="true"]{background:#dcebd8;color:#194b35;border-color:#b7cba9;box-shadow:none}
+.wk-day.active .wk-day-cal{background:#f3f8ed}
+.wk-small,.k-small,.k-btn{background:#fffdf7;border-color:#d7c6a0;box-shadow:none}
+.wk-small:hover,.k-small:hover,.k-btn:hover{background:#eaf1e4}
+}

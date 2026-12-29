@@ -1,0 +1,60 @@
+﻿DIETA FÁCIL 3.9.9 — PRUEBA EN WINDOWS
+==================================
+[ ] Exportar biblioteca y cerrar 3.9.8 antes de instalar sobre ella.
+[ ] Instalar con Inno Setup 7 en Program Files y comprobar versión 3.9.9.
+[ ] Abrir Inicio; verificar el fondo marmolado, iconos, botones y tipografía.
+[ ] Abrir Objetivo y Configuración; comprobar que no aparecen recargas/parpadeos.
+[ ] Navegar entre Inicio, Recetas, Ayuno, Keto, Compra y Biblioteca.
+[ ] Generar dieta por recetas, alimentos, ayuno y Keto; verificar cantidades.
+[ ] Guardar menú nuevo en Biblioteca, cerrar app, abrirla y recuperarlo.
+[ ] Comprobar cambios del perfil y del objetivo después de guardar un menú.
+[ ] Comprobar PDF, impresión y «Marcar todo» en la lista de compra.
+[ ] Comprobar todas las imágenes y fondos tras la optimización de recursos.
+[ ] Abrir «Archivo > Abrir diagnóstico del último arranque» para comparar tiempos.
+[ ] Repetir pruebas en otro PC Windows x64; comprobar acceso directo y desinstalador.
+NOTA: Los tiempos del registro son acumulados desde inicio, no latencias por vista.
+
+PRUEBAS NUEVAS 3.9.1 (objetivo manual de prueba 1.850 kcal):
+[ ] 3 comidas + proteína e hidratos adicionales separados: 5 tomas.
+[ ] 3 comidas + ambos juntos sustituyendo desayuno: 2 comidas + 1 toma.
+[ ] 3 comidas + proteína dentro e hidratos fuera: 2 comidas + 2 tomas.
+[ ] 4 comidas + dos batidos sustitutivos separados: 2 comidas + 2 tomas.
+[ ] Creatina pura siempre aparte; si se introducen calorías de producto comercial, comprobar suma.
+[ ] Confirmar objetivo total ±5 %, no añadir las calorías por encima del objetivo.
+[ ] Guardar/importar/exportar menú nuevo, revisar que un menú anterior no se reinterpreta.
+[ ] Ayuno: horas dentro de ventana; Keto: rechazar hidratos incompatibles.
+[ ] Revisar PDF de 7 días, listado de compra, encabezados de impresión y medidas caseras.
+[ ] Comprobar aviso si se intenta dejar una sola comida ordinaria.
+
+PRUEBAS 3.9.5
+[ ] Generar recetas económicas y tradicionales de 7 días, 4 tomas, con 1500/1800/2225 kcal de prueba.
+[ ] Revisar repetición de proteína, arroz/pasta, meriendas y tamaño del pan.
+[ ] Generar recetas con suplementos, ayuno y exclusiones; revisar PDF y compra.
+[ ] Confirmar que los menús guardados de 3.9.2 permanecen intactos.
+
+[ ] Generar 7 días de 1.500 kcal y 5 tomas en ambas colecciones; revisar meriendas sencillas y medidas.
+[ ] Comprobar que los menús 3.9.3 guardados se conservan.
+
+[ ] Generar dietas nuevas de 7 días en ambas colecciones y revisar lista de compra, variedad de frutas y verduras, cantidades y exclusiones.
+[ ] Comprobar que las dietas guardadas en 3.9.4 no se alteran al abrirlas.
+[ ] Comprobar el nombre y la existencia del instalador 3.9.7 y el mensaje final de construcción.
+
+PRUEBAS 3.9.7
+[ ] Lista: cantidades netas y compra orientativa separadas, incluidos formatos y advertencias.
+[ ] Marcar todo, desmarcar, reabrir lista y comprobar persistencia de marcas.
+[ ] Imprimir y guardar PDF de selección parcial y total; comprobar que no se cortan textos.
+[ ] Verificar pasta seca/cocida, atún escurrido, huevos y leche g/ml, y suplementos.
+
+PRUEBAS NUEVAS DE RACIONES 3.9.7
+[ ] Generar recetas económicas y tradicionales con 3, 4 y 5 tomas. Comparar huevos, yogures, leche, fruta, aceite y atún con cantidades y calorías.
+[ ] Generar por alimentos y Keto. Comprobar huevos enteros cuando resulte viable; comprobar HC Keto <=35 g/día.
+[ ] Comprobar lista de compra, PDF y reapertura de menús guardados sin recálculo.
+
+PRUEBAS NUEVAS DE FIABILIDAD 3.9.8
+[ ] Generar semanas de 1200 kcal y 5 tomas en ambas colecciones.
+[ ] Probar 2800 y 3000 kcal por alimentos con 3 y 4 tomas.
+[ ] Si no se alcanza el objetivo, comprobar aviso de bloqueo y que no se guarda un menu incompleto.
+[ ] Comprobar tiempos de generacion, compra, PDF y guardado de menus nuevos.
+
+[ ] Generar dietas nuevas y comprobar lista de compra: líquidos con volumen aproximado y lentejas/garbanzos en seco cuando proceda.
+[ ] Comprobar actualización desde 3.9.8, conservar biblioteca y tiempos de generación.

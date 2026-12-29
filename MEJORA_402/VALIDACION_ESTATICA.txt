@@ -1,0 +1,16 @@
+11 HTML: mismos identificadores, scripts y controles interactivos. CSS sin errores de sintaxis detectados. 10 paneles enlazan recursos visuales locales. Código JS de ejecución, SQLite, Program.cs y UpdateChecker.cs idénticos al ZIP base. MainWindow conserva coordinación de inicio y rutas de datos. GUID del instalador idéntico.
+
+DietaFacil.Windows/Content/fase3_vistas.js
+DietaFacil.Windows/Content/motor_29.js
+DietaFacil.Windows/Content/motor_29_respaldo.js
+DietaFacil.Windows/Content/aplicacion.js
+DietaFacil.Windows/Content/puente.js
+DietaFacil.Windows/Content/integridad.js
+DietaFacil.Windows/Content/catalogo_maestro_38.js
+DietaFacil.Windows/Content/fase2_semana.js
+DietaFacil.Windows/Content/datos_fase2.js
+DietaFacil.Windows/Content/motor_29_catalogos.js
+DietaFacil.Windows/Content/generacion_worker.js
+DietaFacil.sqlite
+DietaFacil.Windows/Program.cs
+DietaFacil.Windows/UpdateChecker.cs

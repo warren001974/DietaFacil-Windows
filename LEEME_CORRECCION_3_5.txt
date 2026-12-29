@@ -1,0 +1,4 @@
+Dieta Fácil 3.5.0
+Ejecutar 01_CREAR_INSTALADOR_WINDOWS.cmd.
+Corrección de objetivo energético automático Mifflin-St Jeor, déficit 15%, superávit 10%. Los menús guardados no se recalculan. Los objetivos antiguos sin marca manual se recalculan al cargar el perfil. Si se había elegido un objetivo manual, introducirlo de nuevo.
+Límites técnicos: 1200–4000 kcal. Estimaciones para adultos, no prescripción clínica.

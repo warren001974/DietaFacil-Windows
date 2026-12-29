@@ -1,0 +1,10 @@
+OK: El host solicita carga antes de guardar nada
+OK: Se migra el estado del perfil WebView2 al archivo Windows
+OK: La dieta del motor se genera y se almacena
+OK: Guardar menú envía documento completo a Windows
+OK: La confirmación de guardado se muestra tras respuesta nativa
+OK: Se crea una nueva pantalla una sola vez
+OK: La navegación de vuelta reutiliza el mismo iframe
+OK: La apertura recupera la biblioteca persistida desde disco
+
+8 pruebas de guardado nativo y navegación superadas.

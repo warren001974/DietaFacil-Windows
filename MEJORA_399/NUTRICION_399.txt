@@ -1,0 +1,7 @@
+{
+  "recetas": 218,
+  "liquidosAproximados": 11,
+  "estadosPeso": 118,
+  "comparacionCon398": true,
+  "resultado": "OK"
+}

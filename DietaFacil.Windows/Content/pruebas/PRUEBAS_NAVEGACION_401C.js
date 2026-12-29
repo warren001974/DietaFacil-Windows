@@ -1,0 +1,34 @@
+/* Simula DOM con instancias de HTMLIFrameElement, cargas incompletas, mensajes y fotogramas. No reproduce compositor nativo. */
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..'),elements=new Map(),events={},store=new Map(),timers=new Map(),raf=[];let serial=0,tid=0;
+class Element{constructor(id){this.id=id;this.dataset={};this.handlers={};this.style={};this.classes=new Set();this.classList={add:x=>this.classes.add(x),remove:x=>this.classes.delete(x),contains:x=>this.classes.has(x)};this.contentWindow={messages:[],postMessage(m){this.messages.push(m)},focus(){},print(){}}}addEventListener(n,f){this.handlers[n]=f}appendChild(){}focus(){}click(){} }
+class Frame extends Element{constructor(id){super(id);this.contentDocument={readyState:'complete',URL:'about:blank'}}set src(v){this._src=v;this.contentDocument={readyState:'loading',URL:'https://dietafacil.local/'+v}}get src(){return this._src}load(){this.contentDocument.readyState='complete';this.handlers.load?.()}}
+function el(id){if(!elements.has(id))elements.set(id,id==='view'||id==='modalFrame'?new Frame(id):new Element(id));return elements.get(id)}
+const profile={peso:'73',altura:'174',edad:'42',sexo:'mujer',actividad:'moderada',modalidad:'alimentos',restricciones:[]},goal={objetivo:'mantener',calorias:1850,origen:'manual'},config={dias:5,tomas:3,suplementos:'sin',contabilizacion:'fuera',seleccion:[],productos:{},alimentacion:'mediterranea'};
+store.set('dieta-facil-3-integracion-2026-v3',JSON.stringify({profile,goal,config,mode:'alimentos',menus:[],weeks:{}}));
+const document={getElementById:el,createElement(){const id='frame-'+(++serial),f=new Frame(id);elements.set(id,f);return f},addEventListener(n,f){(events[n]??=[]).push(f)}};
+const ctx={document,window:{HTMLIFrameElement:Frame,DF3_DATOS:Object.fromEntries(['semana_recetas','semana_alimentos','keto'].map(k=>[k,{defaultWeek:Array.from({length:7},()=>['a','b','c']),meals:{a:{},b:{},c:{}}}])),addEventListener(n,f){(events[n]??=[]).push(f)},requestAnimationFrame:f=>raf.push(f)},localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},globalThis:null,structuredClone,console,setTimeout:(f,ms)=>{timers.set(++tid,{f,ms});return tid},clearTimeout:id=>timers.delete(id),requestAnimationFrame:f=>raf.push(f),Blob,URL,Date,Math,crypto:{randomUUID:()=>`uuid-${Math.random()}`}};
+ctx.globalThis=ctx;vm.createContext(ctx);for(const n of ['motor_29_catalogos.js','catalogo_maestro_38.js','motor_29.js','integridad.js','aplicacion.js'])vm.runInContext(fs.readFileSync(path.join(root,n),'utf8'),ctx,{filename:n});
+const emit=(frame,type,data={})=>{for(const f of events.message||[])f({source:frame.contentWindow,data:{df3:true,type,...data}})};
+const cover=()=>el('navigationWait').classList.contains('show'),visible=()=>[...elements.values()].find(x=>x.classList.contains('active')),tick=()=>{assert.ok(raf.length);raf.shift()()},flush=()=>{while(raf.length)tick()},init=f=>f.contentWindow.messages.at(-1),ack=(f,success=true,token=init(f).navigationToken)=>emit(f,'panel-applied',{navigationToken:token,success});
+let count=0;function ok(n,f){f();count++;console.log('OK:',n)}
+const home=el('view');
+ok('Inicio conserva cubierta mientras se carga el documento',()=>{assert.ok(cover());assert.equal(visible(),undefined);assert.equal(home.src,'pantallas/inicio.html');emit(home,'ready');assert.equal(init(home),undefined)});
+ok('Una carga about:blank no activa el panel',()=>{const doc=home.contentDocument;home.contentDocument={readyState:'complete',URL:'about:blank'};home.handlers.load();assert.equal(init(home),undefined);assert.ok(cover());home.contentDocument=doc});
+ok('Una señal load no activa sin contexto aplicado',()=>{home.load();assert.ok(init(home).navigationToken);assert.equal(visible(),undefined);assert.ok(cover())});
+ok('Una confirmación con token incorrecto no activa',()=>{ack(home,true,init(home).navigationToken+1);assert.equal(raf.length,0);assert.ok(cover())});
+ok('Al confirmar, la cubierta sigue dos fotogramas después de activar Inicio',()=>{ack(home);tick();assert.equal(visible(),home);assert.ok(cover());tick();assert.ok(cover());tick();assert.equal(cover(),false)});
+emit(home,'navigate',{target:'objetivo'});const obj=el('frame-1');
+ok('Objetivo mantiene Inicio visible durante carga y contexto',()=>{assert.ok(cover());assert.equal(visible(),home);obj.load();assert.equal(visible(),home);emit(obj,'ready');assert.equal(obj.contentWindow.messages.length,1)});
+ok('Objetivo cambia tras confirmación, no antes',()=>{ack(obj);flush();assert.equal(visible(),obj);assert.equal(cover(),false)});
+emit(obj,'navigate',{target:'configuracion'});const cfg=el('frame-2');cfg.load();
+ok('Configuración descarta confirmación de otro panel',()=>{ack(obj);assert.equal(visible(),obj);assert.ok(cover());ack(cfg);flush();assert.equal(visible(),cfg);assert.equal(cover(),false)});
+ok('Regreso a un panel en caché no recarga ni reenvía contexto igual',()=>{const old=init(obj);emit(cfg,'navigate',{target:'objetivo'});flush();assert.equal(visible(),obj);assert.equal(init(obj),old);assert.equal(cover(),false)});
+ok('Fallo de renderizado conserva panel anterior y libera cubierta',()=>{emit(obj,'navigate',{target:'biblioteca'});const lib=el('frame-3');lib.load();ack(lib,false);assert.equal(visible(),obj);assert.equal(cover(),false);assert.ok(el('ask').classList.contains('show'));el('askClose').onclick()});
+ok('Timeout conserva panel anterior y descarta la confirmación tardía',()=>{emit(obj,'navigate',{target:'biblioteca'});const lib=el('frame-3');const t=[...timers.values()].find(t=>t.ms===25000);assert.ok(t);t.f();assert.equal(visible(),obj);assert.equal(cover(),false);ack(lib);assert.equal(raf.length,0);el('askClose').onclick()});
+ok('Un segundo intento vuelve a solicitar contexto correctamente',()=>{emit(obj,'navigate',{target:'biblioteca'});const lib=el('frame-3');ack(lib);flush();assert.equal(visible(),lib);assert.equal(cover(),false)});
+// Generación real con semilla de prueba y ruta síncrona de compatibilidad; no se modifica la nutrición.
+const lib=el('frame-3');emit(lib,'navigate',{target:'semana_alimentos'});assert.ok(el('busy').classList.contains('show'));tick();tick();const week=el('frame-4');week.load();const m=init(week);
+ok('Generación conserva ambos avisos hasta que Mi semana confirma sus comidas',()=>{assert.ok(cover());assert.ok(el('busy').classList.contains('show'));assert.equal(visible(),lib);ack(week);assert.equal(raf.length,0);emit(week,'rendered',{renderToken:m.renderToken,success:true});tick();assert.equal(visible(),week);assert.ok(cover());assert.ok(el('busy').classList.contains('show'));flush();assert.equal(cover(),false);assert.equal(el('busy').classList.contains('show'),false)});
+console.log(`${count} comprobaciones de coordinación superadas.`);

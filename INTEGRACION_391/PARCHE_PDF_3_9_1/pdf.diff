@@ -1,0 +1,79 @@
+--- a/DietaFacil.Windows/Content/aplicacion.js
++++ b/DietaFacil.Windows/Content/aplicacion.js
+@@ -462,30 +462,38 @@
+  function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+  function renderPrintDocument(name=''){
+    const plan=planSnapshot();if(!plan)return '';
+-   const mode={recetas:'Por recetas',alimentos:'Por alimentos',keto:'Keto',ayuno:'Ayuno intermitente'}[state.mode]||'Por recetas';
+-   const goal=plan.objetivo?.calorias?`Objetivo utilizado para calcular esta dieta: ${escapeHtml(plan.objetivo.calorias)} kcal/día · energía estimada a partir del catálogo nutricional`:'Objetivo pendiente';
+-   const fasting=plan.modalidad==='ayuno'&&plan.protocoloAyuno?` · Ventana de alimentación ${escapeHtml(plan.protocoloAyuno.start)}–${escapeHtml(plan.protocoloAyuno.end)}`:'';
+-   const body=plan.dias.map(day=>`<section class="day"><h2>${escapeHtml(day.dia)} · ${escapeHtml(day.macros?.kcal??'—')} kcal estimadas</h2>${day.tomas.map(meal=>`<article class="meal"><div class="mealhead"><b>${escapeHtml(meal.toma)}</b><strong>${escapeHtml(meal.nombre)}</strong></div><ul>${(meal.cantidades||meal.medidasCaseras||[]).map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>${meal.pasos?.length?`<p class="steps"><b>Preparación:</b> ${escapeHtml(meal.pasos.join(' '))}</p>`:''}<p class="steps"><b>Estimación nutricional:</b> ${escapeHtml(meal.macros?.kcal??'—')} kcal · P ${escapeHtml(meal.macros?.proteinas??'—')} g · HC ${escapeHtml(meal.macros?.hidratos??'—')} g · G ${escapeHtml(meal.macros?.grasas??'sin dato')} g</p></article>`).join('')}${day.extraSuplementos?`<article class="meal"><div class="mealhead"><b>Suplementos</b><strong>Suplementos registrados por separado · ${escapeHtml(day.extraSuplementos.macros.kcal)} kcal</strong></div><ul>${day.extraSuplementos.cantidades.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul></article>`:''}</section>`).join('');
+-   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>DIETA FÁCIL · Menú completo</title><style>
+-   @page{size:A4;margin:12mm}*{box-sizing:border-box}html,body{margin:0;color:#173f32;background:white;font:11pt Arial,sans-serif}
+-   .wrap{max-width:190mm;margin:auto;padding:14px}.masthead{border-bottom:3px double #b4974b;padding-bottom:14px;margin-bottom:13px}
+-   .brand{font:bold 23pt Georgia,serif;color:#07573a}.brand em{color:#bc963e;font-style:normal}.sub{color:#567364;line-height:1.55}
+-   .pill{background:#f5f8f1;border-left:4px solid #c5a454;padding:10px 13px;margin:12px 0}
+-   .day{border:1px solid #d6c99a;border-radius:9px;margin:13px 0;padding:9px 13px;break-inside:avoid;page-break-inside:avoid}
+-   .day h2{font: bold 16pt Georgia,serif;color:#07583b;margin:0 0 5px;border-bottom:1px solid #e2d6b9;padding-bottom:6px}
+-   .meal{border-bottom:1px solid #e8e1d6;padding:6px 0;break-inside:avoid}.meal:last-child{border:0}
+-   .mealhead{display:flex;gap:9px;align-items:baseline}.mealhead b{min-width:92px;text-transform:uppercase;font-size:9pt;color:#3e7156}.mealhead strong{font-size:11pt}
+-   ul{margin:5px 0 0 24px;padding:0;columns:2;column-gap:16px}li{break-inside:avoid;margin:3px 0;color:#333}.steps{margin:5px 0 0 0;color:#555;font-size:9pt}
+-   .notice{border:1px solid #b4914b;background:#fffbef;padding:9px 13px;font-size:9.5pt;line-height:1.5;margin:11px 0;}
+-   footer{font-size:8pt;color:#657368;text-align:center;margin-top:12px}
+-   @media print{.wrap{max-width:100%;padding:0}.day{border-radius:3px}}
+-   </style></head><body><div class="wrap"><header class="masthead"><div class="brand">DIETA <em>FÁCIL</em></div><div class="sub">Plan de alimentación completo · ${plan.dias.length} días · ${plan.configuracion.tomas} tomas/día</div><div><strong>${name?'Preparado para: '+escapeHtml(name):'Menú semanal'}</strong> · ${escapeHtml(mode)}${fasting}</div><div class="sub">${goal}</div></header>
+-   <div class="notice"><b>MOTOR ${escapeHtml(plan.engine)} · CÁLCULO ORIENTATIVO:</b> los ingredientes y macronutrientes son estimaciones. Equivalencias caseras orientativas. No se certifican alergias, trazas ni composición de suplementos; no constituye una prescripción personalizada.</div>
+-   ${body}<footer>Dieta Fácil · Vista de exportación e impresión · Cantidades calculadas, no validadas clínicamente; medidas caseras aproximadas</footer></div></body></html>`;
++   const cfg=plan.configuracion||{}, esc=escapeHtml;
++   const fmt=v=>v===null||v===undefined||v===''||!Number.isFinite(Number(v))?'—':Number(v).toLocaleString('es-ES',{maximumFractionDigits:1});
++   const clean=v=>String(v??'').replace(/\s*·\s*(HEREDADO_PENDIENTE_REVISION|USDA_COTEJADO_CONDICIONAL|COMERCIAL_O_EDITORIAL_CONDICIONAL)\b/g,'');
++   const modes={recetas:'Por recetas',alimentos:'Por alimentos',keto:'Keto',ayuno:'Ayuno intermitente'};
++   const mode=modes[plan.modalidad]||'Plan de alimentación';
++   const fasting=plan.modalidad==='ayuno'&&plan.protocoloAyuno?` · Ventana ${esc(plan.protocoloAyuno.start)}–${esc(plan.protocoloAyuno.end)}`:'';
++   const metrics=['kcal','proteinas','hidratos','grasas'];
++   const sum=meals=>Object.fromEntries(metrics.map(k=>[k,meals.some(m=>m.macros?.[k]==null||!Number.isFinite(Number(m.macros[k])))?null:meals.reduce((s,m)=>s+Number(m.macros[k]),0)]));
++   const macro=m=>`${fmt(m?.kcal)} kcal · Proteínas ${fmt(m?.proteinas)} g · Hidratos ${fmt(m?.hidratos)} g · Grasas ${fmt(m?.grasas)} g`;
++   const isSupp=m=>m.suplemento===true||m.slot==='supp';
++   const mealHtml=(m,extra=false)=>{
++     const supp=isSupp(m)||extra;
++     const label=supp?(extra?'Suplementación aparte':'Toma de suplementación'):m.toma;
++     const quantities=(m.cantidades?.length?m.cantidades:m.medidasCaseras)||[];
++     return `<article class="meal${supp?' supp':''}"><div class="mealhead"><b>${esc(label)}</b><strong>${esc(clean(m.nombre||''))}</strong></div>${m.hora?`<p class="steps">Hora: ${esc(m.hora)}</p>`:''}<ul>${quantities.map(x=>`<li>${esc(clean(x))}</li>`).join('')}</ul>${m.pasos?.length?`<p class="steps"><b>Preparación:</b> ${esc(m.pasos.join(' '))}</p>`:''}<p class="steps">${macro(m.macros)}</p></article>`;
++   };
++   const body=plan.dias.map(day=>{
++     const meals=day.tomas||[], extras=Array.isArray(day.extraSuplementos)?day.extraSuplementos:day.extraSuplementos?[day.extraSuplementos]:[];
++     const food=meals.filter(m=>!isSupp(m)), supplements=[...meals.filter(isSupp),...extras];
++     const a=sum(food),b=sum(supplements);
++     const legacyExtra=extras.length&&cfg.contabilizacion==='fuera'&&Number(b.kcal)>0&&Math.abs(Number(day.macros?.kcal)-Number(plan.objetivo?.calorias)-Number(b.kcal))<=Number(plan.objetivo?.calorias)*.05;
++     return `<section class="day"><h2>${esc(day.dia)} <span>${fmt(day.macros?.kcal)} kcal</span></h2><p class="daily">${macro(day.macros)}</p><p class="count">${food.length} ${food.length===1?'comida ordinaria':'comidas ordinarias'} · ${meals.filter(isSupp).length} ${meals.filter(isSupp).length===1?'toma':'tomas'} de suplementación en el menú${extras.length?' · suplementación aparte':''}</p>${meals.map(m=>mealHtml(m)).join('')}${extras.map(m=>mealHtml(m,true)).join('')}${supplements.length?`<div class="summary"><b>Desglose energético</b><div>Alimentación: ${fmt(a.kcal)} kcal · Suplementación: ${fmt(b.kcal)} kcal</div><div>Total diario: ${fmt(day.macros?.kcal)} kcal</div>${legacyExtra?'<div>El plan guardado suma la suplementación al objetivo de alimentación.</div>':''}</div>`:''}</section>`;
++   }).join('');
++   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Dieta Fácil · Plan de alimentación</title><style>
++   @page{size:A4;margin:12mm}*{box-sizing:border-box}html,body{margin:0;color:#173f32;background:white;font:10.5pt Arial,sans-serif}
++   .wrap{max-width:190mm;margin:auto;padding:14px}.masthead{border-bottom:3px double #b4974b;padding-bottom:10px;margin-bottom:10px}.brand{font:bold 23pt Georgia,serif;color:#07573a}.brand em{color:#bc963e;font-style:normal}.sub{color:#567364;line-height:1.5}
++   .day{border:1px solid #d6c99a;border-radius:6px;margin:12px 0;padding:9px 12px;break-inside:avoid}.day h2{font:bold 16pt Georgia,serif;color:#07583b;margin:0 0 5px;border-bottom:1px solid #e2d6b9;padding-bottom:5px}.day h2 span{float:right;font-size:13pt}.daily,.count{font-size:9pt;margin:4px 0;color:#415b4c}.meal{border-bottom:1px solid #e8e1d6;padding:6px 0;break-inside:avoid}.mealhead{display:flex;gap:9px;align-items:baseline}.mealhead b{min-width:92px;text-transform:uppercase;font-size:9pt;color:#3e7156}.mealhead strong{font-size:11pt}ul{margin:5px 0 0 20px;padding:0;columns:2;column-gap:18px}li{break-inside:avoid;margin:3px 0;color:#333}.steps{margin:4px 0 0;color:#444;font-size:9pt}.supp{background:#f8f6ed;padding:7px}.summary{font-size:9pt;background:#f2f6f1;padding:7px;margin-top:5px;break-inside:avoid}.notice{font-size:9pt;line-height:1.4;margin:10px 0;color:#526357}footer{font-size:8pt;color:#657368;text-align:center;margin-top:10px}@media print{.wrap{max-width:100%;padding:0}.day{border-radius:3px}}
++   </style></head><body><div class="wrap"><header class="masthead"><div class="brand">DIETA <em>FÁCIL</em></div><div class="sub">Plan de alimentación · ${plan.dias.length} días · ${esc(cfg.tomas??'—')} tomas solicitadas/día</div><div><strong>${name?'Preparado para: '+esc(name):'Menú semanal'}</strong> · ${esc(mode)}${fasting}</div><div class="sub">Objetivo configurado: ${fmt(plan.objetivo?.calorias)} kcal/día</div></header><div class="notice">Valores nutricionales estimados y medidas caseras aproximadas. No se certifican alergias, trazas ni composición de suplementos. No constituye una prescripción personalizada.</div>${body}<footer>Dieta Fácil · Plan de alimentación</footer></div></body></html>`;
+  }
+  function openPrintPreview(purpose='imprimir'){
+    if(!verifyWeek())return ask('Dieta pendiente de regeneración','El objetivo o los datos del perfil no coinciden con los del último cálculo. Genera una dieta nueva o abre un menú guardado.');
+-   $('printName').value='';$('printHelp').textContent=purpose==='pdf'?'Para guardar: pulsa «Guardar como PDF», selecciona «Guardar como PDF» como impresora y elige nombre y carpeta.':'Revisa el menú completo antes de enviarlo a la impresora.';
++   $('printName').value='';$('printHelp').textContent=purpose==='pdf'?'Para guardar: pulsa «Guardar como PDF», selecciona «Guardar como PDF» como impresora, desactiva «Encabezados y pies de página» si aparece y elige nombre y carpeta.':'Revisa el menú completo antes de enviarlo a la impresora.';
+    printFrame.srcdoc=renderPrintDocument();printLayer.classList.add('show');
+  }
+  function showSaveOptions(){
+@@ -500,7 +508,7 @@
+  $('closePrint').onclick=()=>printLayer.classList.remove('show');
+  function printDocument(){if(!printFrame.contentWindow)return;printFrame.contentWindow.focus();printFrame.contentWindow.print()}
+  $('printPlan').onclick=printDocument;
+- $('savePdfPlan').onclick=()=>{ $('printHelp').textContent='En el diálogo selecciona «Guardar como PDF»; después podrás elegir carpeta y nombre de archivo.';printDocument()};
++ $('savePdfPlan').onclick=()=>{ $('printHelp').textContent='En el diálogo selecciona «Guardar como PDF»; desactiva «Encabezados y pies de página» si aparece y elige carpeta y nombre de archivo.';printDocument()};
+ 
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(printLayer.classList.contains('show'))printLayer.classList.remove('show');else if($('saveOptions').classList.contains('show'))closeSaveOptions();else if(activeModal)closeModal()}});
+  // Acceso a un respaldo JSON local sin duplicar botones ya aprobados: Ctrl+Alt+B.
+--- a/DietaFacil.Windows/Content/index.html
++++ b/DietaFacil.Windows/Content/index.html
+@@ -1,4 +1,4 @@
+-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dieta Fácil 3.0 — Prototipo integrado</title><style>
++<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dieta Fácil · Plan de alimentación</title><style>
+ *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;font-family:Arial,sans-serif;background:#f5f1e9;color:#133c2a}
+ #panelHost{position:relative;width:100%;height:100%;background:#f5f1e9;overflow:hidden}
+ .panel-view{position:absolute;inset:0;border:0;display:block;width:100%;height:100%;background:#f5f1e9;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(3px);transition:opacity 120ms ease-out,transform 120ms ease-out}

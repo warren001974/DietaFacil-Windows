@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Dieta Fácil 3.0 · Renombrar menú</title>
+<style>
+:root{--verde:#004a34;--verde-oscuro:#002e22;--verde-medio:#087c52;--dorado:#d1a037;--oro-claro:#f8e8b4;--texto:#083323;--marfil:#fffaf1;--sombra:0 20px 54px #082b2150}
+*{box-sizing:border-box}
+html{min-height:100%;background:#f1f1e9}
+body{margin:0;min-height:100dvh;color:var(--texto);font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(125deg,#e9f0e9 0%,#fcfaf4 50%,#e4ebdf 100%)}
+button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #f6c745;outline-offset:3px}
+.scene{min-height:100dvh;display:grid;place-items:center;position:relative;padding:22px;isolation:isolate}
+.scene:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.34;filter:blur(5px);background:linear-gradient(90deg,#004a33 0 18%,transparent 18%),repeating-linear-gradient(145deg,#fffefb 0 45px,#c8cbb9 47px,#faf8f2 52px,#faf8f2 180px)}
+.scene:after{content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;background:#f8f8f23d}
+.modal{position:relative;overflow:hidden;width:min(960px,100%);border:3px solid #d3a130;border-radius:26px;background:linear-gradient(135deg,#fffdf9,#fdfaf3 42%,#f6f2e8);box-shadow:var(--sombra),inset 0 0 0 2px #fff5c8;isolation:isolate}
+.modal:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(127deg,transparent 0 87px,#cbbba139 90px,transparent 92px,transparent 255px),radial-gradient(ellipse at 75% 20%,#ffffffd9 0%,transparent 75%);opacity:.65}
+.modal:after{content:"";position:absolute;pointer-events:none;bottom:0;left:0;right:0;height:45px;z-index:-1;background:linear-gradient(165deg,#ca9528,#ffefad 24%,#c18b28 31%,#006d4a 47%,#003524);clip-path:polygon(0 26%,20% 100%,80% 100%,100% 26%,100% 100%,0 100%)}
+.top{display:flex;align-items:center;gap:20px;min-height:80px;padding:12px 24px;color:white;background:linear-gradient(100deg,#006443,#003a2a 40%,#006847 78%,#003a2b);border-bottom:4px double #eccd75;box-shadow:inset 0 3px 0 #f7dc7e,0 4px 9px #142c1a30}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font:700 clamp(20px,2.1vw,31px)/1 Georgia,'Times New Roman',serif;text-shadow:0 2px #00291c}
+.logo strong{color:#f8d879}.logo svg{width:44px;height:44px;color:#f8d677;flex:none}
+.top-rule{flex:1;min-width:20px;height:2px;background:linear-gradient(90deg,transparent,#f4d278,transparent)}
+.window-title{display:flex;align-items:center;gap:12px;white-space:nowrap;font:700 clamp(20px,2.2vw,31px)/1.1 Georgia,'Times New Roman',serif;text-shadow:0 1px #003c2b}
+.window-title svg{width:37px;height:37px;color:#ffd980}
+.top-close{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;border:2px solid #f2d678;border-radius:11px;color:#ffe4a4;background:#003522;font-size:31px;line-height:1;flex:none}
+.top-close:hover{background:#08714d}
+.body{padding:26px 34px 53px}
+.intro{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:22px;margin:0 0 25px}
+.art{min-height:154px;border-right:2px solid #d2a341;display:grid;place-items:center;color:#b58725}.art svg{width:162px;height:150px;filter:drop-shadow(2px 4px 2px #84764d40)}
+.intro h1{margin:0 0 14px;font:700 clamp(34px,4vw,51px)/1.08 Georgia,'Times New Roman',serif;color:#063923;letter-spacing:-.7px}
+.subtitle{display:inline-block;margin:0;padding:9px 21px;border-radius:22px;color:#263b27;background:linear-gradient(95deg,#f5e2af,#fff1c8);font:600 clamp(16px,1.55vw,20px)/1.3 Georgia,'Times New Roman',serif}
+.form{display:grid;gap:16px}
+.field-line{display:grid;grid-template-columns:31% minmax(0,1fr);align-items:center;min-height:67px;overflow:hidden;border:1.8px solid #c99d39;border-radius:16px;background:linear-gradient(105deg,#fffef9,#f7e6be);box-shadow:0 4px 8px #3d31251e}
+.field-label{height:100%;display:flex;align-items:center;padding:14px 21px;background:linear-gradient(110deg,#006441,#003e2e);color:#fff;font:700 clamp(17px,2vw,24px)/1.15 Georgia,'Times New Roman',serif}
+.old-name{padding:14px 22px;font:700 clamp(19px,2vw,25px)/1.2 Georgia,'Times New Roman',serif;color:#263524;overflow-wrap:anywhere}
+.field-line.new{background:#fff;border:2px solid #cda13d;box-shadow:0 0 0 3px #f2e3b8aa,0 4px 9px #283b262a}
+.field-line.new:focus-within{border-color:#07844d;box-shadow:0 0 0 3px #bde9ce,0 4px 9px #283b262a}
+.input-wrap{display:flex;align-items:center;gap:8px;min-width:0;padding:8px 11px}
+.input-wrap input{width:100%;min-width:0;padding:5px 4px;border:0;outline:none;background:transparent;color:#12291f;font:700 clamp(18px,2vw,24px)/1.2 Georgia,'Times New Roman',serif}
+.clear{display:grid;place-items:center;flex:none;width:37px;height:37px;border:2px solid #d9bc74;border-radius:50%;background:#006644;color:white;font-size:24px;line-height:1}
+.clear:hover{background:#098759}
+.field-desc{margin:-7px 0 0 32%;font-size:13px;line-height:1.35;color:#607163}
+.field-desc.error{color:#b42d22;font-weight:700}
+.note{margin-top:21px;display:flex;align-items:center;gap:13px;padding:12px 18px;border:1px solid #e3c68a;border-radius:15px;background:#fff9e9;color:#385046;font-size:14px}
+.note svg{width:24px;height:24px;flex:none;color:#9f7623}
+.buttons{display:flex;align-items:center;justify-content:center;gap:23px;margin:26px 0 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:10px 28px;border-radius:35px;border:2px solid #bf8e24;box-shadow:inset 0 2px #fff9dd,0 5px 8px #2a2c1e2c;font:700 clamp(19px,2vw,26px)/1.12 Georgia,'Times New Roman',serif;transition:filter .12s,transform .12s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.btn:active{transform:translateY(1px)}
+.btn svg{width:32px;height:32px;flex:none}
+.btn.cancel{min-width:245px;color:#133b2a;background:linear-gradient(#fffdf9,#f4e6c4)}
+.btn.save{min-width:276px;color:#fff;background:linear-gradient(170deg,#06915a,#00472f 70%,#003b29);text-shadow:0 1px #003d29}.btn.save svg{color:#f9d56d}
+.btn:disabled{cursor:not-allowed;filter:grayscale(.65);opacity:.58;transform:none}
+.status-scene{display:none;max-width:770px;margin:0 auto;padding:24px 0;text-align:center}
+.status-scene.active{display:block}.main-scene.hidden{display:none}
+.status-icon{margin:0 auto 13px;display:grid;place-items:center;width:72px;height:72px;color:#fff;background:linear-gradient(#139965,#00643e);border:3px solid #e1bd61;border-radius:50%;font-size:43px;box-shadow:0 4px 8px #092e2540}
+.status-scene h2{font:700 clamp(28px,3vw,39px)/1.13 Georgia,serif;margin:0 0 12px}
+.status-scene p{font-size:17px;margin:0 0 8px;line-height:1.5}.status-scene .buttons{margin-top:26px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}
+@media (max-width:760px){.scene{padding:9px}.top{gap:8px;min-height:68px;padding:9px 13px}.logo{font-size:20px}.logo svg{width:33px;height:33px}.window-title{font-size:18px}.window-title svg{width:29px;height:29px}.top-rule{display:none}.top-close{width:36px;height:36px;font-size:26px}.body{padding:19px 14px 42px}.intro{grid-template-columns:105px 1fr;gap:13px}.art{min-height:120px}.art svg{width:94px;height:110px}.intro h1{font-size:32px}.subtitle{font-size:15px;padding:8px 12px}.field-line{grid-template-columns:1fr;gap:0}.field-label{min-height:42px}.old-name{padding:13px 16px}.field-desc{margin:-6px 0 0}.buttons{gap:10px}.btn{min-width:0!important;flex:1;padding:10px 9px;font-size:19px;min-height:55px}.btn svg{width:24px;height:24px}.note{font-size:13px}}
+@media (max-width:420px){.logo{font-size:16px}.logo svg{width:29px;height:29px}.window-title{font-size:16px}.window-title svg{width:23px;height:23px}.intro{grid-template-columns:1fr;text-align:center}.art{display:none}.intro h1{font-size:29px}.buttons{flex-direction:column}.btn{width:100%}}
+@media(max-height:670px) and (min-width:761px){.scene{padding:10px}.body{padding:15px 26px 36px}.intro{margin-bottom:16px}.art{min-height:112px}.art svg{height:108px}.field-line{min-height:59px}.form{gap:12px}.note{margin-top:13px}.buttons{margin-top:16px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+ <symbol id="leaf" viewBox="0 0 48 48"><path d="M7 37C3 18 18 6 39 5c-1 19-12 30-32 32Z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="2.5"/><path d="M9 36c8-9 16-15 28-24" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+ <symbol id="edit" viewBox="0 0 48 48"><path d="m8 31-3 12 12-3L42 15a6 6 0 0 0-9-9L8 31Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="m27 12 9 9M6 43h36" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+ <symbol id="save" viewBox="0 0 48 48"><path d="M7 5h30l6 6v32H5V7a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M13 5v16h21V5M14 43V29h20v14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 8h12v8H18Z" fill="currentColor"/></symbol>
+ <symbol id="info" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="3" fill="none"/><path d="M24 22v13" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="14" r="2.5" fill="currentColor"/></symbol>
+ <symbol id="brand" viewBox="0 0 48 48"><path d="M23 15C12 5 4 14 6 27s13 19 17 15c4 4 16-4 18-17 2-13-12-18-18-10Z" fill="none" stroke="currentColor" stroke-width="2.7"/><path d="M22 14c1-9 9-11 14-9-2 8-8 11-14 9Z" fill="currentColor"/><path d="M22 14c-3-7-7-9-12-8 0 7 5 10 12 8Z" fill="currentColor"/></symbol>
+ <symbol id="clipboard" viewBox="0 0 190 180"><defs><linearGradient id="cl-bg" x1="0" x2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#dae8df"/></linearGradient><linearGradient id="cl-gold" x1="0" x2="1"><stop stop-color="#9c701e"/><stop offset=".45" stop-color="#ffe9a0"/><stop offset="1" stop-color="#a06f0e"/></linearGradient></defs><g transform="rotate(-7 83 87)"><rect x="26" y="16" width="115" height="147" rx="13" fill="#064c36" stroke="#a47a23" stroke-width="3"/><rect x="34" y="26" width="99" height="129" rx="7" fill="url(#cl-bg)"/><rect x="58" y="8" width="50" height="22" rx="8" fill="url(#cl-gold)" stroke="#96711e" stroke-width="3"/><rect x="75" y="4" width="16" height="10" rx="5" fill="#fff6d2" stroke="#9b781e" stroke-width="2"/><circle cx="82" cy="60" r="12" fill="#78ae92" stroke="#275d45" stroke-width="2"/><path d="M58 92c1-24 47-24 49 0" fill="#78ae92" stroke="#275d45" stroke-width="2"/><path d="M50 110h64M50 123h52M50 137h48" stroke="#7b9786" stroke-width="4" stroke-linecap="round"/></g><g transform="rotate(16 150 94)"><path d="M146 24h11v113l-5 22-6-22V24Z" fill="url(#cl-gold)" stroke="#93691c" stroke-width="3"/><path d="M146 29h11M146 137h11" stroke="#947128" stroke-width="3"/><path d="M146 24v-13h11v13" fill="#004931" stroke="#ad7e1f" stroke-width="2"/></g><g transform="translate(12 135) scale(.8)"><path d="M1 30c17-42 37-49 57-44-7 27-22 43-57 44Z" fill="#13844e" stroke="#a6a02d" stroke-width="2"/><path d="M3 28C18 18 35 9 56-11" stroke="#d7b04a" stroke-width="3" fill="none"/></g></symbol>
+</svg>
+<div class="scene">
+ <section class="modal" role="dialog" aria-modal="true" aria-labelledby="titleTop">
+  <header class="top"><div class="logo"><svg aria-hidden="true"><use href="#brand"/></svg><span>Dieta Fácil <strong>3.0</strong></span></div><span class="top-rule"></span><div class="window-title" id="titleTop"><svg aria-hidden="true"><use href="#edit"/></svg>Renombrar menú</div><button class="top-close" id="closeTop" aria-label="Cerrar ventana" type="button">×</button></header>
+  <div class="body">
+   <div class="main-scene" id="formScene">
+    <div class="intro"><div class="art"><svg role="img" aria-label="Ilustración de un portapapeles y un bolígrafo"><use href="#clipboard"/></svg></div><div><h1>Renombrar menú</h1><p class="subtitle">Cambia el nombre de este menú.</p></div></div>
+    <form class="form" id="renameForm" autocomplete="off" novalidate>
+     <div class="field-line"><div class="field-label" id="currentLabel">Nombre actual:</div><output class="old-name" id="currentName" aria-labelledby="currentLabel">Mi menú semanal 1</output></div>
+     <div class="field-line new"><label class="field-label" for="newName">Nuevo nombre:</label><div class="input-wrap"><input id="newName" type="text" maxlength="70" value="Menú semanal equilibrado" aria-describedby="nameHelp" spellcheck="true" required><button class="clear" type="button" id="clearButton" title="Borrar texto" aria-label="Borrar nuevo nombre">×</button></div></div>
+     <p class="field-desc" id="nameHelp" aria-live="polite">El nombre debe ser diferente del actual y tener entre 1 y 70 caracteres.</p>
+     <div class="note"><svg aria-hidden="true"><use href="#info"/></svg><span>Solo cambiaremos el nombre. Los alimentos, las cantidades y los valores nutricionales permanecerán intactos.</span></div>
+     <div class="buttons"><button type="button" class="btn cancel" id="cancel"><span aria-hidden="true">✕</span> Cancelar</button><button class="btn save" id="saveButton" type="submit"><svg aria-hidden="true"><use href="#save"/></svg>Guardar nombre</button></div>
+    </form>
+   </div>
+   <div class="status-scene" id="statusScene" role="status" aria-live="polite">
+    <div class="status-icon" id="statusIcon">✓</div><h2 id="statusTitle">Nombre actualizado</h2><p id="statusText">El menú se ha renombrado correctamente.</p><p id="statusHint"></p><div class="buttons"><button class="btn save" type="button" id="reopen">Volver a abrir ventana</button></div>
+   </div>
+  </div>
+ </section>
+</div>
+<script>
+(function(){
+ 'use strict';
+ const KEY='DietaFacil3_Renombrar_Prototipo_v1';
+ const initial='Mi menú semanal 1';
+ let current=initial;
+ const $=id=>document.getElementById(id);
+ try{const stored=JSON.parse(localStorage.getItem(KEY)||'null');if(stored&&typeof stored.name==='string'&&stored.name.trim())current=stored.name.trim().slice(0,70)}catch{}
+ function paintCurrent(){ $('currentName').textContent=current }
+ function norm(value){return value.normalize('NFKC').trim().replace(/\s+/g,' ')}
+ function validate(){const v=norm($('newName').value),help=$('nameHelp');let err='';if(!v)err='Escribe un nombre para el menú.';else if(v.length>70)err='El nombre no puede superar los 70 caracteres.';else if(v.toLocaleLowerCase('es')===current.toLocaleLowerCase('es'))err='El nuevo nombre debe ser diferente del actual.';help.textContent=err||'El nombre debe ser diferente del actual y tener entre 1 y 70 caracteres.';help.classList.toggle('error',!!err);$('saveButton').disabled=!!err;$('newName').setAttribute('aria-invalid',err?'true':'false');return !err}
+ function showResult(mode){$('formScene').classList.add('hidden');$('statusScene').classList.add('active');if(mode==='save'){$('statusIcon').textContent='✓';$('statusTitle').textContent='Nombre actualizado';$('statusText').textContent='El menú ahora se llama «'+current+'».';$('statusHint').textContent='No se han modificado los alimentos ni las cantidades del menú.'}else{$('statusIcon').textContent='×';$('statusTitle').textContent='Operación cancelada';$('statusText').textContent='No se ha cambiado el nombre del menú.';$('statusHint').textContent='Puedes volver a abrir esta ventana cuando quieras.'}$('reopen').focus()}
+ function cancel(){showResult('cancel')}
+ function reopen(){paintCurrent();$('newName').value=current;$('formScene').classList.remove('hidden');$('statusScene').classList.remove('active');validate();$('newName').focus();$('newName').select()}
+ $('renameForm').addEventListener('submit',e=>{e.preventDefault();if(!validate()){$('newName').focus();return}const next=norm($('newName').value);current=next;try{localStorage.setItem(KEY,JSON.stringify({name:current,updatedAt:new Date().toISOString()}))}catch{console.warn('El navegador no permite almacenamiento local en este archivo.')}paintCurrent();showResult('save')});
+ $('newName').addEventListener('input',validate);$('clearButton').addEventListener('click',()=>{$('newName').value='';validate();$('newName').focus()});$('cancel').addEventListener('click',cancel);$('closeTop').addEventListener('click',cancel);$('reopen').addEventListener('click',reopen);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('statusScene').classList.contains('active')===false)cancel()});
+ paintCurrent();validate();
+})();
+</script>
+<script>window.DF3_MODAL="renombrar";</script><script src="../puente.js"></script></body>
+</html>

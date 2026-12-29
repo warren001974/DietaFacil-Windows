@@ -1,0 +1,27 @@
+OK: Recetas 7 días · 3 tomas (7 días, 3 tomas)
+OK: Recetas 7 días · 5 tomas (7 días, 5 tomas)
+OK: Recetas 5 días · 3 tomas (5 días, 3 tomas)
+OK: Recetas rápidas (7 días, 3 tomas)
+OK: Recetas tradicionales (7 días, 3 tomas)
+OK: Recetas vegetarianas (7 días, 3 tomas)
+OK: Recetas con exclusiones (7 días, 3 tomas)
+OK: Alimentos 7 días · 3 tomas (7 días, 3 tomas)
+OK: Alimentos 7 días · 5 tomas (7 días, 5 tomas)
+OK: Alimentos veganos 5 tomas (7 días, 5 tomas)
+OK: Ayuno alimentos 5 días (5 días, 3 tomas)
+OK: Ayuno recetas 7 días (7 días, 3 tomas)
+OK: Keto 7 días · 3 tomas (7 días, 3 tomas)
+OK: Keto 7 días · 5 tomas (7 días, 5 tomas)
+OK: Keto 5 días · 5 tomas (5 días, 5 tomas)
+OK: Proteína fuera del objetivo (7 días, 3 tomas)
+OK: Proteína dentro del objetivo (7 días, 3 tomas)
+OK: Creatina sola 5 tomas — alimentos (5 días, 5 tomas)
+OK: Creatina sola 5 tomas — recetas (5 días, 5 tomas)
+OK: Creatina sola 5 tomas — Keto (5 días, 5 tomas)
+OK: alternativas reales de la misma toma
+OK: sustituciones locales Keto bloqueadas
+OK: rechazo de Objetivo fuera de límites
+OK: rechazo de Alta en proteínas sin generador específico
+OK: rechazo de Edad fuera de límites
+
+25 verificaciones superadas. No sustituye una validación clínica ni pruebas en Windows.

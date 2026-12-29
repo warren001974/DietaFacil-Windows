@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Dieta Fácil 4.0.3 — Configuración y suplementos | Panel 3</title>
+<style>
+:root{color-scheme:light;--forest:#003e2e;--dark:#002e25;--green:#00613a;--emerald:#007a45;--gold:#d8a22f;--goldsoft:#f5cc70;--ink:#10251c;--muted:#35483c;--ivory:#fffdf9;--border:#dba837;--shadow:0 5px 14px rgba(42,36,18,.17);--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:var(--sans);color:#0e1c16;background:#f9f5ec}.sprite,.sr-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0);white-space:nowrap}button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f0b42c;outline-offset:3px}svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}
+.app{display:grid;grid-template-columns:295px minmax(0,1fr);height:100dvh;min-height:600px;overflow:hidden}.sidebar{position:relative;z-index:2;display:flex;flex-direction:column;min-height:0;color:#fff;background:linear-gradient(125deg,#003d2e 0%,#002f26 65%,#004630 100%);box-shadow:4px 0 14px rgba(5,30,15,.16)}.brand{flex:none;height:113px;overflow:hidden;background:#002f26}.brand img{width:295px;max-width:100%;height:113px;object-fit:contain;object-position:left top;display:block}.side-content{position:relative;z-index:2;min-height:0;flex:1;overflow:auto;scrollbar-color:#bb9a4b transparent;scrollbar-width:thin}.side-nav{padding:7px 15px 6px;display:flex;flex-direction:column;gap:2px}.section-label{margin:4px 8px 4px;letter-spacing:.9px;color:#f2cc6c;font-size:12.8px;font-weight:850}.nav-item{border:0;background:transparent;color:#fefdfa;display:flex;gap:17px;align-items:center;width:100%;min-height:46px;border-radius:16px;text-align:left;font-size:17.3px;font-weight:770;padding:7px 15px 7px 21px;text-shadow:0 1px 1px #002d2499}.nav-item svg{flex:0 0 29px;width:29px;height:29px;color:#fff8e8;stroke-width:1.9}.nav-item span{line-height:1.17}.nav-item.active{color:#003b2c;background:linear-gradient(100deg,#f9d785,#f1c669);border:1px solid #f7db89;box-shadow:inset 0 1px 2px #fff6d6,0 3px 7px #001f1a55;text-shadow:none}.nav-item.active svg{color:#004633}.nav-item:not(.active):hover{background:rgba(235,208,119,.14)}.nav-divider{height:2px;margin:11px 10px 13px;background:linear-gradient(90deg,#9e741e,#e0b651,#906715)}.sidebar-art{z-index:1;flex:0 0 clamp(120px,25.2vh,320px);min-height:110px;background-image:linear-gradient(0deg,transparent 70%,#003326 100%),url("../assets/imagenes-compartidas/4f1658781dd492bbee28.webp");background-repeat:no-repeat;background-size:100% 100%,100% 100%;background-position:center bottom;pointer-events:none}
+.main{min-width:0;height:100dvh;overflow:auto;scrollbar-color:#d6c7a4 transparent;background:#fcfaf5 url("../assets/imagenes-compartidas/2f8c1f8b0bad94980faa.svg") center/cover fixed}.page-hero{height:132px;position:relative;display:flex;align-items:flex-start;padding:14px 24px 8px 34px;overflow:hidden;background:linear-gradient(100deg,#fffefaee 0%,#fffefaee 58%,#fffefa1f 100%)}.hero-heading{z-index:2;display:flex;align-items:flex-start;gap:13px;position:relative}.hero-home{display:block;width:65px;height:65px;color:#c88b12;filter:drop-shadow(0 1px 1px #765512);margin-top:1px}.hero-home svg{width:60px;height:60px;stroke-width:1.4}.hero-heading h1{font-family:var(--serif);font-size:clamp(37px,3.4vw,54px);line-height:1;letter-spacing:-1.9px;color:#003c2a;margin:0 0 9px;font-weight:900;text-shadow:0 1px 1px #ded8ca}.hero-heading p{font-size:19px;color:#161e19;white-space:normal;margin:0}.hero-art{z-index:1;position:absolute;right:0;top:0;width:min(40%,393px);height:112px;background:url("../assets/imagenes-compartidas/13ca0cc167a65fa3cf03.webp") no-repeat right top/contain}.hero-glow{position:absolute;inset:auto 0 0;height:13px;background:linear-gradient(0deg,rgba(215,186,127,.14),transparent)}
+.page-content{padding:15px 18px 16px 31px;max-width:1680px;margin:auto}#perfil-form{display:flex;flex-direction:column;gap:22px}.panel{background:linear-gradient(120deg,#fffdfaeb,#fefcf9f2);border:1.5px solid var(--border);border-radius:21px;box-shadow:0 6px 12px rgba(28,34,27,.17);overflow:hidden;min-width:0}.panel-title{height:51px;display:flex;align-items:center;padding:6px 20px;gap:15px;background:linear-gradient(125deg,#017342 0%,#005334 33%,#003d2d 100%);color:#fff;box-shadow:inset 0 -2px 4px #001b1940}.panel-title h2{font-family:var(--serif);font-size:clamp(21px,2.05vw,30px);font-weight:900;line-height:1.05;margin:0;letter-spacing:-.45px;text-shadow:0 2px 2px #001c1b88}.title-icon{height:32px;width:32px;color:#f3d17a;stroke-width:1.9;flex:none}.emoji-head{font-size:29px;line-height:1;filter:drop-shadow(0 1px 1px #422900)}
+.personal-panel{min-height:259px}.personal-body{min-height:205px;display:grid;grid-template-columns:35% minmax(0,1fr);align-items:stretch;padding:11px 19px 13px}.personal-illustration{height:180px;align-self:center;justify-self:center;display:flex;justify-content:center;align-items:center;min-width:0;max-width:100%}.personal-illustration img{height:180px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 62% 67% at 50% 50%,#000 66%,transparent 100%)}.personal-fields{display:grid;grid-template-rows:repeat(4,1fr);gap:4px;padding:0 13px 0 0;max-width:700px}.field-row{display:grid;grid-template-columns:1fr minmax(155px,245px);align-items:center;column-gap:10px;min-height:40px;cursor:default}.field-label{font-size:18px;font-weight:650;display:flex;align-items:center;gap:19px;color:#0d1510}.field-label svg{width:33px;height:33px;color:#004f35;flex:none}.field-entry{display:flex;align-items:center;justify-content:flex-start;gap:14px;font-size:18px;font-weight:700}.field-entry input,.field-entry select{height:40px;width:170px;border:1px solid #aaa9a4;border-radius:9px;box-shadow:0 2px 3px #cfc7bb55;background:#fff;color:#171716;text-align:center;font-size:20px;font-weight:650;min-width:0}.field-entry select{width:210px;padding:0 9px}.field-entry .unit{min-width:42px}.field-entry input::-webkit-inner-spin-button{opacity:.72}.field-entry input:invalid,.field-entry select:invalid{border-color:#b64a38}
+.second-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:21px}.second-row .panel{min-height:254px}.helper{font-size:17px;line-height:1.26;margin:0 0 12px}.modality-body{padding:10px 16px 13px}.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.mode{position:relative;min-width:0;height:147px;background:linear-gradient(125deg,#fff,#f9f8f5);border:1px solid #c7c2b9;border-radius:17px;box-shadow:0 3px 7px #6d644e25;display:flex;align-items:center;justify-content:flex-start;flex-direction:column;gap:0;padding:2px 4px 6px;color:#0a100e;font-size:18px;font-weight:850;line-height:1.04}.mode img{height:90px;max-width:100%;width:130px;object-fit:cover;object-position:center;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 59% 66% at 50% 50%,black 70%,transparent 100%)}.mode span:not(.mode-check){display:block}.mode small{display:block;font-size:12px;font-weight:600;margin-top:4px;white-space:nowrap}.mode.selected{background:linear-gradient(120deg,#f3ffdf,#dbf4d0);border:2px solid #168c23;box-shadow:0 1px 3px #215f2b55}.mode:hover{filter:brightness(.98)}.mode-check{display:none;position:absolute;right:-7px;top:-8px;border-radius:50%;width:34px;height:34px;background:linear-gradient(130deg,#25ba14,#00732b);color:white;box-shadow:0 3px 4px #09330d44;align-items:center;justify-content:center}.mode-check svg{width:25px;height:25px;stroke-width:3}.mode.selected .mode-check{display:flex}.activity-body{padding:11px 16px 15px 23px}.activity-picker{display:flex;align-items:center;gap:11px;margin-top:14px;border:1px solid #c2bdb4;background:linear-gradient(120deg,#fdfefd,#f7f5f1);border-radius:16px;height:99px;padding:6px 12px;box-shadow:0 3px 5px #66604f22}.activity-picker img{width:135px;height:88px;object-fit:cover;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 63% 68% at 50% 52%,black 68%,transparent 100%)}.activity-picker select{flex:1;min-width:0;border:0;background:transparent;color:#0b1510;font-size:17px;font-weight:750;height:65px;cursor:pointer;white-space:normal;outline-offset:0}
+.preferences-panel{min-height:199px}.preferences-body{display:grid;grid-template-columns:32% minmax(0,1fr);padding:6px 28px 9px 34px;min-height:145px;gap:13px}.preferences-visual{overflow:hidden}.preferences-visual p{font-size:17px;margin:0 0 0 2px;white-space:nowrap}.preferences-visual img{height:111px;max-width:100%;object-fit:contain;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 59% 68% at 48% 50%,black 65%,transparent 100%);margin-top:0}.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(32px,1fr));grid-auto-flow:column;column-gap:32px;align-items:center}.check-grid label{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:17px;font-weight:480;white-space:nowrap}.check-grid input{appearance:none;width:27px;height:27px;min-width:27px;border:2px solid #606c66;border-radius:6px;background:#fff;margin:0;display:grid;place-items:center}.check-grid input:checked{border-color:#00683b;background:#007545}.check-grid input:checked:after{content:'✓';color:#fff;font-size:23px;font-weight:800;line-height:1}.check-grid label:hover span{color:#00603e}
+.form-actions{display:flex;justify-content:center;align-items:center;gap:24px;margin:0;padding:0 0 0}.cta{height:62px;border-radius:32px;display:flex;gap:18px;align-items:center;justify-content:center;padding:0 30px;font-weight:750;font-size:22px;box-shadow:0 4px 7px #231c1255;border:2px solid #dea52e;transition:transform .1s}.cta:hover{transform:translateY(-1px)}.cta svg{width:31px;height:31px;stroke-width:2.4}.cta.primary{min-width:400px;background:linear-gradient(#008451,#003f2b);color:#fff;text-shadow:0 1px 1px #002519}.cta.secondary{min-width:253px;background:linear-gradient(#fffefd,#f8efe1);color:#171611}.test-note{text-align:center;font-size:11px;color:#70766d;opacity:.75;margin:9px 0 0}
+.toast{position:fixed;z-index:15;bottom:19px;left:50%;transform:translateX(-50%) translateY(20px);background:#003f30;color:#fff;padding:13px 21px;border:1px solid #ddbd64;border-radius:12px;box-shadow:0 7px 22px #0004;opacity:0;pointer-events:none;transition:.22s}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.custom-dialog{width:min(520px,calc(100vw - 30px));border-radius:20px;background:#fffdf7 url("../assets/imagenes-compartidas/2f8c1f8b0bad94980faa.svg") center/cover;border:2px solid #c79633;box-shadow:0 20px 80px #0009;padding:0;color:#082b20}.custom-dialog::backdrop{background:rgba(0,25,17,.55);backdrop-filter:blur(3px)}.dialog-header{display:flex;align-items:center;gap:14px;background:linear-gradient(110deg,#00663a,#003929);color:#fff;padding:15px 20px}.dialog-header h2{font-family:var(--serif);font-size:28px;margin:0}.dialog-header svg{width:29px;height:29px;color:#e4c06f}.dialog-body{padding:21px 23px;font-size:16px;line-height:1.45}.dialog-body p{margin:0}.dialog-summary{margin-top:13px;background:#f1f8df;border:1px solid #c4dc95;border-radius:9px;padding:10px 13px;white-space:pre-line}.dialog-actions{display:flex;justify-content:flex-end;gap:11px;padding:0 22px 20px}.dialog-actions button{border-radius:12px;min-width:115px;padding:10px 15px;font-weight:700;border:1px solid #ba8724}.dialog-cancel{background:#fff9e9}.dialog-confirm{background:#005d3a;color:white}
+@media(max-width:1240px){.app{grid-template-columns:265px minmax(0,1fr)}.brand,.brand img{height:104px}.brand img{width:265px}.page-content{padding-left:20px;padding-right:14px}#perfil-form{gap:17px}.hero-heading p{font-size:16px}.hero-heading h1{font-size:40px}.personal-body{grid-template-columns:32% minmax(0,1fr)}.field-row{grid-template-columns:1fr 200px}.field-entry input{width:130px}.field-entry select{width:170px}.second-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}.mode{font-size:15px}.mode small{font-size:10px}.mode img{height:80px}.mode{height:134px}.activity-picker img{width:95px}.preferences-visual p{white-space:normal}.check-grid{column-gap:9px}.check-grid label{font-size:14px}}
+@media(max-height:830px) and (min-width:801px){.brand,.brand img{height:86px}.side-nav{padding-top:1px}.section-label{font-size:11px;margin:2px 6px}.nav-item{min-height:36px;padding:4px 14px;gap:13px;font-size:15px;border-radius:12px}.nav-item svg{width:23px;height:23px;flex-basis:23px}.nav-divider{margin:5px 8px 7px}.sidebar-art{flex-basis:125px}.page-hero{height:113px}.page-content{padding-top:9px}#perfil-form{gap:14px}.personal-panel{min-height:225px}.personal-body{min-height:174px;padding:7px 13px}.personal-illustration,.personal-illustration img{height:157px}.personal-fields{gap:2px}.field-row{min-height:36px}.field-entry input,.field-entry select{height:35px}.second-row .panel{min-height:216px}.panel-title{height:44px}.modality-body{padding-top:6px}.modality-body .helper,.activity-body .helper{margin-bottom:7px}.mode{height:120px}.mode img{height:69px}.activity-picker{margin-top:8px;height:81px}.activity-picker img{height:67px}.preferences-panel{min-height:171px}.preferences-body{min-height:125px}.preferences-visual img{height:88px}.check-grid input{width:22px;height:22px;min-width:22px}.cta{height:51px;font-size:18px}.cta.primary{min-width:320px}.cta.secondary{min-width:215px}}
+@media(max-width:800px){.app{display:flex;flex-direction:column;min-height:100dvh;height:auto;overflow:visible}.sidebar{width:100%;flex-direction:row;min-height:78px;max-height:130px;overflow:auto}.brand{width:160px;height:78px}.brand img{width:185px;height:78px;object-fit:cover;object-position:left}.side-content{flex:1;overflow:auto}.side-nav{flex-direction:row;align-items:center;overflow-x:auto;gap:5px;padding:5px 7px;height:78px}.side-nav .section-label,.side-nav .nav-divider{display:none}.nav-item{width:auto;min-height:54px;min-width:110px;padding:6px 10px;font-size:12px;gap:6px;flex-direction:column;text-align:center}.nav-item svg{height:21px;width:21px;flex-basis:21px}.nav-item span{white-space:nowrap}.sidebar-art{display:none}.main{height:auto;overflow:visible;min-height:calc(100dvh - 78px)}.page-hero{height:120px;padding:12px 15px}.hero-heading h1{font-size:35px}.hero-heading p{font-size:14px}.hero-home,.hero-home svg{width:42px;height:42px}.hero-art{opacity:.45}.page-content{padding:10px 14px}.personal-body{grid-template-columns:1fr}.personal-illustration{display:none}.personal-fields{padding:7px}.second-row{grid-template-columns:1fr}.second-row .panel{min-height:0}.preferences-body{grid-template-columns:1fr}.preferences-visual img{display:none}.check-grid{min-height:105px}.form-actions{flex-wrap:wrap;gap:12px}.cta.primary,.cta.secondary{min-width:0;width:100%;max-width:460px}.mode img{height:75px}}
+@media(max-width:450px){.hero-heading h1{font-size:29px}.hero-heading p{font-size:12px}.field-row{grid-template-columns:1fr 136px}.field-label{font-size:14px;gap:7px}.field-label svg{width:24px;height:24px}.field-entry{gap:5px}.field-entry input{width:83px;font-size:15px}.field-entry select{width:122px;font-size:14px}.field-entry .unit{min-width:20px;font-size:13px}.modes{gap:5px}.mode{height:105px;font-size:11px;padding:2px}.mode img{height:63px;width:90px}.mode small{font-size:8px}.check-grid{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:repeat(6,31px)}.panel-title h2{font-size:20px}.activity-picker select{font-size:13px}}
+
+/* Ajustes de fidelidad visual tras revisar las capturas de 1535 y 1366 px */
+.hero-art{mask-image:linear-gradient(90deg,transparent,#000 12%)}
+.preferences-body{position:relative;padding-top:32px}
+.preferences-visual p{position:absolute;top:5px;left:34px;right:25px;white-space:normal;margin:0;overflow:visible}
+.preferences-visual img{display:block;max-width:100%;height:102px;margin:0}
+.activity-picker img{object-fit:contain;flex:none}
+@media(max-width:1240px){.preferences-visual p{font-size:15px;left:25px}}
+@media(max-height:830px) and (min-width:801px){.preferences-body{padding-top:28px}.preferences-visual img{height:80px}.sidebar-art{flex-basis:220px;background-size:100% 100%,100% 100%}}
+@media(max-width:800px){.preferences-body{padding-top:36px}.preferences-visual p{left:14px}.preferences-visual img{display:none}}
+
+/* DIETA FÁCIL 3.0 · Pulido aprobado de iconos en Datos personales.
+   Reglas limitadas a las cuatro etiquetas: no se alteran otros bloques ni controles. */
+.field-label .personal-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(177, 132, 35, .48);
+  border-radius: 12px;
+  background: linear-gradient(150deg, #fffdf5 0%, #eff5e6 53%, #f5e8bd 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 5px rgba(15, 68, 43, .13);
+}
+.field-label .personal-icon svg {
+  width: 35px;
+  height: 35px;
+  display: block;
+  fill: none;
+  stroke: none;
+}
+
+
+.supp-distribution-391{margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;align-items:end}.supp-distribution-391 label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}.supp-distribution-391 select,.supp-distribution-391 input{font:inherit;min-height:36px;width:100%;border:1px solid #c8b47c;border-radius:8px;background:#fffdf6;color:#164e37;padding:6px;box-sizing:border-box}.supp-distribution-391 :disabled{opacity:.55}
+</style>
+<style>
+/* Panel 03, Dieta Fácil 3.0: utiliza la identidad gráfica aprobada de los paneles 01 y 02. */
+.config-hero{height:137px;align-items:center;padding-top:10px;border-bottom:1px solid #e3c998a3}
+.config-hero .hero-heading{align-items:center;gap:19px}
+.config-hero .hero-home{color:#d4a43c;width:65px;height:65px;display:grid;place-items:center;margin:0}
+.config-hero .hero-home svg{height:55px;width:55px;stroke-width:1.7}
+.config-hero .hero-heading h1{font-size:clamp(43px,3.4vw,55px);margin-bottom:6px}
+.config-hero .hero-heading p{font-size:clamp(16px,1.25vw,19px)}
+.config-hero .hero-art{width:42%;height:130px;opacity:.95;mask-image:linear-gradient(90deg,transparent,#000 31%)}
+.config-back{width:55px;height:54px;border:1.5px solid #d3a339;border-radius:14px;display:grid;place-items:center;flex:none;color:#045a3c;background:linear-gradient(160deg,#fffdf4,#f8edce);box-shadow:0 4px 9px #43391a30}
+.config-back:hover{background:#fff0c8}.config-back svg{width:29px;height:29px;stroke-width:2.5}
+.config-content{padding:19px 29px 20px 29px;display:flex;flex-direction:column;gap:23px;max-width:1700px;margin:auto}
+.config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}
+.config-card{min-width:0;min-height:238px;background:linear-gradient(145deg,#fffcf8f5,#fffaf3fa);border:1.4px solid #e1ae42;border-radius:23px;box-shadow:0 8px 14px #493c2330;overflow:hidden}
+.config-card-header{min-height:59px;display:flex;align-items:center;gap:17px;padding:10px 20px 10px 24px;background:linear-gradient(116deg,#067f4b,#005536 60%,#003d2c 100%);color:#fff;box-shadow:inset 0 -2px 4px #001b1950}
+.config-card-header svg{flex:none;width:42px;height:42px;color:#f6cf68;stroke-width:1.6;filter:drop-shadow(0 2px 1px #34230075)}
+.config-card-header h2{margin:0;font-family:Georgia,'Times New Roman',serif;text-transform:uppercase;font-size:clamp(21px,1.75vw,28px);line-height:1.08;letter-spacing:-.4px;text-shadow:0 2px 1px #001a144f}
+.config-card-body{padding:11px 17px 16px 15px;min-height:175px;display:grid;grid-template-columns:minmax(125px,29%) minmax(0,1fr);gap:10px;align-items:center}
+.config-picture{width:100%;height:148px;display:flex;align-items:center;justify-content:center;min-width:0}
+.config-picture img{display:block;width:100%;height:100%;max-width:175px;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 3px 3px #51432a20)}
+.config-control{min-width:0;display:flex;flex-direction:column;gap:21px;justify-content:center}
+.config-control label.config-hint{font-family:Georgia,'Times New Roman',serif;font-size:clamp(16px,1.36vw,20px);font-weight:500;text-align:center;line-height:1.18;color:#1b1a15}
+.segmented{display:flex;align-items:stretch;width:100%;min-height:60px;overflow:visible;border:1px solid #dfb967;border-radius:33px;background:linear-gradient(#fffefa,#fbf1df);padding:3px;box-shadow:0 3px 7px #3a2b1340,inset 0 1px 1px #fff}
+.segmented button{border:0;flex:1;min-width:0;background:transparent;border-radius:30px;font-size:clamp(17px,1.42vw,23px);font-weight:800;color:#0a2417;position:relative;display:flex;align-items:center;justify-content:center;gap:9px;padding:5px 3px;white-space:nowrap}
+.segmented button:hover:not(.selected){background:#e9f2df}
+.segmented button.selected{background:linear-gradient(#05915c,#005236 74%,#003c2a);color:#fff;box-shadow:inset 0 2px 2px #ffffff36,0 2px 5px #002d1880;text-shadow:0 1px 1px #002f20}
+.segmented button .tick{font-size:24px;font-weight:900;line-height:1;display:none}
+.segmented button.selected .tick{display:inline}
+.config-select-wrap{height:60px;position:relative;border:1.5px solid #bfa477;border-radius:13px;box-shadow:0 4px 7px #382c1c30;background:linear-gradient(#fff,#f8f8f6)}
+.config-select-wrap:after{content:'';pointer-events:none;position:absolute;right:20px;top:17px;width:13px;height:13px;border-right:3px solid #024a30;border-bottom:3px solid #024a30;transform:rotate(45deg)}
+.config-select{display:block;appearance:none;width:100%;height:100%;border:0;background:transparent;border-radius:13px;cursor:pointer;color:#0b2116;font-weight:800;font-size:clamp(17px,1.3vw,20px);padding:4px 53px 4px 20px}
+.config-controls-foot{display:flex;flex-direction:column;gap:16px;margin-top:1px}
+.generate{align-self:center;display:flex;justify-content:center;align-items:center;gap:21px;width:min(89%,1020px);min-height:70px;background:linear-gradient(180deg,#008353,#004a30 73%,#003623);border:2px solid #dda52f;border-radius:33px;box-shadow:0 6px 11px #1d281b4a,inset 0 2px 2px #e1f7c450;color:#fff;font-family:Georgia,'Times New Roman',serif;font-size:clamp(23px,2vw,35px);font-weight:900;text-shadow:0 2px 2px #002118;letter-spacing:.2px;cursor:pointer}
+.generate:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.generate svg{width:34px;height:34px;stroke-width:2.5}
+.privacy{width:100%;min-height:61px;display:flex;align-items:center;gap:20px;padding:10px 27px;border:1.5px solid #ddad45;border-radius:19px;color:#073725;cursor:pointer;text-align:left;background:linear-gradient(130deg,#fffcf8,#fbf4e6);box-shadow:0 5px 9px #362a1130;font-size:clamp(15px,1.18vw,20px);font-weight:800}
+.privacy:hover{background:#fff6dc}.privacy svg{width:32px;height:32px;flex:none;color:#004633;stroke-width:2.4}.privacy .privacy-divider{height:34px;border-left:2px solid #c99736}
+.footnote{text-align:center;font-size:11px;color:#676961;margin:0;padding:0}
+.config-card img{user-select:none}
+/* La navegación conserva sus ocho accesos visibles y, cuando es necesario, desplazamiento independiente. */
+@media(max-width:1320px){.config-content{padding:17px 20px 16px;gap:17px}.config-grid{gap:17px}.config-card{min-height:213px}.config-card-header{min-height:52px;padding:7px 14px}.config-card-header h2{font-size:clamp(18px,1.7vw,25px)}.config-card-header svg{width:34px;height:34px}.config-card-body{min-height:160px;grid-template-columns:25% minmax(0,1fr);padding:7px 11px}.config-picture{height:132px}.config-control{gap:16px}.segmented{min-height:55px}.config-select-wrap{height:55px}}
+@media(max-width:1050px) and (min-width:801px){.config-card-body{grid-template-columns:1fr;grid-template-rows:68px auto;gap:5px}.config-card{min-height:225px}.config-picture{height:68px}.config-picture img{height:80px}.config-control{gap:11px}.config-control label.config-hint{font-size:15px}}
+@media(max-height:800px) and (min-width:801px){.config-hero{height:113px}.config-content{padding-top:10px;gap:12px}.config-grid{gap:13px}.config-card{min-height:196px}.config-card-header{min-height:47px}.config-card-header h2{font-size:21px}.config-card-body{min-height:146px;padding-top:5px;padding-bottom:5px}.config-picture{height:128px}.config-control{gap:13px}.config-control label.config-hint{font-size:16px}.segmented{min-height:49px}.config-select-wrap{height:50px}.generate{min-height:56px;font-size:25px}.privacy{min-height:48px;padding:6px 18px;font-size:14px}.config-controls-foot{gap:10px}}
+@media(max-width:800px){.config-hero{height:117px}.config-hero .hero-heading{gap:10px}.config-hero .hero-heading h1{font-size:35px}.config-hero .hero-heading p{font-size:14px}.config-back{width:42px;height:42px}.config-back svg{width:24px;height:24px}.config-grid{grid-template-columns:1fr}.config-content{padding:15px;gap:16px}.config-card-body{grid-template-columns:145px 1fr}.generate{width:100%;font-size:23px}.config-picture{height:128px}}
+@media(max-width:440px){.config-card-body{grid-template-columns:1fr}.config-picture{height:86px}.config-picture img{height:90px}.config-control{gap:10px}.config-select{font-size:15px}.segmented button{font-size:16px}.config-back{display:none}.privacy{font-size:13px;gap:9px;padding:10px}}
+
+</style>
+
+
+<style>
+/* Paso complementario de suplementos: conserva la apariencia del panel 3. */
+[hidden]{display:none!important}
+.supplement-content{max-width:1630px;margin:0 auto;padding:24px 30px 25px;display:flex;flex-direction:column;gap:22px}
+.supp-intro{display:flex;align-items:center;gap:18px;padding:17px 22px;background:linear-gradient(115deg,#f5fbe8,#fff7e5 80%);border:1.5px solid #dcb34e;border-radius:20px;box-shadow:0 5px 13px #493a1d26;font-size:17px;line-height:1.35;color:#143a28}
+.supp-intro svg{width:41px;height:41px;flex:none;color:#036b44}
+.supp-intro strong{font-size:20px;display:block;font-family:Georgia,serif;color:#003b2b;margin-bottom:3px}
+.supp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.supp-card{border:1.5px solid #d7a842;background:linear-gradient(140deg,#fffefb,#fcf6ed);border-radius:22px;box-shadow:0 6px 15px #3c2c1230;overflow:hidden;min-width:0}
+.supp-card-heading{display:flex;align-items:center;gap:17px;background:linear-gradient(110deg,#087c4d,#004a32 75%,#003a2b);color:white;padding:11px 21px;min-height:65px}
+.supp-card-heading svg{width:39px;height:39px;flex:none;color:#f6d078}.supp-card-heading h2{font:700 clamp(23px,2vw,30px)/1.1 Georgia,serif;margin:0}
+.supp-card-body{padding:18px 20px 21px}
+.supp-card-body p{margin:0 0 15px;color:#3e4b42;font-size:15px}
+.supp-choice{display:flex;align-items:center;gap:16px;padding:19px 17px;border:1.5px solid #d6bd82;border-radius:16px;background:linear-gradient(120deg,#fffdf7,#fbf7ee);box-shadow:0 3px 6px #382c1b17;cursor:pointer;transition:background .15s,border-color .15s;margin-bottom:14px}
+.supp-choice:hover{background:#f3f9e9}.supp-choice.is-selected{background:linear-gradient(95deg,#e9f8db,#fbffef);border:2px solid #219344;box-shadow:0 2px 8px #1d703342}
+.supp-choice input{accent-color:#007341;flex:none;width:25px;height:25px;margin:0;cursor:pointer}
+.supp-choice svg{width:35px;height:35px;color:#0c7750;flex:none;stroke-width:1.7}
+.supp-choice .supp-choice-label{font-size:19px;font-weight:800;color:#063d2e;line-height:1.2}
+.supp-choice small{display:block;font-size:13px;font-weight:450;color:#526159;margin-top:5px}
+.supp-form-label{display:block;font-size:17px;font-weight:750;color:#153a2a;margin:9px 0 8px}
+.supp-textarea{width:100%;min-height:112px;max-height:220px;resize:vertical;border:1.5px solid #c9ae74;border-radius:14px;background:#fffdf9;box-shadow:inset 0 1px 4px #3b331011;padding:13px 15px;font-family:'Segoe UI',sans-serif;font-size:17px;line-height:1.5;color:#153a29}
+.supp-textarea::placeholder{color:#78827d}
+.supp-helper{font-size:13px;color:#5a695e;margin-top:9px;line-height:1.45}
+.supp-summary{border-radius:13px;padding:12px 15px;border:1px solid #c8dda8;background:linear-gradient(90deg,#ecf6e3,#f8fbe9);font-size:16px;color:#0b573a;margin-top:18px;line-height:1.4}
+.supp-warning{display:none;background:#fff0db;border:1px solid #dca75b;border-radius:12px;padding:11px 15px;font-weight:650;color:#8a3a19;margin-top:10px}
+.supp-warning.show{display:block}
+.supp-actions{display:flex;gap:17px;justify-content:center;align-items:center;margin:2px 0 0}
+.supp-back{border:1.6px solid #d9a438;border-radius:33px;background:linear-gradient(#fffdf6,#f8edd7);box-shadow:0 4px 9px #31240f30;min-height:65px;padding:8px 26px;font-size:19px;font-weight:800;color:#06442f;display:flex;align-items:center;gap:10px}
+.supp-back svg{width:25px;height:25px}
+.supp-go{width:min(65%,720px);min-height:65px;font-size:clamp(21px,1.65vw,28px)}
+@media(max-width:1110px){.supplement-content{padding:14px 18px}.supp-grid{gap:15px}.supp-card-body{padding:13px}.supp-choice{padding:12px}.supp-choice .supp-choice-label{font-size:16px}.supp-card-heading{min-height:54px}.supp-card-heading h2{font-size:23px}}
+@media(max-height:810px) and (min-width:801px){.supplement-content{gap:12px;padding-top:13px}.supp-intro{padding:10px 17px}.supp-choice{margin-bottom:10px;padding:10px}.supp-card-body{padding:12px 16px}.supp-card-body p{margin-bottom:9px}.supp-textarea{min-height:90px}.supp-card-heading{min-height:50px}.supp-back,.supp-go{min-height:56px}}
+@media(max-width:800px){.supp-grid{grid-template-columns:1fr}.supp-actions{flex-direction:column}.supp-back,.supp-go{width:100%}.supp-intro{align-items:flex-start}}
+</style>
+<style>
+/* Suplementos: contenido y contabilización según capturas del programa 2.9. */
+.supp-revision{gap:15px;padding:18px 29px 24px}
+.supp-count-block,.supp-products-panel{background:linear-gradient(130deg,#fffefd,#fcf7ec 93%);border:1.5px solid #d6ad61;border-radius:20px;box-shadow:0 5px 15px #38331f26;padding:18px 20px}
+.supp-count-block{padding-bottom:15px}
+.supp-section-title{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.supp-section-title>svg{height:40px;width:40px;color:#c79a28;flex:none}
+.supp-section-title h2{font:800 clamp(20px,2.1vw,29px)/1.12 Georgia,serif;color:#003f2e;margin:0 0 4px}
+.supp-section-title p{font-size:15px;color:#365448;margin:0;line-height:1.4}
+.supp-count-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.supp-count-option{position:relative;display:flex;align-items:center;gap:13px;min-height:83px;border:1.5px solid #d4b678;border-radius:16px;padding:13px 16px;cursor:pointer;background:#fffaf2;box-shadow:0 2px 8px #61502818;transition:transform .14s,border-color .14s}
+.supp-count-option:hover{transform:translateY(-1px)}
+.supp-count-option.is-selected{border:2px solid #0d8947;background:linear-gradient(125deg,#e8f7dc,#f8faeb)}
+.supp-count-option input{position:absolute;opacity:0;width:1px;height:1px}
+.supp-count-option input:focus-visible~.supp-radio-mark{outline:3px solid #deaa2f;outline-offset:3px}
+.supp-option-icon{display:grid;place-items:center;width:53px;height:53px;flex:none;font:700 38px/1 Georgia,serif;color:#ac851e;border:1px solid #dbbf84;border-radius:14px;background:#fffaf0}
+.supp-option-copy{flex:1;min-width:0}.supp-option-copy strong{display:block;font-size:17px;font-weight:900;color:#003f2e;margin-bottom:4px}.supp-option-copy small{display:block;font-size:13px;line-height:1.35;color:#3b5549}
+.supp-radio-mark{width:24px;height:24px;border:2px solid #4e8d4b;border-radius:50%;flex:none;margin-left:6px;position:relative;background:white}
+.supp-count-option.is-selected .supp-radio-mark:after{content:'';position:absolute;inset:5px;background:#168740;border-radius:50%}
+.supp-example{padding:10px 13px;background:#f8eedd;border:1px solid #e6cf9f;border-radius:11px;color:#5b4a31;font-size:13px;line-height:1.4;margin-top:13px}
+.supp-products-panel{padding:19px 21px 18px}
+.supp-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.supp-product{display:flex;gap:9px;align-items:center;padding:13px 12px;border:1px solid #e0c9a0;background:linear-gradient(#fffefa,#faf6ef);border-radius:13px;cursor:pointer;min-height:86px;box-shadow:0 2px 5px #57482d18;position:relative}
+.supp-product:hover{background:#f3f7e8}.supp-product.is-selected{background:linear-gradient(125deg,#ecf8e2,#f7fce9);border:2px solid #258a48}
+.supp-product input{width:22px;height:22px;flex:none;accent-color:#006b42;margin:0}
+.supp-product>span:nth-last-child(2){flex:1;min-width:0}
+.supp-product strong{display:block;color:#073e2c;font-size:15px;font-weight:850;margin-bottom:4px}
+.supp-product small{display:block;color:#59685c;font-size:12px;line-height:1.28}
+.supp-product-icon{display:grid;place-items:center;width:40px;height:40px;flex:none;color:#9d741d;font:700 31px/1 Georgia,serif;background:#fff9de;border:1px solid #dec58c;border-radius:50%}
+.supp-product-check{display:none;position:absolute;top:-8px;right:-8px;background:#067f3d;color:#fff;font-size:16px;font-weight:900;width:27px;height:27px;border-radius:50%;place-items:center;box-shadow:0 2px 6px #0d431f44}
+.supp-product.is-selected .supp-product-check{display:grid}
+.supp-edit{margin-top:14px;border:1px dashed #b8d2ba;border-radius:15px;padding:13px 14px;background:#fcfdf9}
+.supp-edit>summary,.supp-precautions>summary{color:#00603f;font-size:15px;font-weight:850;cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none}
+.supp-edit>summary::-webkit-details-marker,.supp-precautions>summary::-webkit-details-marker{display:none}
+.supp-edit>summary:before,.supp-precautions>summary:before{content:'▸';transition:transform .16s;color:#0e6748;font-size:14px}.supp-edit[open]>summary:before,.supp-precautions[open]>summary:before{transform:rotate(90deg)}
+.supp-edit>summary svg,.supp-precautions>summary svg{width:22px;height:22px;flex:none;color:#b98d29}
+.supp-edit>p{font-size:13px;color:#496154;margin:12px 0}
+.supp-macro-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.supp-macro-panel{border:1px solid #d6b879;border-radius:13px;padding:13px 14px 14px;min-width:0;background:#fffdf8}
+.supp-macro-panel legend{font-size:14px;font-weight:850;padding:0 9px;color:#005a3b;background:#e9f5e4;border-radius:20px}
+.supp-macro-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px 15px}
+.supp-macro-fields label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:750;color:#31513a}
+.supp-macro-fields input{width:100%;min-width:0;border:1px solid #d6b575;border-radius:10px;background:white;height:40px;padding:7px 12px;color:#073c29;font-size:16px;font-weight:700}
+.supp-macro-fields input:invalid{border:2px solid #b84230;background:#fff4f1}
+.supp-macro-panel.is-muted{opacity:.7}
+.supp-creatine-info{display:flex;gap:8px;align-items:center;color:#536155;font-size:12px;margin-top:10px}.supp-creatine-info svg{height:18px;width:18px;flex:none;color:#aa871b}
+.supp-summary-bar{margin-top:14px;padding:10px 14px;border-radius:12px;background:linear-gradient(110deg,#e7f5dc,#f8f4e6);border:1px solid #bdd6aa;color:#17442f;font-size:14px;font-weight:700;line-height:1.35}
+.supp-precautions{margin-top:14px;background:#f6f8ee;border:1px solid #d3d9bf;border-radius:13px;padding:14px 15px}
+.supp-precautions-text{font-size:13px;color:#425747;line-height:1.45;padding:9px 4px 1px}.supp-precautions-text p{margin:5px 0}
+.supp-revision .supp-warning{display:none;background:#fff1ea;border:1px solid #c84e3a;border-radius:10px;padding:11px 12px;color:#972d24;font-size:14px;font-weight:700;margin:12px 0 0}
+.supp-revision .supp-warning.show{display:block}
+.supp-revision .supp-actions{margin-top:3px}
+@media (max-width:1200px){.supp-revision{padding:14px 18px}.supp-products{gap:8px}.supp-product{padding:10px 8px}.supp-product-icon{display:none}.supp-option-copy strong{font-size:15px}.supp-count-block,.supp-products-panel{padding:14px}}
+@media (max-width:900px){.supp-count-options{grid-template-columns:1fr}.supp-products{grid-template-columns:1fr}.supp-macro-grid{grid-template-columns:1fr}.supp-product-icon{display:grid}}
+@media (max-width:800px){.supp-revision{padding:13px 14px}.supp-count-option{min-height:75px}.supp-revision .supp-actions{flex-direction:column}.supp-revision .supp-actions button{width:100%}}
+</style>
+<link rel="stylesheet" href="../assets/estilo_402.css"></head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="ico-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+  <symbol id="ico-target" viewBox="0 0 24 24"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><path d="m11 13 9-9m-3 0h3v3"/></symbol>
+  <symbol id="ico-settings" viewBox="0 0 24 24"><path d="M10 2h4l.8 2.5 2.2 1.2 2.6-.6 2 3.5-1.9 1.9v2.6l1.9 1.9-2 3.5-2.6-.6-2.2 1.2L14 22h-4l-.8-2.5-2.2-1.2-2.6.6-2-3.5 1.9-1.9v-2.6L2.4 9l2-3.5 2.6.6 2.2-1.2Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ico-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h3m2 0h3m-8 3h3"/></symbol>
+  <symbol id="ico-cart" viewBox="0 0 24 24"><path d="M2 3h2l2.3 12.5h12.2L22 7H5"/><circle cx="8" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></symbol>
+  <symbol id="ico-folder" viewBox="0 0 24 24"><path d="M2 7a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="ico-save" viewBox="0 0 24 24"><path d="M4 3h14l3 3v15H3V4a1 1 0 0 1 1-1Z"/><path d="M7 3v7h10V3M7 21v-7h10v7"/></symbol>
+  <symbol id="ico-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6zM18 12h.1"/></symbol>
+  <symbol id="ico-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/></symbol>
+  <symbol id="ico-scale" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 11a4 4 0 0 1 8 0M12 11l2-2"/></symbol>
+  <symbol id="ico-ruler" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="20" rx="1"/><path d="M8 6h4M8 10h4M8 14h4M8 18h4"/></symbol>
+  <!-- Iconos premium exclusivos de Datos personales: verde esmeralda y detalles dorados. -->
+  <symbol id="ico-personal-peso" viewBox="0 0 48 48">
+    <rect x="5.5" y="7" width="37" height="34" rx="8" fill="#F6F3E5" stroke="#075D3F" stroke-width="2.6"/>
+    <rect x="9.7" y="11.4" width="28.6" height="16" rx="5.5" fill="#DFEEE1"/>
+    <path d="M15 24a9 9 0 0 1 18 0" fill="none" stroke="#08593C" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M24 24.4l5.5-6" fill="none" stroke="#C58E22" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="24" cy="24.4" r="2.2" fill="#086240"/>
+    <path d="M14 34h20" stroke="#B8841E" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M19 34v2m10-2v2" stroke="#0B6A44" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ico-personal-altura" viewBox="0 0 48 48">
+    <rect x="15" y="4.5" width="18" height="39" rx="4" fill="#F7F5E9" stroke="#075D3F" stroke-width="2.5"/>
+    <path d="M17 12h14" stroke="#C79730" stroke-width="5.8" stroke-linecap="round"/>
+    <path d="M16.5 37h15" stroke="#C79730" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M17 18h7m-7 5h11m-11 5h7m-7 5h11" stroke="#0B6242" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M33.4 9.5l4-4m-4 33 4 4" stroke="#C18D2D" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ico-personal-edad" viewBox="0 0 48 48">
+    <rect x="6" y="10.5" width="36" height="31.5" rx="6" fill="#FCF9EE" stroke="#075D3F" stroke-width="2.6"/>
+    <path d="M6 19h36" stroke="#BF8B28" stroke-width="5"/>
+    <path d="M15 6v9m18-9v9" stroke="#0A6644" stroke-width="3.1" stroke-linecap="round"/>
+    <rect x="12" y="25" width="7" height="6.8" rx="1.6" fill="#CDA035"/>
+    <rect x="22" y="25" width="7" height="6.8" rx="1.6" fill="#D9EBD9" stroke="#0B6242" stroke-width="1.2"/>
+    <rect x="32" y="25" width="5" height="6.8" rx="1.4" fill="#D9EBD9"/>
+    <path d="M13 36h21" stroke="#0B6242" stroke-width="1.9" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ico-personal-sexo" viewBox="0 0 48 48">
+    <circle cx="19.1" cy="21" r="8.2" fill="#E2F0E1" stroke="#086343" stroke-width="2.7"/>
+    <path d="M19.1 29.5v12m-6-5.6h12" fill="none" stroke="#0A6244" stroke-width="2.7" stroke-linecap="round"/>
+    <circle cx="32.6" cy="15.3" r="6.3" fill="#FFF4D6" stroke="#B4811C" stroke-width="2.6"/>
+    <path d="m37.3 10.6 6.2-6.1m-6.6 0h6.6v6.6" fill="none" stroke="#BA831B" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M28.3 30.7c2.6 0 5.6 1.6 7.5 4.4" fill="none" stroke="#C28D22" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ico-activity" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m11 8-4 4 3 3-3 6m4-13 5 3 4-1m-9 5 4 2 2 4M7 11 4 9"/></symbol>
+  <symbol id="ico-leaf" viewBox="0 0 24 24"><path d="M21 3C7 3 3 10 3 17c0 3 5 4 8 3 6-2 10-9 10-17Z"/><path d="M4 20c3-5 8-9 14-13"/></symbol>
+  <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="ico-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 6.2M3 4v7h7"/></symbol>
+  <symbol id="ico-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+  <symbol id="ico-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="ico-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-10v.2"/></symbol>
+  <symbol id="ico-flag" viewBox="0 0 40 40"><path d="M9 6v29"/><path d="M10 6c8-5 14 3 23-1v17c-9 5-15-3-23 2Z" fill="#119b23" stroke="#095a31" stroke-width="1.8"/></symbol>
+  <symbol id="ico-bars" viewBox="0 0 40 40"><rect x="5" y="23" width="7" height="12" rx="1" fill="#e9c64d" stroke="#bc891b"/><rect x="16" y="13" width="7" height="22" rx="1" fill="#eac356" stroke="#bc891b"/><rect x="27" y="6" width="7" height="29" rx="1" fill="#e9bb46" stroke="#bc891b"/></symbol>
+  <symbol id="ico-pie" viewBox="0 0 40 40"><path d="M18 5a16 16 0 1 0 17 17H18Z" fill="#f5ce38" stroke="#925b00"/><path d="M21 4v15h15A16 16 0 0 0 21 4Z" fill="#79c63d" stroke="#125f35"/></symbol>
+  <symbol id="ico-fire" viewBox="0 0 36 40"><path d="M19 3c3 8-1 10-1 14 6-2 8-6 8-8 10 11 9 22 0 27-6 4-17 0-19-9-1-6 3-11 7-16 0 6 1 8 5 10-1-7 1-10 0-18Z" fill="#ff851a" stroke="#d76b00" stroke-width="1.4"/><path d="M20 22c1 4-4 7-2 10 2 3 7 1 8-3 0-3-1-5-3-8 0 3-1 4-3 5" fill="#f8d239" stroke="none"/></symbol>
+  <symbol id="ico-dna" viewBox="0 0 36 40"><path d="M11 4c18 8 15 23 2 32M25 4C7 12 10 28 23 36M12 10h12m-15 7h18m-17 7h16m-12 7h9" stroke="#d89f1d" stroke-width="2.3"/></symbol>
+  <symbol id="ico-drop" viewBox="0 0 36 40"><path d="M18 3c-7 12-12 18-12 25a12 12 0 0 0 24 0c0-7-5-14-12-25Z" fill="#f2d52e" stroke="#137345" stroke-width="2"/><path d="M13 30c-1-4 0-7 3-11" stroke="#fff5a4" stroke-width="2"/></symbol>
+  <symbol id="ico-grain" viewBox="0 0 36 40"><path d="M18 36V4" stroke="#c48d1f" stroke-width="2.4"/><path d="M17 13C6 13 9 5 11 4c7 0 7 7 6 9Zm2 0c11 0 8-8 6-9-7 0-7 7-6 9ZM17 24C6 24 9 16 11 15c7 0 7 7 6 9Zm2 0c11 0 8-8 6-9-7 0-7 7-6 9ZM17 34C6 34 9 26 11 25c7 0 7 7 6 9Zm2 0c11 0 8-8 6-9-7 0-7 7-6 9Z" fill="#e1b31a" stroke="#c3891f" stroke-width=".9"/></symbol>
+  <symbol id="ico-pen" viewBox="0 0 36 36"><path d="m6 25 19-19 5 5-19 19-7 2Z" fill="#ecc02d" stroke="#146a40" stroke-width="1.8"/><path d="m20 11 5 5" stroke="#146a40" stroke-width="1.9"/></symbol>
+<symbol id="ico-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h14"/></symbol>
+<symbol id="ico-bowl" viewBox="0 0 40 40"><path d="M5 19h30c0 9-5 15-15 15S5 28 5 19Z"/><path d="M17 18c-3-5 3-6 0-12m9 12c-3-5 3-6 0-12M9 35h22"/></symbol>
+<symbol id="ico-pill" viewBox="0 0 40 40"><rect x="12" y="3" width="16" height="34" rx="8" transform="rotate(42 20 20)"/><path d="M8 15l18 15"/></symbol>
+<symbol id="ico-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+</svg>
+<div class="app" id="app">
+<aside class="sidebar" aria-label="Navegación de Dieta Fácil">
+    <div class="brand"><img src="../assets/marca_402.svg" alt="Dieta Fácil · Tu menú, a tu medida" width="295" height="115"></div>
+    <div class="side-content">
+      <nav class="side-nav" aria-label="Navegación principal">
+        <p class="section-label">NAVEGACIÓN PRINCIPAL</p>
+        <button type="button" class="nav-item" data-dest="inicio"><svg><use href="#ico-home"/></svg><span>Inicio y perfil</span></button>
+        <button type="button" class="nav-item" data-dest="objetivo"><svg><use href="#ico-target"/></svg><span>Objetivo diario</span></button>
+        <button type="button" class="nav-item active" data-dest="configuracion" aria-current="page"><svg><use href="#ico-settings"/></svg><span>Configuración</span></button>
+        <button type="button" class="nav-item" data-dest="semana"><svg><use href="#ico-calendar"/></svg><span>Mi semana</span></button>
+        <button type="button" class="nav-item" data-dest="compra"><svg><use href="#ico-cart"/></svg><span>Lista de la compra</span></button>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <p class="section-label">GESTIÓN DE MENÚS</p>
+        <button type="button" class="nav-item" data-dest="guardados"><svg><use href="#ico-folder"/></svg><span>Mis menús guardados</span></button>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <p class="section-label">HERRAMIENTAS</p>
+        <button type="button" class="nav-item" data-dest="guardar"><svg><use href="#ico-save"/></svg><span>Guardar menú</span></button>
+        <button type="button" class="nav-item" data-dest="imprimir"><svg><use href="#ico-printer"/></svg><span>Imprimir menú</span></button>
+      </nav>
+    </div>
+    <div class="sidebar-art" role="img" aria-label="Manzana verde, cinta métrica y pesas"></div>
+  </aside>
+<main class="main" id="principal">
+<header class="page-hero config-hero">
+ <div class="hero-heading"><button class="config-back" id="volver" title="Volver a Objetivo diario" aria-label="Volver a Objetivo diario"><svg><use href="#ico-back"/></svg></button>
+  <span class="hero-home" aria-hidden="true"><svg><use href="#ico-settings"/></svg></span>
+  <div><h1>Configuración</h1><p>Personaliza días, tomas y reglas del plan.</p></div>
+ </div>
+ <div class="hero-art" aria-hidden="true"></div><div class="hero-glow" aria-hidden="true"></div>
+</header>
+<div class="config-content">
+ <div class="config-grid">
+  <section class="config-card" aria-labelledby="duracion-title">
+   <div class="config-card-header"><svg><use href="#ico-calendar"/></svg><h2 id="duracion-title">Duración del plan</h2></div>
+   <div class="config-card-body"><div class="config-picture"><img src="../assets/imagenes-compartidas/75f8dd1cc5ff77d27f4d.webp" alt="Calendario del plan semanal"></div>
+    <div class="config-control"><label class="config-hint" id="duracion-label">Elige cuántos días quieres planificar y comprar.</label>
+     <div class="segmented" role="group" aria-labelledby="duracion-label" data-group="dias">
+           <button type="button" data-value="5" aria-pressed="false">5 días<span class="tick" aria-hidden="true">✓</span></button>
+      <button type="button" data-value="7" class="selected" aria-pressed="true">7 días<span class="tick" aria-hidden="true">✓</span></button>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="config-card" aria-labelledby="tomas-title">
+   <div class="config-card-header"><svg><use href="#ico-bowl"/></svg><h2 id="tomas-title">Nº de tomas al día</h2></div>
+   <div class="config-card-body"><div class="config-picture"><img src="../assets/imagenes-compartidas/cc33a5b1861986c03df7.webp" alt="Cuenco de fruta"></div>
+    <div class="config-control"><label class="config-hint" id="tomas-label">Define cuántas comidas harás.</label>
+     <div class="segmented" role="group" aria-labelledby="tomas-label" data-group="tomas">
+      <button type="button" data-value="3" class="selected" aria-pressed="true">3 tomas<span class="tick" aria-hidden="true">✓</span></button>
+      <button type="button" data-value="4" aria-pressed="false">4 tomas<span class="tick" aria-hidden="true">✓</span></button>
+      <button type="button" data-value="5" aria-pressed="false">5 tomas<span class="tick" aria-hidden="true">✓</span></button>
+     </div>
+    </div>
+   </div>
+  </section>
+<section class="config-card" aria-labelledby="suplementos-title">
+   <div class="config-card-header"><svg><use href="#ico-pill"/></svg><h2 id="suplementos-title">Suplementos</h2></div>
+   <div class="config-card-body"><div class="config-picture"><img src="../assets/imagenes-compartidas/5df4b6ca3961b2e9d1d3.webp" alt="Ilustración de suplementos"></div>
+    <div class="config-control"><label class="config-hint" id="suplementos-label">¿Vas a incluir suplementos?</label>
+     <div class="segmented" role="group" aria-labelledby="suplementos-label" data-group="suplementos">
+      <button type="button" data-value="con" aria-pressed="false">Con<span class="tick" aria-hidden="true">✓</span></button>
+      <button type="button" data-value="sin" class="selected" aria-pressed="true">Sin<span class="tick" aria-hidden="true">✓</span></button>
+     </div>
+    </div>
+   </div>
+  </section>
+ </div>
+ <div class="config-controls-foot">
+  <button type="button" id="generar" class="generate"><span id="generar-label">GENERAR MI SEMANA</span> <svg><use href="#ico-next"/></svg></button>
+  <button type="button" id="privacidad" class="privacy"><svg><use href="#ico-info"/></svg><span class="privacy-divider" aria-hidden="true"></span><span>Información, privacidad y condiciones de uso (leer antes de utilizar)</span></button>
+ </div>
+</div>
+
+<section id="suplementos-paso" class="supplement-content supp-revision" hidden aria-label="Elegir los suplementos del plan">
+  <section class="supp-count-block" aria-labelledby="supp-count-title">
+    <div class="supp-section-title"><svg aria-hidden="true"><use href="#ico-info"/></svg><div><h2 id="supp-count-title">¿Cómo distribuyes tus suplementos?</h2><p>Todas las calorías se incluyen en el objetivo diario. Selecciona una opción general o personaliza cada batido.</p></div></div>
+    <div class="supp-count-options" role="radiogroup" aria-label="Cómo contabilizar los suplementos">
+      <label class="supp-count-option" id="count-dentro"><input type="radio" name="supp-contabilizacion" value="dentro" id="supp-dentro"><span class="supp-option-icon" aria-hidden="true">▦</span><span class="supp-option-copy"><strong>DENTRO DE LA DIETA</strong><small>Sustituye una toma ordinaria.</small></span><span class="supp-radio-mark" aria-hidden="true"></span></label>
+      <label class="supp-count-option" id="count-fuera"><input type="radio" name="supp-contabilizacion" value="fuera" id="supp-fuera"><span class="supp-option-icon" aria-hidden="true">⊕</span><span class="supp-option-copy"><strong>FUERA DE LA DIETA</strong><small>Añade una toma sin aumentar el objetivo calórico.</small></span><span class="supp-radio-mark" aria-hidden="true"></span></label>
+    </div>
+    <div class="supp-example" id="supp-ejemplo" aria-live="polite"></div>
+  </section>
+  <section class="supp-products-panel" aria-labelledby="supp-product-title">
+    <div class="supp-section-title"><svg aria-hidden="true"><use href="#ico-pill"/></svg><div><h2 id="supp-product-title">¿QUÉ SUPLEMENTOS UTILIZARÁS?</h2><p>Opcional. Selecciona únicamente los productos que utilices; no se prescribe ninguna dosis. Consulta siempre su etiqueta real.</p></div></div>
+    <div class="supp-products">
+      <label class="supp-product" id="choice-proteina"><input id="supp-proteina" type="checkbox"><span class="supp-product-icon" aria-hidden="true">♧</span><span><strong>Batido de proteína</strong><small>Ejemplo: 126 kcal · 24 g de proteína</small></span><span class="supp-product-check" aria-hidden="true">✓</span></label>
+      <label class="supp-product" id="choice-hidratos"><input id="supp-hidratos" type="checkbox"><span class="supp-product-icon" aria-hidden="true">≋</span><span><strong>Batido de hidratos</strong><small>Ejemplo: 200 kcal · 50 g de hidratos</small></span><span class="supp-product-check" aria-hidden="true">✓</span></label>
+      <label class="supp-product" id="choice-creatina"><input id="supp-creatina" type="checkbox"><span class="supp-product-icon" aria-hidden="true">◇</span><span><strong>Creatina</strong><small>Siempre aparte; según etiqueta</small></span><span class="supp-product-check" aria-hidden="true">✓</span></label>
+    </div>
+    <details class="supp-edit" id="supp-edit" open>
+      <summary><svg aria-hidden="true"><use href="#ico-pen"/></svg> Editar los valores según la etiqueta de mi producto</summary>
+      <p>Introduce los valores reales de una toma; los ejemplos no identifican ninguna marca. No se indica qué cantidad debes tomar.</p>
+      <div class="supp-macro-grid">
+        <fieldset class="supp-macro-panel" id="macro-panel-proteina"><legend>Batido de proteína</legend><div class="supp-macro-fields">
+           <label>kcal<input type="number" min="0" max="1200" step="0.1" inputmode="decimal" data-product="proteina" data-nutrient="kcal" value="126"></label>
+           <label>Proteínas (g)<input type="number" min="0" max="500" step="0.1" inputmode="decimal" data-product="proteina" data-nutrient="proteinas" value="24"></label>
+           <label>Hidratos (g)<input type="number" min="0" max="500" step="0.1" inputmode="decimal" data-product="proteina" data-nutrient="hidratos" value="3"></label>
+           <label>Grasas (g)<input type="number" min="0" max="500" step="0.1" inputmode="decimal" data-product="proteina" data-nutrient="grasas" value="2"></label>
+        </div></fieldset>
+        <fieldset class="supp-macro-panel" id="macro-panel-hidratos"><legend>Batido de hidratos</legend><div class="supp-macro-fields">
+           <label>kcal<input type="number" min="0" max="1200" step="0.1" inputmode="decimal" data-product="hidratos" data-nutrient="kcal" value="200"></label>
+           <label>Proteínas (g)<input type="number" min="0" max="500" step="0.1" inputmode="decimal" data-product="hidratos" data-nutrient="proteinas" value="0"></label>
+           <label>Hidratos (g)<input type="number" min="0" max="500" step="0.1" inputmode="decimal" data-product="hidratos" data-nutrient="hidratos" value="50"></label>
+           <label>Grasas (g)<input type="number" min="0" max="500" step="0.1" inputmode="decimal" data-product="hidratos" data-nutrient="grasas" value="0"></label>
+        </div></fieldset>
+      </div>
+      <fieldset class="supp-macro-panel"><legend>Creatina (si contiene otros nutrientes)</legend><div class="supp-macro-fields"><label>kcal<input type="number" min="0" max="1200" step="0.1" data-product="creatina" data-nutrient="kcal" value="0"></label><label>Proteínas (g)<input type="number" min="0" max="500" step="0.1" data-product="creatina" data-nutrient="proteinas" value="0"></label><label>Hidratos (g)<input type="number" min="0" max="500" step="0.1" data-product="creatina" data-nutrient="hidratos" value="0"></label><label>Grasas (g)<input type="number" min="0" max="500" step="0.1" data-product="creatina" data-nutrient="grasas" value="0"></label></div></fieldset><div class="supp-creatine-info"><svg aria-hidden="true"><use href="#ico-info"/></svg><span><strong>Creatina:</strong> la creatina pura se contabiliza con 0 kcal y siempre se muestra aparte. Si el producto tiene otros nutrientes, introduce los valores de la etiqueta. Consulta la información del fabricante; aquí no se recomiendan dosis.</span></div>
+    </details>
+    <fieldset class="supp-macro-panel supp-distribution-391"><legend>Proteínas: distribución y cantidad</legend><label>Distribución <select data-391="proteina" data-field="modo"><option value="">Opción general</option><option value="dentro">Sustituir una toma</option><option value="fuera">Toma adicional</option></select></label> <label>Momento <select data-391="proteina" data-field="momento"><option value="">Automático</option><option value="desayuno">Desayuno</option><option value="snack1">Media mañana</option><option value="comida">Comida</option><option value="snack2">Merienda</option><option value="cena">Cena</option></select></label><label>Cantidad (según etiqueta) <input type="text" maxlength="100" data-391="proteina" data-field="cantidad" placeholder="Ej.: cantidad indicada en el envase"></label></fieldset><fieldset class="supp-macro-panel supp-distribution-391"><legend>Hidratos: distribución y cantidad</legend><label>Distribución <select data-391="hidratos" data-field="modo"><option value="">Opción general</option><option value="dentro">Sustituir una toma</option><option value="fuera">Toma adicional</option></select></label> <label>Momento <select data-391="hidratos" data-field="momento"><option value="">Automático</option><option value="desayuno">Desayuno</option><option value="snack1">Media mañana</option><option value="comida">Comida</option><option value="snack2">Merienda</option><option value="cena">Cena</option></select></label><label>Cantidad (según etiqueta) <input type="text" maxlength="100" data-391="hidratos" data-field="cantidad" placeholder="Ej.: cantidad indicada en el envase"></label></fieldset><fieldset class="supp-macro-panel supp-distribution-391"><legend>Creatina: cantidad independiente</legend><label>Cantidad (según etiqueta) <input type="text" maxlength="100" data-391="creatina" data-field="cantidad" placeholder="Ej.: cantidad indicada en el envase"></label></fieldset><div class="supp-summary-bar" id="supp-summary" aria-live="polite">No hay suplementos seleccionados.</div>
+    <details class="supp-precautions" id="supp-precautions"><summary><svg aria-hidden="true"><use href="#ico-info"/></svg>PRECAUCIONES CON LOS SUPLEMENTOS</summary><div class="supp-precautions-text"><p>Los suplementos no sustituyen una alimentación equilibrada. Comprueba los ingredientes, alérgenos, dosis, advertencias e información nutricional del envase.</p><p>Si tienes alguna enfermedad, estás embarazada o en periodo de lactancia, tomas medicación o eres menor de edad, consulta previamente con un profesional sanitario. No se prescriben suplementos ni cantidades en esta pantalla.</p></div></details>
+    <p class="supp-warning" id="supp-warning" role="alert" hidden></p>
+  </section>
+  <div class="supp-actions"><button type="button" id="supp-volver" class="supp-back"><svg aria-hidden="true"><use href="#ico-back"/></svg>Volver a configuración</button><button type="button" class="generate supp-go" id="supp-continuar">GENERAR MI SEMANA <svg aria-hidden="true"><use href="#ico-next"/></svg></button></div>
+  <button class="privacy" id="supp-privacy" type="button"><svg><use href="#ico-info"/></svg><span aria-hidden="true" class="privacy-divider"></span><span>Información, privacidad y condiciones de uso (leer antes de utilizar)</span></button>
+</section>
+</main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="dialogo" class="custom-dialog" aria-labelledby="dialogo-titulo"><div class="dialog-header"><svg><use href="#ico-info"/></svg><h2 id="dialogo-titulo">Información</h2></div><div class="dialog-body"><p id="dialogo-texto"></p><div class="dialog-summary" id="dialogo-resumen" hidden></div></div><div class="dialog-actions"><button type="button" class="dialog-cancel" id="dialogo-cancelar">Cerrar</button><button type="button" class="dialog-confirm" id="dialogo-confirmar">Aceptar</button></div></dialog>
+<script>
+/* Prototipo HTML autónomo · Panel 3 y suplementos según referencia facilitada. */
+(()=>{
+ 'use strict';
+ const STORE='dieta-facil-3-config-prototipo';
+ const defaultProducts={proteina:{kcal:126,proteinas:24,hidratos:3,grasas:2},hidratos:{kcal:200,proteinas:0,hidratos:50,grasas:0},creatina:{kcal:0,proteinas:0,hidratos:0,grasas:0}};
+ const base={dias:'7',tomas:'3',suplementos:'sin',alimentacion:'mediterranea',contabilizacion:'fuera',seleccion:[],productos:JSON.parse(JSON.stringify(defaultProducts))};
+ let config=structuredClone(base);
+ const $=id=>document.getElementById(id);
+ const nf=new Intl.NumberFormat('es-ES',{maximumFractionDigits:1});
+ const format=n=>nf.format(n);
+ const number=v=>Number(v);
+ let timer;
+ function normalize(saved){
+   const result=structuredClone(base);
+   if(!saved||typeof saved!=='object')return result;
+   if(['5','7'].includes(String(saved.dias)))result.dias=String(saved.dias);
+   if(['3','4','5'].includes(String(saved.tomas)))result.tomas=String(saved.tomas);
+   if(['sin','con'].includes(saved.suplementos))result.suplementos=saved.suplementos;
+   if(['dentro','fuera'].includes(saved.contabilizacion))result.contabilizacion=saved.contabilizacion;
+   if(Array.isArray(saved.seleccion))result.seleccion=[...new Set(saved.seleccion.map(v=>v==='whey'?'proteina':v))].filter(v=>['proteina','hidratos','creatina'].includes(v));
+   for(const key of ['proteina','hidratos','creatina'])for(const nutrient of ['kcal','proteinas','hidratos','grasas']){
+     const raw=saved.productos?.[key]?.[nutrient];
+     if(raw===null||raw===undefined||raw==='')continue;
+     const n=Number(raw);if(Number.isFinite(n)&&n>=0&&n<=(nutrient==='kcal'?1200:500))result.productos[key][nutrient]=n;
+   }
+   for(const k of ['proteina','hidratos','creatina']){const r=saved.productos?.[k]||{};result.productos[k]??={kcal:0,proteinas:0,hidratos:0,grasas:0};for(const field of ['modo','momento','cantidad'])if(typeof r[field]==='string')result.productos[k][field]=r[field];}return result;
+ }
+ try{config=normalize(JSON.parse(localStorage.getItem(STORE)||'null'));}catch(err){console.warn('No se han podido leer los ajustes guardados.',err)}
+ const persist=()=>{try{localStorage.setItem(STORE,JSON.stringify(config))}catch{}};
+ const notify=message=>{clearTimeout(timer);$('toast').textContent=message;$('toast').classList.add('show');timer=setTimeout(()=>$('toast').classList.remove('show'),3600)};
+ const dialog=$('dialogo'), title=$('dialogo-titulo'), message=$('dialogo-texto'), summary=$('dialogo-resumen');
+ const cancel=$('dialogo-cancelar'), confirm=$('dialogo-confirmar');
+ const openModal=(heading,text,detail='')=>{
+   title.textContent=heading;message.textContent=text;summary.textContent=detail;summary.hidden=!detail;
+   cancel.hidden=true;confirm.textContent='Entendido';
+   if(dialog.showModal)dialog.showModal();else alert([heading,text,detail].join('\n'));
+ };
+ cancel.addEventListener('click',()=>dialog.close());
+ confirm.addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+ const heroTitle=document.querySelector('.hero-heading h1');
+ const heroSubtitle=document.querySelector('.hero-heading p');
+ const configStep=document.querySelector('.config-content');
+ const supplementsStep=$('suplementos-paso');
+ let onSupplements=false;
+ const names={proteina:'Batido de proteína',hidratos:'Batido de hidratos',creatina:'Creatina'};
+ const chosen=()=>Object.keys(names).filter(k=>config.seleccion.includes(k));
+ function totals(){
+   const sum={kcal:0,proteinas:0,hidratos:0,grasas:0};
+   chosen().forEach(k=>Object.keys(sum).forEach(n=>sum[n]+=Number(config.productos[k]?.[n])||0));
+   return sum;
+ }
+ function paint(){
+   document.querySelectorAll('.segmented').forEach(group=>{
+     const selected=config[group.dataset.group];
+     group.querySelectorAll('button').forEach(btn=>{const active=btn.dataset.value===selected;btn.classList.toggle('selected',active);btn.setAttribute('aria-pressed',String(active))});
+   });
+   $('generar-label').textContent=config.suplementos==='con'?'ELEGIR SUPLEMENTOS':'GENERAR MI SEMANA';
+   document.querySelectorAll('input[name="supp-contabilizacion"]').forEach(input=>{input.checked=input.value===config.contabilizacion;$('count-'+input.value).classList.toggle('is-selected',input.checked)});
+   chosen();
+   for(const k of Object.keys(names)){$('supp-'+k).checked=config.seleccion.includes(k);$('choice-'+k).classList.toggle('is-selected',config.seleccion.includes(k));}
+   document.querySelectorAll('.supp-macro-fields input').forEach(input=>{
+      if(document.activeElement!==input)input.value=config.productos[input.dataset.product][input.dataset.nutrient];
+   });
+   ['proteina','hidratos'].forEach(k=>$('macro-panel-'+k).classList.toggle('is-muted',!config.seleccion.includes(k)));
+   document.querySelectorAll('[data-391]').forEach(el=>{el.disabled=!config.seleccion.includes(el.dataset['391']);if(document.activeElement!==el)el.value=config.productos[el.dataset['391']]?.[el.dataset.field]||'';});
+   renderSummary();
+ }
+ function renderSummary(){
+   const sels=chosen(),t=totals();
+   $('supp-summary').textContent=sels.length ? `${sels.length} suplemento${sels.length===1?'':'s'} seleccionado${sels.length===1?'':'s'} · ${format(t.kcal)} kcal · P ${format(t.proteinas)} g · HC ${format(t.hidratos)} g · G ${format(t.grasas)} g. ${'Las calorías se descontarán del objetivo de las comidas.'}`:'No hay suplementos seleccionados. Marca solamente los que utilices.';
+   const extra=t.kcal;
+   $('supp-ejemplo').textContent=`Objetivo de ejemplo: 1.800 kcal · alimentos ${format(1800-extra)} kcal + suplementos ${format(extra)} kcal. `;
+ }
+ function switchStep(show){
+   onSupplements=show;
+   configStep.hidden=show;supplementsStep.hidden=!show;
+   heroTitle.textContent=show?'Elegir suplementos':'Configuración';
+   heroSubtitle.textContent=show?'Selecciona tus productos y distribuye las tomas.':'Personaliza días, tomas y reglas del plan.';
+   $('volver').setAttribute('title',show?'Volver a Configuración':'Volver a Objetivo diario');
+   $('volver').setAttribute('aria-label',show?'Volver a Configuración':'Volver a Objetivo diario');
+   $('principal').scrollTop=0;
+   if(show)$('supp-dentro').focus({preventScroll:true});else $('generar').focus({preventScroll:true});
+ }
+ document.querySelectorAll('.segmented').forEach(group=>group.addEventListener('click',e=>{
+   const btn=e.target.closest('button[data-value]');if(!btn)return;
+   config[group.dataset.group]=btn.dataset.value;persist();paint();
+ }));
+ function showConfigured(){
+   const sels=config.suplementos==='con'?chosen():[];const t=config.suplementos==='con'?totals():{kcal:0,proteinas:0,hidratos:0,grasas:0};
+   const details=`${config.dias} días · ${config.tomas} tomas al día\nSuplementos: ${config.suplementos==='sin'?'Sin suplementos':sels.map(k=>names[k]).join(', ')}\nModo: ${sels.map(k=>k==='creatina'?'Creatina aparte':names[k]+': '+(config.productos[k]?.modo||config.contabilizacion)).join(', ')}\nTotal de suplementos (por una toma de cada batido marcado): ${format(t.kcal)} kcal · P ${format(t.proteinas)} g · HC ${format(t.hidratos)} g · G ${format(t.grasas)} g`;
+   openModal('Configuración preparada','Tus selecciones quedan guardadas en este HTML de prueba. La generación real de la semana se conectará al motor nutricional al integrar todos los paneles.',details);
+ }
+ document.querySelectorAll('[data-391]').forEach(el=>el.addEventListener('change',()=>{const k=el.dataset['391'];config.productos[k]??={kcal:0,proteinas:0,hidratos:0,grasas:0};if(el.value)config.productos[k][el.dataset.field]=el.value;else delete config.productos[k][el.dataset.field];persist();renderSummary();}));
+ $('generar').addEventListener('click',()=>config.suplementos==='con'?switchStep(true):showConfigured());
+ for(const k of Object.keys(names))$('supp-'+k).addEventListener('change',e=>{
+   config.seleccion=config.seleccion.filter(v=>v!==k);if(e.target.checked)config.seleccion.push(k);
+   $('supp-warning').classList.remove('show');persist();paint();
+ });
+ document.querySelectorAll('input[name="supp-contabilizacion"]').forEach(input=>input.addEventListener('change',()=>{config.contabilizacion=input.value;persist();paint()}));
+ document.querySelectorAll('.supp-macro-fields input').forEach(input=>{
+   input.addEventListener('input',()=>{
+      const n=Number(input.value);
+      if(input.value!==''&&Number.isFinite(n)&&n>=0&&n<=Number(input.max)){
+         config.productos[input.dataset.product][input.dataset.nutrient]=n;persist();renderSummary();
+      }
+   });
+   input.addEventListener('blur',()=>{if(input.value==='')input.setCustomValidity('Introduce un valor válido.');else input.setCustomValidity('');});
+ });
+ function validate(){
+   $('supp-warning').classList.remove('show');
+   if(!chosen().length){$('supp-warning').textContent='Marca al menos un suplemento, o vuelve a Configuración y selecciona «Sin». ';$('supp-warning').classList.add('show');$('supp-proteina').focus();return false;}
+   for(const input of document.querySelectorAll('.supp-macro-fields input')){
+     if(!chosen().includes(input.dataset.product))continue;
+     if(input.value.trim()===''||!input.checkValidity()||!Number.isFinite(Number(input.value))){
+       $('supp-edit').open=true;
+       $('supp-warning').textContent='Revisa los valores nutricionales de los productos seleccionados: no pueden estar vacíos ni ser negativos.';
+       $('supp-warning').classList.add('show');input.focus();return false;
+     }
+   }
+   return true;
+ }
+ $('supp-volver').addEventListener('click',()=>switchStep(false));
+ $('supp-continuar').addEventListener('click',()=>{if(!validate())return;persist();showConfigured()});
+ const privacy=()=>openModal('Información y condiciones de uso','Este prototipo no prescribe dosis ni sustituye las indicaciones del etiquetado o de profesionales sanitarios. En el programa definitivo, este acceso mostrará el documento completo de información, privacidad y condiciones de uso.');
+ $('privacidad').addEventListener('click',privacy);$('supp-privacy').addEventListener('click',privacy);
+ $('volver').addEventListener('click',()=>onSupplements?switchStep(false):notify('Volver a Objetivo diario estará disponible al integrar los paneles.'));
+ document.querySelectorAll('.nav-item').forEach(btn=>btn.addEventListener('click',()=>{
+   if(btn.dataset.dest==='configuracion'){switchStep(false);$('principal').scrollTop=0;return;}
+   if(['guardar','imprimir'].includes(btn.dataset.dest))notify('Primero hay que generar un menú. Esta opción se conectará al integrar la aplicación.');
+   else notify('La navegación a ese panel se activará al integrar los archivos HTML.');
+ }));
+ window.DF3_CONFIG={snapshot:()=>structuredClone(config),apply(saved){
+   if(!saved)return;
+   const next=normalize(saved);
+   if(JSON.stringify(next)===JSON.stringify(config))return;
+   config=next;persist();paint();switchStep(false);
+ },inSupplements:()=>onSupplements};
+ persist();
+ paint();
+})();
+</script>
+<script>window.DF3_PAGE="configuracion";</script><script src="../puente.js"></script></body></html>

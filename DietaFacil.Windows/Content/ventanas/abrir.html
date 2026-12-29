@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Dieta Fácil 3.0 · Abrir menú guardado</title>
+<style>
+:root{--verde:#004a34;--verde-oscuro:#002e22;--verde-medio:#087c52;--dorado:#d1a037;--oro-claro:#f8e8b4;--texto:#083323;--marfil:#fffaf1;--sombra:0 20px 54px #082b2150}
+*{box-sizing:border-box}
+html{min-height:100%;background:#f1f1e9}
+body{margin:0;min-height:100dvh;color:var(--texto);font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(125deg,#e9f0e9 0%,#fcfaf4 50%,#e4ebdf 100%)}
+button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #f6c745;outline-offset:3px}
+.scene{min-height:100dvh;display:grid;place-items:center;position:relative;padding:22px;isolation:isolate}
+.scene:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.34;filter:blur(5px);background:linear-gradient(90deg,#004a33 0 18%,transparent 18%),repeating-linear-gradient(145deg,#fffefb 0 45px,#c8cbb9 47px,#faf8f2 52px,#faf8f2 180px)}
+.scene:after{content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;background:#f8f8f23d}
+.modal{position:relative;overflow:hidden;width:min(960px,100%);border:3px solid #d3a130;border-radius:26px;background:linear-gradient(135deg,#fffdf9,#fdfaf3 42%,#f6f2e8);box-shadow:var(--sombra),inset 0 0 0 2px #fff5c8;isolation:isolate}
+.modal:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(127deg,transparent 0 87px,#cbbba139 90px,transparent 92px,transparent 255px),radial-gradient(ellipse at 75% 20%,#ffffffd9 0%,transparent 75%);opacity:.65}
+.modal:after{content:"";position:absolute;pointer-events:none;bottom:0;left:0;right:0;height:45px;z-index:-1;background:linear-gradient(165deg,#ca9528,#ffefad 24%,#c18b28 31%,#006d4a 47%,#003524);clip-path:polygon(0 26%,20% 100%,80% 100%,100% 26%,100% 100%,0 100%)}
+.top{display:flex;align-items:center;gap:20px;min-height:80px;padding:12px 24px;color:white;background:linear-gradient(100deg,#006443,#003a2a 40%,#006847 78%,#003a2b);border-bottom:4px double #eccd75;box-shadow:inset 0 3px 0 #f7dc7e,0 4px 9px #142c1a30}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font:700 clamp(20px,2.1vw,31px)/1 Georgia,'Times New Roman',serif;text-shadow:0 2px #00291c}
+.logo strong{color:#f8d879}.logo svg{width:44px;height:44px;color:#f8d677;flex:none}
+.top-rule{flex:1;min-width:20px;height:2px;background:linear-gradient(90deg,transparent,#f4d278,transparent)}
+.window-title{display:flex;align-items:center;gap:12px;white-space:nowrap;font:700 clamp(20px,2.2vw,31px)/1.1 Georgia,'Times New Roman',serif;text-shadow:0 1px #003c2b}
+.window-title svg{width:37px;height:37px;color:#ffd980}
+.top-close{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;border:2px solid #f2d678;border-radius:11px;color:#ffe4a4;background:#003522;font-size:31px;line-height:1;flex:none}
+.top-close:hover{background:#08714d}
+.body{padding:26px 34px 53px}
+.intro{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:22px;margin:0 0 25px}
+.art{min-height:154px;border-right:2px solid #d2a341;display:grid;place-items:center;color:#b58725}.art svg{width:162px;height:150px;filter:drop-shadow(2px 4px 2px #84764d40)}
+.intro h1{margin:0 0 14px;font:700 clamp(34px,4vw,51px)/1.08 Georgia,'Times New Roman',serif;color:#063923;letter-spacing:-.7px}
+.subtitle{display:inline-block;margin:0;padding:9px 21px;border-radius:22px;color:#263b27;background:linear-gradient(95deg,#f5e2af,#fff1c8);font:600 clamp(16px,1.55vw,20px)/1.3 Georgia,'Times New Roman',serif}
+.form{display:grid;gap:16px}
+.field-line{display:grid;grid-template-columns:31% minmax(0,1fr);align-items:center;min-height:67px;overflow:hidden;border:1.8px solid #c99d39;border-radius:16px;background:linear-gradient(105deg,#fffef9,#f7e6be);box-shadow:0 4px 8px #3d31251e}
+.field-label{height:100%;display:flex;align-items:center;padding:14px 21px;background:linear-gradient(110deg,#006441,#003e2e);color:#fff;font:700 clamp(17px,2vw,24px)/1.15 Georgia,'Times New Roman',serif}
+.old-name{padding:14px 22px;font:700 clamp(19px,2vw,25px)/1.2 Georgia,'Times New Roman',serif;color:#263524;overflow-wrap:anywhere}
+.field-line.new{background:#fff;border:2px solid #cda13d;box-shadow:0 0 0 3px #f2e3b8aa,0 4px 9px #283b262a}
+.field-line.new:focus-within{border-color:#07844d;box-shadow:0 0 0 3px #bde9ce,0 4px 9px #283b262a}
+.input-wrap{display:flex;align-items:center;gap:8px;min-width:0;padding:8px 11px}
+.input-wrap input{width:100%;min-width:0;padding:5px 4px;border:0;outline:none;background:transparent;color:#12291f;font:700 clamp(18px,2vw,24px)/1.2 Georgia,'Times New Roman',serif}
+.clear{display:grid;place-items:center;flex:none;width:37px;height:37px;border:2px solid #d9bc74;border-radius:50%;background:#006644;color:white;font-size:24px;line-height:1}
+.clear:hover{background:#098759}
+.field-desc{margin:-7px 0 0 32%;font-size:13px;line-height:1.35;color:#607163}
+.field-desc.error{color:#b42d22;font-weight:700}
+.note{margin-top:21px;display:flex;align-items:center;gap:13px;padding:12px 18px;border:1px solid #e3c68a;border-radius:15px;background:#fff9e9;color:#385046;font-size:14px}
+.note svg{width:24px;height:24px;flex:none;color:#9f7623}
+.buttons{display:flex;align-items:center;justify-content:center;gap:23px;margin:26px 0 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:10px 28px;border-radius:35px;border:2px solid #bf8e24;box-shadow:inset 0 2px #fff9dd,0 5px 8px #2a2c1e2c;font:700 clamp(19px,2vw,26px)/1.12 Georgia,'Times New Roman',serif;transition:filter .12s,transform .12s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.btn:active{transform:translateY(1px)}
+.btn svg{width:32px;height:32px;flex:none}
+.btn.cancel{min-width:245px;color:#133b2a;background:linear-gradient(#fffdf9,#f4e6c4)}
+.btn.save{min-width:276px;color:#fff;background:linear-gradient(170deg,#06915a,#00472f 70%,#003b29);text-shadow:0 1px #003d29}.btn.save svg{color:#f9d56d}
+.btn:disabled{cursor:not-allowed;filter:grayscale(.65);opacity:.58;transform:none}
+.status-scene{display:none;max-width:770px;margin:0 auto;padding:24px 0;text-align:center}
+.status-scene.active{display:block}.main-scene.hidden{display:none}
+.status-icon{margin:0 auto 13px;display:grid;place-items:center;width:72px;height:72px;color:#fff;background:linear-gradient(#139965,#00643e);border:3px solid #e1bd61;border-radius:50%;font-size:43px;box-shadow:0 4px 8px #092e2540}
+.status-scene h2{font:700 clamp(28px,3vw,39px)/1.13 Georgia,serif;margin:0 0 12px}
+.status-scene p{font-size:17px;margin:0 0 8px;line-height:1.5}.status-scene .buttons{margin-top:26px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}
+@media (max-width:760px){.scene{padding:9px}.top{gap:8px;min-height:68px;padding:9px 13px}.logo{font-size:20px}.logo svg{width:33px;height:33px}.window-title{font-size:18px}.window-title svg{width:29px;height:29px}.top-rule{display:none}.top-close{width:36px;height:36px;font-size:26px}.body{padding:19px 14px 42px}.intro{grid-template-columns:105px 1fr;gap:13px}.art{min-height:120px}.art svg{width:94px;height:110px}.intro h1{font-size:32px}.subtitle{font-size:15px;padding:8px 12px}.field-line{grid-template-columns:1fr;gap:0}.field-label{min-height:42px}.old-name{padding:13px 16px}.field-desc{margin:-6px 0 0}.buttons{gap:10px}.btn{min-width:0!important;flex:1;padding:10px 9px;font-size:19px;min-height:55px}.btn svg{width:24px;height:24px}.note{font-size:13px}}
+@media (max-width:420px){.logo{font-size:16px}.logo svg{width:29px;height:29px}.window-title{font-size:16px}.window-title svg{width:23px;height:23px}.intro{grid-template-columns:1fr;text-align:center}.art{display:none}.intro h1{font-size:29px}.buttons{flex-direction:column}.btn{width:100%}}
+@media(max-height:670px) and (min-width:761px){.scene{padding:10px}.body{padding:15px 26px 36px}.intro{margin-bottom:16px}.art{min-height:112px}.art svg{height:108px}.field-line{min-height:59px}.form{gap:12px}.note{margin-top:13px}.buttons{margin-top:16px}}
+
+.intro .art{color:#c19835}
+.note strong{color:#06412e}
+.success-meta{margin:13px auto 0;width:min(620px,100%);border:1px solid #e4c779;background:#fff7e5;padding:14px 18px;border-radius:13px;line-height:1.5;text-align:left}
+.success-meta .line{display:flex;justify-content:space-between;gap:10px;margin:5px 0}
+.success-meta .line span{color:#536f5d}.success-meta .line strong{text-align:right;overflow-wrap:anywhere}
+@media(max-width:760px){.success-meta .line{display:block}.success-meta .line strong{display:block;text-align:left}}
+
+/* Particularidades de la confirmación destructiva */
+.intro{margin-bottom:16px}
+.intro .art{color:#b88827}
+.intro h1{margin-bottom:12px}
+.warning-card{border:2px solid #cb5550;border-radius:19px;background:linear-gradient(160deg,#fff9f7,#fff0ef);padding:20px 25px 17px;box-shadow:0 4px 12px #8b29251e,inset 0 0 0 2px #fff}
+.warning-row{display:flex;align-items:center;justify-content:center;gap:16px}
+.warning-row svg{color:#bb252c;flex:none;width:59px;height:59px;filter:drop-shadow(1px 3px 1px #681c1930)}
+.warning-text{margin:0;font:700 clamp(23px,2.8vw,34px)/1.24 Georgia,'Times New Roman',serif;text-align:center;color:#2c2824}
+.menu-name{display:flex;gap:12px;align-items:center;justify-content:center;width:min(560px,100%);margin:16px auto 5px;padding:13px 19px;border:1px solid #e2bc6e;border-radius:38px;background:linear-gradient(105deg,#fff9e5,#f6e1aa,#fff6dc);font:700 clamp(21px,2.1vw,28px)/1.2 Georgia,'Times New Roman',serif;color:#1e3f2c;text-align:center;overflow-wrap:anywhere}
+.menu-name svg{width:26px;height:26px;color:#98711f;flex:none}
+.danger-note{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:17px;color:#9a342d;font-size:15px;font-weight:650;line-height:1.4;text-align:center}
+.danger-note svg{width:22px;height:22px;flex:none}
+.btn.delete{min-width:285px;color:#fff;background:linear-gradient(160deg,#e33d39,#a91b1b 66%,#870f15);border-color:#a22320;text-shadow:0 1px #711217}
+.btn.delete svg{color:#fff3d5}
+.btn.delete:hover{filter:brightness(1.1)}
+.btn.delete:focus-visible{outline-color:#da5757}
+.status-icon.deleted{background:linear-gradient(#d45a4f,#a12623)}
+.demo-disclaimer{margin-top:16px;text-align:center;color:#6e7c73;font-size:12px;line-height:1.3}
+.success-meta{margin-bottom:12px}
+@media(max-width:760px){.intro{grid-template-columns:104px 1fr}.warning-card{padding:17px 13px}.warning-row{gap:8px}.warning-row svg{width:41px;height:41px}.warning-text{font-size:23px}.menu-name{font-size:19px}.danger-note{font-size:13px}.btn.delete{min-width:0}}
+@media(max-width:420px){.intro{grid-template-columns:1fr}.warning-row{flex-direction:column}.warning-text{font-size:22px}.menu-name{font-size:18px}}
+
+[hidden]{display:none!important}
+/* Ventana 08: recuperar una dieta guardada */
+.intro{margin-bottom:21px}
+.intro .art{color:#c19835}
+.soft-card{border:1.8px solid #d4ae58;border-radius:18px;background:linear-gradient(135deg,#fffefa,#fff8eb);padding:19px 23px;box-shadow:0 5px 12px #2f312523,inset 0 0 0 2px #fff8e9}
+.saved-name{display:flex;align-items:center;gap:13px;padding:11px 16px;margin:0 0 15px;border:1px solid #dfc178;background:linear-gradient(110deg,#fcf3d9,#fffefa);border-radius:13px;font-size:16px}
+.saved-name svg{width:28px;height:28px;color:#ac8126;flex:none}
+.saved-name span{color:#566456;font-size:14px}.saved-name strong{font:700 clamp(17px,1.8vw,22px)/1.25 Georgia,serif;overflow-wrap:anywhere}
+.notice{display:flex;align-items:center;gap:16px;padding:15px 19px;border:1.8px solid #d4ab51;border-radius:14px;background:linear-gradient(115deg,#fffdf7,#fff8e8);box-shadow:inset 0 2px 0 #fff}
+.notice svg{width:51px;height:51px;flex:none;color:#07653f}
+.notice p{margin:0;font:600 clamp(17px,1.65vw,22px)/1.37 Georgia,'Times New Roman',serif;color:#173929}
+.notice p strong{color:#074b35}
+.prompt{width:fit-content;margin:19px auto 0;padding:7px 29px;border-radius:40px;background:linear-gradient(110deg,#f1dca2,#fff4d0,#f5e3b4);font:700 clamp(21px,2.35vw,30px)/1.2 Georgia,serif;text-align:center}
+.prompt.clean{background:linear-gradient(100deg,#def4e0,#f4f9ec);color:#125137}
+.btn.open{min-width:257px;color:#fff;background:linear-gradient(160deg,#119c63,#00583a 66%,#003b28);text-shadow:0 1px #003c2a}
+.btn.open svg{color:#ffdb7f}
+.demo-controls{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:15px;color:#65756b;font-size:12px;line-height:1.4;text-align:center}
+.demo-controls input{accent-color:#006746;width:16px;height:16px;margin:0;cursor:pointer}
+.state-hint{margin-top:10px;color:#617265;text-align:center;font-size:13px;line-height:1.4}
+.status-icon.cancelled{background:linear-gradient(#87978a,#4c675b)}
+.btn.retry{min-width:250px;color:#fff;background:linear-gradient(170deg,#078e5c,#00432c 75%,#003622)}
+@media(max-width:760px){.saved-name{flex-wrap:wrap}.saved-name span{width:100%}.soft-card{padding:14px}.notice{gap:10px;padding:13px}.notice svg{width:39px;height:39px}.prompt{margin-top:14px}.demo-controls{font-size:11px}.intro{grid-template-columns:105px 1fr}.intro h1{font-size:clamp(25px,5vw,35px)}}
+@media(max-width:420px){.intro{grid-template-columns:1fr}.intro .art{display:none}.notice p{font-size:16px}.notice svg{width:32px;height:32px}.saved-name{display:block}.saved-name svg{display:none}.btn.open{min-width:0}.status-scene{padding:10px 0}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="brand" viewBox="0 0 48 48"><path d="M23 15C12 5 4 14 6 27s13 19 17 15c4 4 16-4 18-17 2-13-12-18-18-10Z" fill="none" stroke="currentColor" stroke-width="2.7"/><path d="M22 14c1-9 9-11 14-9-2 8-8 11-14 9Z" fill="currentColor"/><path d="M22 14c-3-7-7-9-12-8 0 7 5 10 12 8Z" fill="currentColor"/></symbol>
+  <symbol id="trash" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13h28M18 13V8h12v5M15 17l2 24h14l2-24M22 23v12M27 23v12"/></g></symbol>
+  <symbol id="calendar" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><rect x="8" y="11" width="32" height="29" rx="4"/><path d="M15 7v8M33 7v8M8 20h32M16 29h6M26 29h6"/></g></symbol>
+  <symbol id="warn" viewBox="0 0 60 60"><defs><linearGradient id="alertgrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ed6362"/><stop offset="1" stop-color="#a7111a"/></linearGradient></defs><path d="M30 6 57 51c1.6 3-1.1 5-4 5H7c-3 0-5-2.4-3.5-5L30 6Z" fill="url(#alertgrad)" stroke="#741117" stroke-width="2.3"/><path d="M30 21v15" stroke="white" stroke-width="5.5" stroke-linecap="round"/><circle cx="30" cy="45" r="3.3" fill="white"/></symbol>
+  <symbol id="info" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="3" fill="none"/><path d="M24 22v13" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="14" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="trash-art" viewBox="0 0 190 180"><defs><linearGradient id="goldtrash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9e6c16"/><stop offset=".45" stop-color="#ffe79c"/><stop offset="1" stop-color="#ad741b"/></linearGradient></defs><g filter="drop-shadow(3px 6px 3px #72623b55)"><path d="M46 45h102l-9 105c-1 10-6 13-15 13H71c-9 0-16-5-16-14L46 45Z" fill="url(#goldtrash)" stroke="#906317" stroke-width="3"/><path d="M55 51h84l-9 93c-1 9-4 11-11 11H76c-5 0-9-3-9-11Z" fill="#ffefba" fill-opacity=".6"/><path d="M38 38h117v15H38Z" rx="3" fill="url(#goldtrash)" stroke="#815612" stroke-width="4"/><path d="M76 34v-9c0-8 6-14 14-14h14c8 0 14 6 14 14v9" fill="none" stroke="#bf8e24" stroke-width="8" stroke-linecap="round"/><path d="M78 70v67M98 70v67M119 70v67" stroke="#9c7620" stroke-width="7" stroke-linecap="round"/></g><path d="M19 159c9-31 31-41 48-35-12 27-24 33-48 35Z" fill="#169155" stroke="#ad972c" stroke-width="2"/><path d="M18 157c12-12 28-21 45-30" stroke="#e1c465" stroke-width="3" fill="none"/></symbol>
+
+  <symbol id="folder" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12c0-3 2-5 5-5h10l4 5h12c3 0 5 2 5 5v21c0 3-2 5-5 5H11c-3 0-5-2-5-5Z"/><path d="M6 19h36"/></g></symbol>
+  <symbol id="folder-art" viewBox="0 0 190 170"><defs><linearGradient id="foldergold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9a6813"/><stop offset=".42" stop-color="#ffeaa7"/><stop offset="1" stop-color="#ae751c"/></linearGradient><linearGradient id="innerfolder" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0b4"/><stop offset="1" stop-color="#d9a239"/></linearGradient></defs><g filter="drop-shadow(3px 7px 4px #3d361c52)"><path d="M26 51V39q0-10 10-10h45l13 14h53q11 0 11 11v71H26Z" fill="url(#innerfolder)" stroke="#936719" stroke-width="4" stroke-linejoin="round"/><path d="M18 61q0-10 10-10h127q16 0 14 14l-8 72q-1 12-14 12H34q-11 0-12-12Z" fill="url(#foldergold)" stroke="#936115" stroke-width="4" stroke-linejoin="round"/><path d="M29 72h127l-7 64H34Z" fill="#fff3c3" opacity=".48"/></g><path d="M17 153c6-20 18-30 38-29-8 21-18 28-38 29Z" fill="#1d965b" stroke="#b3973e" stroke-width="2"/><path d="M13 155c15-8 24-15 36-26" fill="none" stroke="#c1a55d" stroke-width="2.5"/></symbol>
+</svg>
+<main class="scene">
+<section class="modal" role="dialog" aria-modal="true" aria-labelledby="titleTop" aria-describedby="dialogDesc">
+ <header class="top">
+   <div class="logo"><svg aria-hidden="true"><use href="#brand"/></svg><span>Dieta Fácil <strong>3.0</strong></span></div>
+   <span class="top-rule"></span>
+   <div class="window-title" id="titleTop"><svg aria-hidden="true"><use href="#folder"/></svg>Abrir menú guardado</div>
+   <button class="top-close" id="closeTop" aria-label="Cancelar y cerrar" type="button">×</button>
+ </header>
+ <div class="body">
+  <div class="main-scene" id="confirmScene">
+   <div class="intro">
+    <div class="art"><svg role="img" aria-label="Carpeta de menú guardado en dorado"><use href="#folder-art"/></svg></div>
+    <div><h1>Abrir menú guardado</h1><p class="subtitle" id="dialogDesc">Recupera un menú previamente guardado.</p></div>
+   </div>
+   <section class="soft-card" aria-label="Confirmación de apertura">
+    <div class="saved-name"><svg aria-hidden="true"><use href="#calendar"/></svg><span>Menú seleccionado</span><strong id="selectedName">Mi menú semanal 1</strong></div>
+    <div class="notice" id="warning" role="note"><svg aria-hidden="true"><use href="#info"/></svg><p>Si tienes <strong>cambios sin guardar</strong> en el menú actual, se perderán al abrir el menú seleccionado.</p></div>
+    <div class="notice" id="cleanInfo" role="note" hidden><svg aria-hidden="true"><use href="#info"/></svg><p>No hay cambios pendientes. Puedes abrir el menú guardado sin perder modificaciones.</p></div>
+    <p class="prompt" id="question">¿Deseas continuar?</p>
+   </section>
+   <div class="buttons"><button type="button" class="btn cancel" id="cancel"><span aria-hidden="true">✕</span>Cancelar</button><button type="button" class="btn open" id="open"><svg aria-hidden="true"><use href="#folder"/></svg>Abrir menú</button></div>
+   <label class="demo-controls"><input type="checkbox" id="dirtyToggle" checked>Simular cambios sin guardar (solo en este prototipo)</label>
+   <p class="state-hint">Esta ventana contiene un menú de ejemplo: no altera tus dietas reales.</p>
+  </div>
+  <div class="status-scene" id="statusScene" role="status" aria-live="polite">
+   <div class="status-icon" id="statusIcon">✓</div><h2 id="statusTitle">Menú recuperado</h2>
+   <p id="statusText"></p><p id="statusHint"></p>
+   <div class="success-meta" id="meta" hidden>
+      <div class="line"><span>Menú seleccionado</span><strong id="summaryName">Mi menú semanal 1</strong></div>
+      <div class="line"><span>Modalidad</span><strong id="summaryMode">Por recetas</strong></div>
+      <div class="line"><span>Duración</span><strong id="summaryDays">7 días</strong></div>
+   </div>
+   <div class="buttons"><button type="button" class="btn retry" id="retry">Volver a la ventana</button></div>
+  </div>
+ </div>
+</section>
+</main>
+<script>
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const savedMenu=Object.freeze({id:'demo-001',nombre:'Mi menú semanal 1',modalidad:'Por recetas',dias:7,ejemplo:true});
+ const currentMenu={id:'demo-current',nombre:'Mi semana actual',dirty:true};
+ let openedMenu=null;
+ function view(status){
+   $('confirmScene').classList.toggle('hidden',status);
+   $('statusScene').classList.toggle('active',status);
+ }
+ function updateWarning(){
+   currentMenu.dirty=$('dirtyToggle').checked;
+   $('warning').hidden=!currentMenu.dirty;
+   $('cleanInfo').hidden=currentMenu.dirty;
+   $('question').classList.toggle('clean',!currentMenu.dirty);
+ }
+ function showStatus(mode){
+   view(true);
+   $('meta').hidden=mode!=='opened';
+   $('statusIcon').classList.toggle('cancelled',mode==='cancel');
+   $('statusIcon').textContent=mode==='opened'?'✓':'×';
+   $('statusTitle').textContent=mode==='opened'?'Menú recuperado':'Operación cancelada';
+   $('statusText').textContent=mode==='opened'?'Se ha abierto «'+savedMenu.nombre+'» en esta demostración.':'El menú actual se ha conservado sin cambios.';
+   $('statusHint').textContent=mode==='opened'?'En la aplicación Windows se mostraría ahora el menú completo en «Mi semana».':'No se ha recuperado ni sustituido ningún menú.';
+   $('summaryName').textContent=savedMenu.nombre;
+   $('summaryMode').textContent=savedMenu.modalidad;
+   $('summaryDays').textContent=savedMenu.dias+' días';
+   $('retry').textContent=mode==='opened'?'Repetir demostración':'Volver a la ventana';
+   $('retry').focus();
+ }
+ function openMenu(){
+   // Simulación local: la integración recibirá aquí el menú real de la biblioteca.
+   openedMenu={...savedMenu};
+   currentMenu.dirty=false;
+   showStatus('opened');
+ }
+ function cancel(){showStatus('cancel');}
+ $('selectedName').textContent=savedMenu.nombre;
+ $('dirtyToggle').addEventListener('change',updateWarning);
+ $('cancel').addEventListener('click',cancel);
+ $('closeTop').addEventListener('click',cancel);
+ $('open').addEventListener('click',openMenu);
+ $('retry').addEventListener('click',()=>{view(false);updateWarning();$('cancel').focus();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('confirmScene').classList.contains('hidden'))cancel();});
+ updateWarning();
+})();
+</script>
+<script>window.DF3_MODAL="abrir";</script><script src="../puente.js"></script></body>
+</html>

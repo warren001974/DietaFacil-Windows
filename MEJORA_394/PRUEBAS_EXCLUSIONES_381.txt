@@ -1,0 +1,44 @@
+OK recetas rapidas recetas sin-pescado
+OK recetas rapidas recetas sin-huevo
+OK recetas rapidas recetas sin-legumbres
+OK recetas rapidas recetas sin-carne
+BLOQUEO recetas rapidas recetas sin-lacteos No hay combinación del recetario nuevo con raciones razonables para Martes. Ajusta las tomas, restricciones u objetivo.
+OK recetas rapidas recetas sin-frutos-secos
+OK recetas tradicionales recetas sin-pescado
+BLOQUEO recetas tradicionales recetas sin-huevo No hay combinación del recetario nuevo con raciones razonables para Miércoles. Ajusta las tomas, restricciones u objetivo.
+BLOQUEO recetas tradicionales recetas sin-legumbres No hay combinación del recetario nuevo con raciones razonables para Miércoles. Ajusta las tomas, restricciones u objetivo.
+OK recetas tradicionales recetas sin-carne
+BLOQUEO recetas tradicionales recetas sin-lacteos No hay recetas nuevas compatibles para Desayuno. No se utilizarán recetas antiguas sin avisar.
+BLOQUEO recetas tradicionales recetas sin-frutos-secos No hay combinación del recetario nuevo con raciones razonables para Martes. Ajusta las tomas, restricciones u objetivo.
+OK alimentos rapidas recetas sin-pescado
+OK alimentos rapidas recetas sin-huevo
+OK alimentos rapidas recetas sin-legumbres
+OK alimentos rapidas recetas sin-carne
+OK alimentos rapidas recetas sin-lacteos
+OK alimentos rapidas recetas sin-frutos-secos
+OK ayuno rapidas recetas sin-pescado
+OK ayuno rapidas recetas sin-huevo
+OK ayuno rapidas recetas sin-legumbres
+OK ayuno rapidas recetas sin-carne
+BLOQUEO ayuno rapidas recetas sin-lacteos No hay combinación del recetario nuevo con raciones razonables para Martes. Ajusta las tomas, restricciones u objetivo.
+OK ayuno rapidas recetas sin-frutos-secos
+OK ayuno rapidas alimentos sin-pescado
+OK ayuno rapidas alimentos sin-huevo
+OK ayuno rapidas alimentos sin-legumbres
+OK ayuno rapidas alimentos sin-carne
+OK ayuno rapidas alimentos sin-lacteos
+OK ayuno rapidas alimentos sin-frutos-secos
+OK keto rapidas recetas sin-pescado
+BLOQUEO keto rapidas recetas sin-huevo El recetario Keto aún no admite esta combinación de alimentación y exclusiones (desayuno: 4 disponibles; necesarias 7). Prueba la modalidad normal o retira alguna exclusión. No se generará un menú incompleto.
+OK keto rapidas recetas sin-legumbres
+OK keto rapidas recetas sin-carne
+BLOQUEO keto rapidas recetas sin-lacteos El recetario Keto aún no admite esta combinación de alimentación y exclusiones (desayuno: 3 disponibles; necesarias 7; tentempie: 5 disponibles; necesarias 7; cena: 5 disponibles; necesarias 7). Prueba la modalidad normal o retira alguna exclusión. No se generará un menú incompleto.
+OK keto rapidas recetas sin-frutos-secos
+{
+  "valid": 28,
+  "blocked": 8,
+  "failed": 0,
+  "checks": 2106,
+  "alts": 7,
+  "extraAssertions": 5
+}

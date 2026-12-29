@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Dieta Fácil 3.0 — Ver comida por alimentos</title>
+  <style>
+    :root { --dark:#003b2b; --forest:#004f36; --forest2:#007044; --gold:#c18b16; --gold-light:#f8da87; --cream:#fffdf9; --ink:#092d1d; --muted:#5d6056; --edge:#d2a328; --shadow:0 17px 40px #12302238; }
+    *{box-sizing:border-box}
+    html{min-height:100%; background:#e6e4dc}
+    body{margin:0; min-height:100dvh; font-family:'Segoe UI',Arial,sans-serif; color:var(--ink); background:
+      radial-gradient(ellipse at 0% 100%,#f3e1af8c 0 11%,transparent 32%),
+      linear-gradient(140deg,#e5e6df 0%,#f1f1ec 45%,#dce5de 100%);}
+    button{font:inherit;cursor:pointer}
+    button:focus-visible{outline:3px solid #f7ce65;outline-offset:4px}
+    .stage{min-height:100dvh;display:grid;place-items:center;padding:22px}
+    .modal{width:min(1440px,100%);position:relative;border:3px solid #deae32;box-shadow:0 3px 0 #fff7c5 inset,0 0 0 2px #825d0d78,var(--shadow);border-radius:31px;overflow:hidden;background-color:#fffefa;background-image:
+      repeating-linear-gradient(125deg, transparent 0px,transparent 125px,#b9b4a515 127px,transparent 130px,transparent 266px),
+      repeating-linear-gradient(26deg, transparent 0px, transparent 160px,#ab9b8519 162px,transparent 165px,transparent 330px),
+      radial-gradient(circle at 88% 16%,#fff 0,#fcfaf5 38%,#f5f1e9 100%);}
+    .modal::after{content:"";pointer-events:none;position:absolute;bottom:0;left:0;right:0;height:55px;background:linear-gradient(163deg,transparent 0 45%,#a67818 46%,#fbe09b 49%,#0b7144 51%,#003f2c 100%);clip-path:polygon(0 30%,18% 100%,82% 100%,100% 30%,100% 100%,0 100%);opacity:.92}
+    .topbar{height:98px;display:flex;align-items:center;gap:24px;padding:0 28px;background:linear-gradient(90deg,#00583b 0%,#003e2c 32%,#006840 60%,#002e23 100%);border-bottom:5px double #d7a530;box-shadow:inset 0 2px 0 #fbe6a2,0 4px 12px #473d1e29;color:white;position:relative;z-index:2}
+    .brand{display:flex;gap:12px;align-items:center;white-space:nowrap;min-width:max-content}
+    .brandmark{width:60px;height:59px;color:#f3ca61;filter:drop-shadow(0 2px 0 #122a19)}
+    .brandname{font-family:Georgia,'Times New Roman',serif;font-size:clamp(23px,2.6vw,38px);font-weight:700;letter-spacing:-1.2px;line-height:1;text-shadow:0 2px #002e23}
+    .brandname strong{color:#f4c74b}
+    .topdivider{height:2px;background:linear-gradient(90deg,transparent,#f5cf69,transparent);flex:1;max-width:160px}
+    .dialog-name{font-family:Georgia,'Times New Roman',serif;font-size:clamp(23px,2.7vw,41px);font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:15px;letter-spacing:-.5px;text-shadow:0 2px #002e23}
+    .head-icon{width:35px;height:35px;color:#f5cc65}
+    .close-x{margin-left:auto;flex:none;width:48px;height:48px;border:2px solid #f5d575;color:#f9df93;background:#003927;border-radius:13px;display:grid;place-items:center;font-size:39px;line-height:1;font-weight:300}
+    .close-x:hover{background:#075b3d}
+    .content{padding:25px 31px 35px}
+    .dish{display:grid;grid-template-columns:295px minmax(0,1fr);gap:27px;align-items:center;margin-bottom:25px}
+    .dish-art{height:190px;display:grid;place-items:center;position:relative;border-right:2px solid #cda03c;}
+    .dish-art svg{width:190px;height:170px;color:#a9770f;filter:drop-shadow(0 3px 1px #d9ceaa);}
+    .dish-art::after{content:"✦";position:absolute;right:38px;bottom:9px;color:#a58b43;font-size:24px}
+    .dish-name{margin:0;font:700 clamp(29px,3vw,47px)/1.12 Georgia,'Times New Roman',serif;color:#063d28;letter-spacing:-.8px}
+    .meal-type{display:inline-flex;margin-top:8px;margin-bottom:17px;font:600 19px Georgia,serif;background:#faecc8;border-radius:13px;color:#2d3d24;padding:5px 22px;box-shadow:inset 0 1px #fff6d6}
+    .nutrition{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+    .macro{min-width:0;display:flex;align-items:center;gap:10px;background:linear-gradient(140deg,#fffefa,#f9f5e8);border:1.8px solid var(--edge);box-shadow:0 3px 0 #b08a2b45,0 5px 9px #493d1f21;border-radius:18px;padding:10px 12px;min-height:92px}
+    .macro-icon{width:59px;height:59px;flex:none;display:grid;place-items:center;border:1px solid #d9ae38;border-radius:17px;background:linear-gradient(145deg,#0e8a57,#003f2c 70%);color:#f2cf66;box-shadow:inset 0 1px 3px #8fd1a6aa}
+    .macro-icon svg{width:39px;height:39px}
+    .macro-info{min-width:0}
+    .macro-label{font:700 clamp(13px,1.3vw,19px)/1.2 Georgia,serif;white-space:nowrap}
+    .macro-value{font:700 clamp(20px,2vw,30px)/1.15 Georgia,serif;white-space:nowrap;margin-top:5px;color:#081f16}
+    .columns{display:grid;grid-template-columns:.98fr 1.04fr;gap:25px}
+    .section{min-width:0;border:2px solid #d4a329;border-radius:23px;background:linear-gradient(145deg,#fffdf9,#fbf6e9);box-shadow:0 6px 12px #40352226;overflow:hidden}
+    .section-heading{background:linear-gradient(95deg,#00764a,#003b2c 75%,#00623f);border-bottom:3px solid #d9b24b;box-shadow:inset 0 2px 0 #ffe89f;display:flex;align-items:center;gap:17px;color:#fff;padding:8px 22px;min-height:73px;font:700 clamp(22px,2.3vw,31px) Georgia,serif;text-shadow:0 2px #002d23}
+    .section-heading svg{width:47px;height:47px;flex:none;color:#fbe19a}
+    .ingredient-list{list-style:none;margin:0;padding:7px 23px 15px}
+    .ingredient{display:grid;grid-template-columns:49px 1fr auto;align-items:center;gap:12px;min-height:60px;padding:5px 0;border-bottom:1px solid #e0cda1}
+    .ingredient:last-child{border-bottom:0}
+    .ingredient-symbol{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#eaf2db;color:#0b6038}
+    .ingredient-symbol svg{width:31px;height:31px}
+    .ingredient-name{font:600 clamp(16px,1.5vw,22px)/1.2 Georgia,serif}
+    .amount{font:700 clamp(15px,1.4vw,20px) Georgia,serif;text-align:right;white-space:nowrap}
+    .preparation{counter-reset:step;list-style:none;padding:13px 19px 15px;margin:0;display:flex;flex-direction:column;gap:7px}
+    .preparation li{display:grid;grid-template-columns:45px 1fr;gap:12px;align-items:center;min-height:63px;font:500 clamp(15px,1.33vw,19px)/1.27 Georgia,serif}
+    .step{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;color:#082618;background:linear-gradient(120deg,#fff1a6,#f0ba2b 52%,#c98d08);border:1px solid #b67f0d;box-shadow:inset 0 2px 1px #fff9bf,0 2px 4px #6b4d1830;font:700 24px Georgia,serif}
+    .note{display:flex;align-items:center;gap:14px;margin-top:19px;border:1px solid #d6a033;border-radius:15px;background:#fbf2dd;padding:0 17px;min-height:55px;box-shadow:0 2px 5px #553e1524}
+    .note strong{display:flex;align-items:center;gap:9px;font:700 20px Georgia,serif;background:linear-gradient(95deg,#006c43,#00432d);color:#fff;padding:10px 19px;margin-left:-17px;margin-right:4px;border-radius:13px 0 0 13px;align-self:stretch}
+    .note strong svg{width:27px;height:27px;color:#f9d67a}
+    .note span{font-size:16px;line-height:1.3}
+    .footer{min-height:94px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;padding-top:16px}
+    .close-main,.reopen{display:flex;justify-content:center;align-items:center;gap:14px;color:#fff;background:linear-gradient(#077b4d,#00452f 63%,#002f22);border:2px solid #f4d371;border-radius:999px;box-shadow:0 0 0 2px #ad7a18,0 5px 9px #152d213d,inset 0 1px 1px #98e9b0;font:700 29px Georgia,serif;min-width:305px;min-height:68px;padding:8px 32px}
+    .close-main:hover,.reopen:hover{filter:brightness(1.11)}
+    .close-main svg{width:27px;height:27px}
+    .prototype{position:absolute;bottom:11px;right:22px;font-size:11px;color:#526b58;z-index:1;max-width:210px;text-align:right}
+    .closed{display:none;text-align:center;max-width:570px;background:#fffdf7;padding:40px;border:2px solid #d3a13b;border-radius:25px;box-shadow:var(--shadow)}
+    .closed h1{font:700 34px Georgia,serif;color:#003b2b;margin:0 0 13px}
+    .closed p{font-size:18px;line-height:1.5;color:#4c5a52;margin:0 0 23px}
+    .closed .reopen{margin:auto;min-width:225px;font-size:22px}
+    .stage[data-closed="true"] .modal{display:none}
+    .stage[data-closed="true"] .closed{display:block}
+    @media(max-width:1150px){.stage{padding:10px}.modal{border-radius:21px}.topbar{height:73px;padding:0 20px;gap:14px}.brandmark{width:45px;height:45px}.brandname{font-size:25px}.dialog-name{font-size:26px;gap:7px}.head-icon{width:27px}.topdivider{display:none}.close-x{height:37px;width:37px;font-size:29px}.content{padding:17px 18px 28px}.dish{grid-template-columns:185px minmax(0,1fr);gap:17px;margin-bottom:15px}.dish-art{height:130px}.dish-art svg{width:125px;height:120px}.dish-name{font-size:29px}.meal-type{font-size:14px;margin-bottom:10px}.nutrition{gap:8px}.macro{padding:7px;gap:7px;min-height:67px}.macro-icon{width:42px;height:42px;border-radius:11px}.macro-icon svg{width:29px;height:29px}.macro-label{font-size:13px}.macro-value{font-size:20px}.columns{gap:14px}.section-heading{font-size:22px;min-height:56px}.section-heading svg{width:34px;height:34px}.ingredient{min-height:47px}.ingredient-list{padding:5px 12px}.ingredient-name,.amount{font-size:15px}.ingredient-symbol{height:31px;width:31px}.ingredient-symbol svg{width:25px;height:25px}.preparation{padding:5px 10px}.preparation li{min-height:51px;font-size:14px;grid-template-columns:36px 1fr;gap:7px}.step{height:32px;width:32px;font-size:19px}.note{margin-top:13px;min-height:47px}.note strong{font-size:17px}.note span{font-size:13px}.footer{min-height:70px}.close-main{min-height:52px;min-width:235px;font-size:23px}.prototype{font-size:9px}}
+    @media(max-width:760px){.stage{display:block;padding:8px}.topbar{height:auto;min-height:68px;flex-wrap:wrap;padding:9px 13px;gap:7px}.dialog-name{order:3;flex-basis:100%;font-size:23px}.close-x{margin-left:auto}.content{padding:13px}.dish{grid-template-columns:1fr}.dish-art{display:none}.dish-name{font-size:27px}.nutrition{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.section-heading{font-size:23px}.ingredient-name,.amount{font-size:17px}.preparation li{font-size:16px}.note{display:block;padding:0}.note strong{margin:0;border-radius:12px 12px 0 0;padding:9px}.note span{display:block;padding:10px}.prototype{position:relative;text-align:center;bottom:auto;right:auto;margin:7px 0 0}}
+    @media(prefers-reduced-motion:no-preference){.close-main,.reopen,.close-x{transition:filter .15s ease,background .15s ease}}
+
+    /* Detalle aprobado para la modalidad Por alimentos. Sin fotografías. */
+    .dish{grid-template-columns:280px minmax(0,1fr);gap:30px}
+    .dish-art{height:188px}
+    .dish-art:before{content:'';position:absolute;width:190px;height:148px;left:30px;top:15px;border-radius:50%;background:radial-gradient(ellipse,#f8eac3,transparent 68%);z-index:0}
+    .dish-art svg{position:relative;z-index:1;color:#c0932b;width:171px;height:155px}
+    .meal-type{margin-bottom:14px}
+    .section-heading{position:relative}
+    .section-heading:after{content:'';height:5px;position:absolute;bottom:0;right:0;left:55%;background:linear-gradient(90deg,transparent,#eab64d,#fff0b1)}
+    .columns{grid-template-columns:.95fr 1.17fr;gap:23px;align-items:stretch}
+    .ingredient-list{padding:8px 16px 13px}
+    .ingredient{grid-template-columns:48px minmax(0,1fr) minmax(0,188px);gap:10px;min-height:66px}
+    .ingredient-name{font-size:clamp(16px,1.45vw,22px)}
+    .amount{font-family:'Segoe UI',Arial,sans-serif;white-space:normal;line-height:1.17;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+    .amount b{background:#f7e9bd;color:#1a3d2a;border:1px solid #e6cb7a;border-radius:999px;padding:5px 12px;font-size:clamp(13px,1.2vw,17px);font-weight:750;white-space:nowrap}
+    .amount small{font-size:clamp(11px,1.0vw,13px);color:#566251;font-weight:500;white-space:normal}
+    .right-stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+    .preparation{gap:4px;padding:12px 17px 13px}
+    .preparation li{min-height:57px;font-size:clamp(14px,1.25vw,18px);padding:4px 0;border-bottom:1px solid #e9d8b5}
+    .preparation li:last-child{border:0}
+    .ideas{border:1px solid #d9a730;border-radius:17px;background:linear-gradient(110deg,#fffdfa,#f9efd7);display:grid;grid-template-columns:190px minmax(0,1fr);overflow:hidden;box-shadow:0 3px 7px #322a1320}
+    .ideas-label{background:linear-gradient(135deg,#09794f,#003f2d);padding:12px 15px;color:#fff6d7;font:700 23px/1.1 Georgia,serif;display:flex;align-items:center;gap:12px}
+    .ideas-label svg{width:33px;height:33px;flex-shrink:0;color:#f5cb65}
+    .ideas ul{margin:0;padding:10px 14px 10px 23px;list-style:none;display:flex;flex-direction:column;gap:8px}
+    .ideas li{font:500 15px/1.3 'Segoe UI',Arial,sans-serif;display:flex;align-items:flex-start;gap:10px}
+    .ideas li:before{content:'✓';font-weight:900;color:#087448;font-size:19px;line-height:1}
+    .measure-note{margin-top:14px;border:1px solid #e1c589;background:#fff9e9;border-radius:12px;padding:10px 15px;color:#455349;font-size:13px;line-height:1.35}
+    .measure-note strong{color:#00583b}
+    .footer{min-height:84px}
+    @media(max-width:1150px){
+      .dish{grid-template-columns:170px minmax(0,1fr);gap:16px}
+      .dish-art{height:130px}
+      .dish-art:before{width:125px;height:110px;left:20px;top:10px}
+      .dish-art svg{width:118px;height:116px}
+      .columns{gap:12px}
+      .ingredient{min-height:56px;grid-template-columns:34px 1fr minmax(0,155px);gap:5px}
+      .ingredient-name{font-size:15px}
+      .amount b{font-size:12px;padding:4px 8px}
+      .amount small{font-size:10px}
+      .preparation{padding:6px 10px}
+      .preparation li{min-height:47px;font-size:13px}
+      .ideas{grid-template-columns:135px 1fr}
+      .ideas-label{font-size:17px;gap:6px;padding:10px}
+      .ideas-label svg{width:26px;height:26px}
+      .ideas ul{padding:8px 10px;gap:4px}
+      .ideas li{font-size:12px}
+      .measure-note{font-size:11px;padding:7px 10px;margin-top:8px}
+      .footer{min-height:65px}
+    }
+    @media(max-width:760px){
+      .dish{grid-template-columns:1fr;gap:10px}
+      .dish-art{display:none}
+      .columns{display:flex;flex-direction:column}
+      .ingredient{grid-template-columns:38px 1fr minmax(0,150px)}
+      .ingredient-name{font-size:15px}
+      .ideas{grid-template-columns:1fr}
+      .ideas-label{min-height:43px}
+      .ideas ul{padding:12px 17px}
+      .measure-note{font-size:12px}
+    }
+  </style>
+</head>
+<body>
+<!-- Iconos propios, vectoriales y locales. No se cargan imágenes ni fuentes externas. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="leaf-logo" viewBox="0 0 64 64"><path d="M21 23C9 14 5 26 10 38c4 9 17 17 22 19 8-6 22-16 23-30 1-10-13-17-23-7" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round"/><path d="M31 27c-8-17-6-24 3-24 12 0 12 11-3 24Zm0 0C39 8 49 6 58 9c-2 12-10 17-27 18" fill="#83bb63" stroke="currentColor" stroke-width="2"/><path d="M16 43c12 8 27 8 40-2" fill="none" stroke="#f3cb58" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="chef" viewBox="0 0 64 64"><path d="M17 45V30c-11-4-10-20 2-23 5-1 10 1 13 5 4-7 17-10 24-2 7 9 1 19-7 20v15" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M16 45h34v11H16z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 45v-8m11 8V31m11 14v-8" stroke="currentColor" stroke-width="2.2"/></symbol>
+<symbol id="fork" viewBox="0 0 48 48"><path d="M6 4v16c0 7 11 7 11 0V4M11 4v40M30 44V4c13 10 13 22 0 26" stroke="currentColor" stroke-width="3.8" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="flame" viewBox="0 0 48 48"><path d="M25 4c-2 10-17 15-17 27a16 16 0 0 0 32 0c0-9-5-16-13-21 1 8-4 10-6 14-5-7 2-13 4-20Z" fill="#f6bb45" stroke="#fff1b7" stroke-width="1.5"/><path d="M24 26c-6 6-7 13-1 17 7 4 13-4 8-12-1 3-5 4-7-5" fill="#fff3a3"/></symbol>
+<symbol id="muscle" viewBox="0 0 48 48"><path d="M16 35c-6-2-6-9-4-13 1-4 5-7 9-6l3-11 7 2-1 8c8 1 12 6 12 15 0 8-6 13-16 13H12" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M18 29c5-2 10 0 13 5M23 17l7 4" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="drop" viewBox="0 0 48 48"><path d="M24 4C18 16 9 24 9 32a15 15 0 1 0 30 0C39 23 30 15 24 4Z" fill="#eed16e" stroke="currentColor" stroke-width="2.5"/><path d="M17 33c1 4 3 5 7 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="wheat" viewBox="0 0 48 48"><path d="M24 44V5M24 35C14 34 10 31 9 24c8 0 13 3 15 11Zm0-11C15 21 12 18 12 11c7 1 11 4 12 12Zm0 12c10-2 15-6 15-12-8 0-12 2-15 12Zm0-13c9-2 12-6 12-13-8 1-11 4-12 13Z" stroke="currentColor" fill="#edcf73" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="basket" viewBox="0 0 48 48"><path d="M8 18h32l-5 22H13L8 18ZM4 18h40M17 18l7-12 7 12M17 25v8m7-8v8m7-8v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="chicken" viewBox="0 0 48 48"><path d="M9 33c-3-12 5-21 18-19 10 2 13 10 10 18-3 8-18 12-28 1Z" fill="#fbebc8" stroke="currentColor" stroke-width="2"/><path d="m8 29-5 2v6l6 1m25-4 7 3 4-1-1-5-8-3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="rice" viewBox="0 0 48 48"><path d="M6 24c1 13 8 17 18 17s17-4 18-17Z" fill="#f4d892" stroke="currentColor" stroke-width="2.5"/><path d="M9 24c0-7 8-13 15-13s15 6 15 13" fill="#fcf8e8" stroke="currentColor" stroke-width="2.5"/><path d="M17 16l4 2m5-2 4 1m-12 5 4 1m8-2 3 2" stroke="#b9a266" stroke-width="2"/></symbol>
+<symbol id="broccoli" viewBox="0 0 48 48"><path d="M21 30v13h7V30" fill="#d0d69d" stroke="currentColor" stroke-width="2.5"/><path d="M11 30C1 29 3 18 10 17c-1-8 13-13 18-5 9-4 17 4 13 12 4 8-7 14-15 8-5 6-13 4-15-2Z" fill="#6aa951" stroke="currentColor" stroke-width="2.5"/></symbol>
+<symbol id="oil" viewBox="0 0 48 48"><path d="M20 5h8v7l7 8v22H13V20l7-8V5ZM16 25h16" stroke="currentColor" fill="#f5d878" stroke-width="2.5"/><path d="M19 30h10v7H19z" fill="#7db05c"/></symbol>
+<symbol id="salt" viewBox="0 0 48 48"><path d="M14 15h20l4 26H10l4-26ZM14 15V8h20v7M20 10h1m6 0h1" fill="#f8f3e3" stroke="currentColor" stroke-width="2.5"/><path d="M11 40h26" stroke="currentColor" stroke-width="2.5"/></symbol>
+<symbol id="bulb" viewBox="0 0 48 48"><path d="M18 36h12v5H18zM17 30c-5-4-8-8-8-14a15 15 0 0 1 30 0c0 6-3 10-8 14l-1 6H18Z" stroke="currentColor" stroke-width="2.7" fill="none"/><path d="M18 15c2-4 4-5 8-5" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="cross" viewBox="0 0 48 48"><path d="M11 11 37 37M37 11 11 37" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+
+<symbol id="bowl-leaf" viewBox="0 0 64 64"><path d="M7 33h50c-2 16-13 24-25 24S10 49 7 33Z" fill="#f6e7bd" stroke="currentColor" stroke-width="2.5"/><path d="M5 33h54" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M20 30c-7-12-4-19 8-23 7 9 6 16-8 23ZM31 31c-4-13 4-22 17-22-1 12-7 18-17 22Z" fill="#79af5b" stroke="currentColor" stroke-width="2"/><path d="M16 43c9 4 23 6 32 0" stroke="#bb8d23" stroke-width="3" fill="none"/></symbol>
+</defs></svg>
+<main class="stage" id="stage" data-closed="false">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="windowTitle" aria-describedby="dishTitle">
+    <header class="topbar">
+      <div class="brand"><svg class="brandmark" aria-hidden="true"><use href="#leaf-logo"></use></svg><div class="brandname">Dieta Fácil <strong>3.0</strong></div></div>
+      <div class="topdivider"></div>
+      <div class="dialog-name" id="windowTitle"><svg class="head-icon" aria-hidden="true"><use href="#fork"></use></svg>Ver comida — Por alimentos</div>
+      <button class="close-x" type="button" data-close aria-label="Cerrar ventana">×</button>
+    </header>
+    <div class="content">
+
+      <section class="dish" aria-label="Comida y valores nutricionales">
+        <div class="dish-art"><svg aria-hidden="true"><use href="#bowl-leaf"></use></svg></div>
+        <div>
+          <h1 class="dish-name" id="dishTitle">Comida: pollo, arroz y brócoli</h1>
+          <div class="meal-type">Menú por alimentos · 1 ración</div>
+          <div class="nutrition" aria-label="Valores nutricionales orientativos de la comida">
+            <div class="macro"><div class="macro-icon"><svg aria-hidden="true"><use href="#flame"></use></svg></div><div class="macro-info"><div class="macro-label">Calorías</div><div class="macro-value">420 kcal</div></div></div>
+            <div class="macro"><div class="macro-icon"><svg aria-hidden="true"><use href="#muscle"></use></svg></div><div class="macro-info"><div class="macro-label">Proteínas</div><div class="macro-value">38 g</div></div></div>
+            <div class="macro"><div class="macro-icon"><svg aria-hidden="true"><use href="#drop"></use></svg></div><div class="macro-info"><div class="macro-label">Grasas</div><div class="macro-value">10 g</div></div></div>
+            <div class="macro"><div class="macro-icon"><svg aria-hidden="true"><use href="#wheat"></use></svg></div><div class="macro-info"><div class="macro-label">Hidratos</div><div class="macro-value">48 g</div></div></div>
+          </div>
+        </div>
+      </section>
+      <div class="columns">
+        <section class="section" aria-labelledby="ingredientsLabel">
+          <div class="section-heading" id="ingredientsLabel"><svg aria-hidden="true"><use href="#basket"></use></svg>Alimentos y cantidades</div>
+          <ul class="ingredient-list">
+            <li class="ingredient"><div class="ingredient-symbol"><svg aria-hidden="true"><use href="#chicken"></use></svg></div><span class="ingredient-name">Pechuga de pollo</span><span class="amount"><b>1 filete mediano</b><small>(150 g en crudo)</small></span></li>
+            <li class="ingredient"><div class="ingredient-symbol"><svg aria-hidden="true"><use href="#rice"></use></svg></div><span class="ingredient-name">Arroz</span><span class="amount"><b>⅓ de vaso</b><small>(60 g en crudo, aprox.)</small></span></li>
+            <li class="ingredient"><div class="ingredient-symbol"><svg aria-hidden="true"><use href="#broccoli"></use></svg></div><span class="ingredient-name">Brócoli</span><span class="amount"><b>2 tazas</b><small>(200 g aprox.)</small></span></li>
+            <li class="ingredient"><div class="ingredient-symbol"><svg aria-hidden="true"><use href="#oil"></use></svg></div><span class="ingredient-name">Aceite de oliva</span><span class="amount"><b>2 cucharaditas</b><small>(10 ml)</small></span></li>
+            <li class="ingredient"><div class="ingredient-symbol"><svg aria-hidden="true"><use href="#salt"></use></svg></div><span class="ingredient-name">Sal</span><span class="amount"><b>Al gusto</b></span></li>
+            <li class="ingredient"><div class="ingredient-symbol"><svg aria-hidden="true"><use href="#salt"></use></svg></div><span class="ingredient-name">Pimienta</span><span class="amount"><b>Al gusto</b></span></li>
+          </ul>
+        </section>
+        <div class="right-stack">
+          <section class="section" aria-labelledby="prepLabel">
+            <div class="section-heading" id="prepLabel"><svg aria-hidden="true"><use href="#chef"></use></svg>Preparación y consumo</div>
+            <ol class="preparation">
+              <li><span class="step">1</span><span>Cuece el arroz en agua con una pizca de sal siguiendo el tiempo indicado en el envase.</span></li>
+              <li><span class="step">2</span><span>Lava el brócoli y cuécelo al vapor o en agua hasta que esté tierno.</span></li>
+              <li><span class="step">3</span><span>Cocina el pollo a la plancha con el aceite, hasta que esté bien hecho por dentro.</span></li>
+              <li><span class="step">4</span><span>Sirve el pollo acompañado del arroz y el brócoli. Salpimienta al gusto.</span></li>
+            </ol>
+          </section>
+          <section class="ideas" aria-labelledby="ideasLabel">
+            <div class="ideas-label" id="ideasLabel"><svg aria-hidden="true"><use href="#bulb"></use></svg>Ideas y variantes</div>
+            <ul>
+              <li>Puedes utilizar arroz integral en vez de blanco.</li>
+              <li>El brócoli puede cambiarse por judías verdes o calabacín.</li>
+              <li>Añade ajo, perejil u otras especias para variar el sabor.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <div class="measure-note"><strong>Medidas fáciles para el día a día.</strong> Los vasos, tazas, cucharas y tamaños de filete son aproximados; para calcular nutrientes se utilizan gramos y mililitros. Valores nutricionales ilustrativos, no calculados a partir de esta muestra.</div>
+      <div class="footer"><button class="close-main" data-close type="button"><svg aria-hidden="true"><use href="#cross"></use></svg>Cerrar</button></div>
+      <div class="prototype">Prototipo visual · Sin fotografías</div>
+    </div>
+  </section>
+  <section class="closed" aria-live="polite" aria-labelledby="closedTitle"><h1 id="closedTitle">Detalle cerrado</h1><p>En la aplicación Windows regresarás a «Mi semana — Por alimentos» sin perder el día ni la comida seleccionados.</p><button type="button" class="reopen" id="reopen">Volver a abrir</button></section>
+</main>
+<script>
+  (()=>{
+    'use strict';
+    const stage=document.getElementById('stage');
+    const closeButtons=document.querySelectorAll('[data-close]');
+    const reopen=document.getElementById('reopen');
+    function close(){stage.dataset.closed='true';reopen.focus();}
+    function open(){stage.dataset.closed='false';document.querySelector('.close-x').focus();}
+    closeButtons.forEach(button=>button.addEventListener('click',close));
+    reopen.addEventListener('click',open);
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&stage.dataset.closed!=='true')close();});
+  })();
+</script>
+<script>window.DF3_MODAL="ver_alimentos";</script><script src="../puente.js"></script></body>
+</html>

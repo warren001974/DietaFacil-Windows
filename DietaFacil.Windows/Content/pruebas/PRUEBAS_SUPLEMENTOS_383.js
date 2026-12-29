@@ -1,0 +1,13 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert/strict');
+const ctx={window:{},console,structuredClone};vm.createContext(ctx);for(const n of ['motor_29_catalogos.js','catalogo_maestro_38.js','motor_29.js','integridad.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..',n),'utf8'),ctx,{filename:n});
+const w=ctx.window,E=w.DF3_MOTOR29,I=w.DF3_INTEGRIDAD;
+const products={proteina:{kcal:126,proteinas:24,hidratos:3,grasas:2},hidratos:{kcal:200,proteinas:0,hidratos:50,grasas:0}};
+let success=0,blocked=0,failed=0;
+for(const [mode,style,fastMode] of [['recetas','rapidas','recetas'],['recetas','tradicionales','recetas'],['alimentos','rapidas','alimentos'],['ayuno','rapidas','recetas'],['keto','rapidas','recetas']])for(const takes of [3,4,5])for(const count of ['dentro','fuera'])for(const selected of [['proteina'],['creatina'],['proteina','hidratos','creatina']]){
+ const o={profile:{sexo:'mujer',actividad:'moderada',edad:'35',peso:'70',altura:'168',modalidad:mode,restricciones:[]},goal:{calorias:mode==='keto'?1500:1850,objetivo:'mantener',origen:'manual'},config:{dias:5,tomas:takes,suplementos:'con',contabilizacion:count,seleccion:selected,productos:products,alimentacion:'mediterranea'},mode,style,fastMode,fastTime:{start:'12:00',end:'20:00'},generation:1};
+ const label=[mode,style,takes,count,selected.join('+')].join(' ');let p;
+ try{p=E.generate(o);}catch(e){if(/No se ha encontrado|No hay combinaci|límite experimental|no admite esta combinación|No se ha podido|No hay recetas|no se genera|No se ha generado|No se puede confirmar/i.test(e.message)){blocked++;console.log('BLOQUEO',label,e.message);continue;}failed++;console.log('ERROR',label,e.stack);continue;}
+ try{assert.equal(p.dias.length,5);const extra=selected.reduce((a,k)=>a+(products[k]?.kcal||0),0);for(const d of p.dias){assert.equal(d.tomas.length,takes);assert.ok(d.tomas.every(m=>!m.suplemento));assert.ok(d.extraSuplementos?.suplemento);assert.equal(d.extraSuplementos.macros.kcal,extra);assert.ok(Math.abs(d.macros.kcal-d.tomas.reduce((s,m)=>s+m.macros.kcal,0)-extra)<1);assert.ok(Math.abs(d.macros.kcal-(o.goal.calorias+(count==='fuera'?extra:0)))<=o.goal.calorias*.101+1);if(mode==='keto')assert.ok(d.macros.hidratos<=35);}
+ p.calculoFirma=I.fingerprint(o);assert.ok(I.planMatches(p,o));for(const key of selected)assert.ok(I.shopping(p,w.DF3_MOTOR29_CATALOGOS).some(x=>x.id==='suplemento:'+key&&x.days===5));success++;console.log('OK',label);}catch(e){failed++;console.log('ERROR',label,e.message);}
+}
+console.log(JSON.stringify({success,blocked,failed}));if(failed)process.exitCode=1;

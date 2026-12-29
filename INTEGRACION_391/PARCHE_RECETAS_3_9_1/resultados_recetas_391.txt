@@ -1,0 +1,14 @@
+rapidas Lunes 1506.9 Bocadillo de jamón serrano y tomate | Bacalao con boniato y calabacín | Bebida de soja con cereales y manzana | Arroz con verduras y pavo
+rapidas Martes 1503.7 Tostadas con pavo y tomate | Ensalada de queso fresco y garbanzos | Yogur con kiwi y cereales | Ensalada de pasta con huevo y maíz
+rapidas Miércoles 1501.6 Yogur con fresas y almendras | Lomo con arroz y calabacín | Tostadas con tomate y aceite | Albóndigas rápidas de pavo con arroz
+rapidas Jueves 1500.8 Café con leche y galletas de avena con fruta | Espaguetis con carne picada y tomate | Bocadillo de atún y tomate | Ensalada de alubias y huevo
+rapidas Viernes 1498.1 Tostadas con huevo revuelto | Ensalada de arroz con atún | Batido de leche, avena y fresas | Crema de calabacín con tortilla
+rapidas Sábado 1503.3 Queso fresco con naranja y nueces | Patatas rellenas de atún | Manzana con yogur y almendras | Pasta con calabacín y queso fresco
+rapidas Domingo 1498 Sándwich de pavo y queso | Arroz con champiñones y huevo | Bebida de soja con cereales y manzana | Merluza con arroz y verduras
+tradicionales Lunes 1499.7 Pan con tomate y aceite de oliva | Ensalada malagueña | Macedonia de fruta de temporada | Pollo en salsa de tomate
+tradicionales Martes 1544.3 Leche con cacao y tostada | Solomillo de cerdo con champiñones | Cuajada con miel y almendras | Judías verdes con jamón y patata
+tradicionales Miércoles 1500.4 Tostada de mantequilla y mermelada | Acelgas rehogadas con patatas y huevo | Manzana asada con canela | Lentejas con arroz
+tradicionales Jueves 1503.5 Mollete con jamón y tomate | Macarrones gratinados con atún | Macedonia de fruta de temporada | Estofado de ternera con patatas
+tradicionales Viernes 1492.9 Tostada con tortilla francesa | Calamares encebollados | Natillas caseras | Bacalao con tomate
+tradicionales Sábado 1496.5 Pan con aceite y naranja | Conejo al ajillo con patatas | Arroz con leche casero | Pollo en pepitoria
+tradicionales Domingo 1526.2 Leche con cacao y tostada | Potaje de vigilia | Compota de pera y manzana | Escalivada con atún

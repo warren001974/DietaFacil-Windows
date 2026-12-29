@@ -1,0 +1,3 @@
+OK economicas_sencillas 11 combinaciones con ingredientes y restricciones existentes
+OK tradicionales 11 combinaciones con ingredientes y restricciones existentes
+OK cantidades domésticas

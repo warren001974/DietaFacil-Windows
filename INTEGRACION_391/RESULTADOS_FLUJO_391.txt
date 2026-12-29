@@ -1,0 +1,13 @@
+OK: Generación real desde el controlador
+OK: PDF usa el objetivo vinculado al cálculo
+OK: Cambio de calorías invalida la dieta activa
+OK: Se impide imprimir una dieta con objetivo modificado
+OK: Mi semana bloquea datos no actualizados
+OK: La compra bloquea datos del plan invalidado
+OK: Antes de descartar el plan invalidado solicita confirmación
+OK: Confirmación de reemplazo conserva el nuevo objetivo
+OK: La dieta regenerada se imprime con el objetivo nuevo
+OK: Abrir ayuno recupera submodo recetas y plan original
+OK: Abrir recetas restaura el estilo de cálculo original
+
+11 verificaciones de navegación y persistencia superadas.

@@ -1,0 +1,6 @@
+Dieta Fácil 3.9.9 — segundo parche Keto (tres tomas), 20/12/2026.
+Base: DIETA_FACIL_WINDOWS_3_9_9(1).zip, que ya incluye el primer parche.
+Cerrar la aplicación y respaldar la biblioteca. Extraer el ZIP en la raíz DIETA_FACIL_WINDOWS_3_9_9 y sustituir archivos. Abrir SALIDA_PUBLICACION/DietaFacil.exe. No se actualiza el programa instalado ni el instalador existente: reconstruirlo para distribuir. 
+Cambio: búsqueda de reserva para Keto cuando hay tres comidas ordinarias; usa complementos del recetario existente en la misma toma, mantiene límites energéticos, 35 g de HC disponibles, escalas de receta .75–1.25, acompañamientos .75/1 y exclusiones. Penaliza proteínas repetidas y evita misma proteína principal en comida/cena en la nueva reserva. Se conservan las recetas base y la BD.
+Pruebas focales: 27/27 (20 de 2225/3/7, 5 de 2225/3/5 y 2 de 1500/1800 con 3 tomas); máximo HC 25.6 g, desviación 3.1281%. Compra 19/19. En la matriz ampliada parcial pasaron 10 casos de cuatro tomas y 2 casos de cinco antes del límite de tiempo. No se ha ejecutado Windows ni verificado todas las restricciones o combinaciones de suplementos. No constituye validación clínica. Los casos con exclusiones no especificadas en la captura pueden seguir bloqueándose.
+Repetir: node CORRECCION_KETO_3_TOMAS/PRUEBAS_KETO_3_TOMAS.js DietaFacil.Windows/Content

@@ -1,0 +1,1 @@
+Parche parcial de selección culinaria, probado sobre 3.9.0. No incluye los cambios de suplementación 3.9.1. Aplicar sobre una copia: python mejorar_recetas_391.py ruta/al/motor_29.js. Copiar PRUEBAS_CULINARIAS_391.js a Content/pruebas y ejecutar con Node. Revisar diferencias antes de integrar; las funciones deben coincidir con la estructura 3.9.0. No es un instalador.

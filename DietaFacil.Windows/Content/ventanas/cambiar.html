@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Dieta Fácil 3.0 · Cambiar comida o receta</title>
+<style>
+:root{--verde:#004a32;--oscuro:#002e24;--verde-claro:#08744b;--oro:#ce9e28;--oro-brillo:#f3d67c;--tinta:#073b2a;--marmol:#fffdf9;--borde:#d6a83c;--sombra:0 18px 55px #102c243f}
+*{box-sizing:border-box}
+html{min-height:100%;background:#e6e6df}body{margin:0;min-height:100dvh;color:var(--tinta);font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(130deg,#e4e5de,#edf2ea 46%,#dbe2da);}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e9b735;outline-offset:3px}
+.stage{min-height:100dvh;display:grid;place-items:center;padding:18px;isolation:isolate;position:relative;overflow:hidden}
+.ghost{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#05473032 0 19%,transparent 19%),repeating-linear-gradient(136deg,#ffffffdd 0 28px,#f5f3e9 28px 54px);filter:blur(5px);transform:scale(1.025)}
+.ghost:before{content:"";position:absolute;left:5%;right:8%;top:10%;height:90px;border-radius:22px;background:linear-gradient(90deg,#00633a55,#f7e4b6aa);box-shadow:0 210px 0 #cde1d585,0 460px 0 #d6e3d69a}
+.modal{width:min(1390px,100%);position:relative;border:3px solid #c99621;border-radius:30px;overflow:hidden;background:linear-gradient(142deg,#fffefaee,#fcfaf3 48%,#f4efe5 100%);box-shadow:inset 0 0 0 2px #fff6d3,0 0 0 1px #6e4d0f82,var(--sombra)}
+.modal::before{content:"";pointer-events:none;position:absolute;inset:0;opacity:.4;background:repeating-linear-gradient(125deg,transparent 0 88px,#d4ccad24 89px,transparent 92px,transparent 240px),repeating-linear-gradient(27deg,transparent 0 160px,#bab1a122 162px,transparent 166px,transparent 370px)}
+.modal::after{content:"";pointer-events:none;position:absolute;bottom:0;left:0;right:0;height:52px;background:linear-gradient(158deg,transparent 0 45%,#e7b647 47%,#fff0ac 49%,#075e3f 51%,#003e2b);clip-path:polygon(0 20%,24% 100%,76% 100%,100% 20%,100% 100%,0 100%)}
+.top{position:relative;z-index:1;min-height:86px;display:flex;align-items:center;gap:20px;padding:12px 27px;background:linear-gradient(100deg,#005737 0%,#003b2c 38%,#00603d 67%,#002f23);color:#fff;border-bottom:4px double #d2a32a;box-shadow:inset 0 2px #f4e4a0,0 4px 9px #68542520}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:9px;font:700 clamp(23px,2.5vw,36px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.8px;text-shadow:0 2px #003126}
+.brand strong{color:#f1c850}.brand svg{width:52px;height:53px;color:#f2c65f;filter:drop-shadow(0 2px #153623)}
+.hrule{height:2px;background:linear-gradient(90deg,transparent,#f5d270,transparent);flex:1;min-width:12px;max-width:150px}
+.top-title{font:700 clamp(23px,2.8vw,38px)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.45px;display:flex;gap:11px;align-items:center;white-space:nowrap;text-shadow:0 2px #003b2b}
+.top-title svg{width:34px;height:35px;color:#ffdc82}
+.close-x{margin-left:auto;flex:none;width:43px;height:43px;display:grid;place-items:center;border:2px solid #f3d175;border-radius:12px;background:#003b29;color:#f6d67f;font-size:34px;font-weight:300;line-height:1}
+.close-x:hover{background:#086541}
+.inner{position:relative;z-index:1;padding:16px 31px 37px}
+.lead{font:700 clamp(20px,2.05vw,28px)/1.2 Georgia,'Times New Roman',serif;text-align:center;margin:2px 0 18px;color:#062b1f}
+.panel{border:2px solid #d4a330;border-radius:24px;background:linear-gradient(142deg,#fffcf6,#f9f4eb);box-shadow:0 5px 12px #3d351c2d;overflow:hidden}
+.panel-title{min-height:53px;display:flex;align-items:center;gap:14px;color:white;padding:8px 20px;background:linear-gradient(94deg,#00764b,#003e2d 67%,#006440);box-shadow:inset 0 2px #fff6bf;border-bottom:2px solid #e0b13c;font:700 clamp(23px,2.3vw,31px)/1 Georgia,'Times New Roman',serif;text-shadow:0 2px #002f25}
+.panel-title svg{width:37px;height:37px;color:#ffdb7f}
+.current-content{padding:10px 22px 13px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:24px;align-items:center}
+.foodart{display:grid;place-items:center;min-height:118px;height:100%;border-right:2px solid #ca9d2e;color:#08633e}
+.foodart svg{width:165px;height:135px;filter:drop-shadow(0 3px 1px #a78d3b4a)}
+.current-name{font:700 clamp(25px,2.5vw,37px)/1.14 Georgia,'Times New Roman',serif;color:#063622;margin:0;letter-spacing:-.6px}
+.meal-tag{display:inline-flex;margin-top:6px;margin-bottom:9px;padding:3px 19px;background:#fae8bd;color:#31432b;border-radius:15px;font:600 16px Georgia,serif}
+.macros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.macro{min-width:0;display:flex;align-items:center;gap:8px;border:1.5px solid #d3a02a;background:linear-gradient(145deg,#fffefa,#f9f6e9);border-radius:14px;padding:8px 9px;box-shadow:0 3px 6px #3f301721;min-height:53px}
+.macro-icon{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(130deg,#098350,#003d2e);color:#f6d47d;border:1px solid #e2b447}
+.macro-icon svg{width:26px;height:26px}
+.macro .m-text{font:700 clamp(14px,1.4vw,19px)/1.09 Georgia,serif;color:#101a13;white-space:nowrap}
+.alt-panel{margin-top:20px}
+.alt-list{padding:14px 16px 15px;display:grid;gap:10px}
+.alt{border:1.4px solid #d6c5a4;background:linear-gradient(135deg,#fffdfa,#f9f7f1);border-radius:17px;min-width:0;padding:10px 14px 10px 12px;display:grid;grid-template-columns:92px minmax(200px,1fr) minmax(450px,1.62fr);gap:12px;align-items:center;text-align:left;box-shadow:0 3px 7px #3d3b2b22;position:relative;color:var(--tinta);transition:background .15s,border .15s,box-shadow .15s}
+.alt:hover{background:#f3f8ec;border-color:#adbb78}
+.alt[aria-checked="true"]{border:2px solid #16822e;background:linear-gradient(110deg,#e4f6d7,#f3fbe6);box-shadow:0 0 0 2px #d0eabb,0 4px 8px #3458392e}
+.alt[aria-checked="true"]::after{content:"✓";position:absolute;right:-6px;top:-12px;color:white;background:linear-gradient(#19aa22,#067921);font:700 22px Arial,sans-serif;width:35px;height:35px;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 5px #2b402b59;border:2px solid #e9ffe0}
+.alt-icon{width:85px;height:76px;display:grid;place-items:center;border-right:2px solid #cca147;color:#08623e}
+.alt-icon svg{width:74px;height:65px;filter:drop-shadow(0 1px 1px #ccad5c44)}
+.alt-label{font:700 clamp(19px,1.75vw,26px)/1.11 Georgia,'Times New Roman',serif;letter-spacing:-.3px}
+.alt-label small{display:block;font:500 clamp(11px,.95vw,13px)/1.25 'Segoe UI',Arial,sans-serif;color:#587165;margin-top:6px;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alt-macros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.alt .macro{min-height:46px;padding:6px 7px;gap:6px;border-radius:13px}
+.alt .macro-icon{width:34px;height:34px}
+.alt .macro-icon svg{width:23px;height:23px}
+.alt .macro .m-text{font-size:clamp(12px,1.14vw,17px)}
+.measures{margin:3px 17px 0;padding:10px 15px;border-radius:12px;border:1px solid #c8dcbc;background:#edf5e6;display:flex;align-items:flex-start;gap:12px;line-height:1.35;font-size:14px}
+.measures svg{width:23px;height:23px;flex:none;color:#0c7044}.measures strong{color:#06472f}
+.notice{margin:13px 6px 0;padding:11px 18px;display:flex;align-items:center;gap:15px;border-radius:15px;background:linear-gradient(95deg,#fae9c8,#fff7e7);font-size:15px;box-shadow:inset 0 1px #fff9e5}
+.notice svg{width:29px;height:29px;flex:none;color:#ac810c}
+.notice span{line-height:1.38}
+.actions{display:flex;gap:25px;justify-content:center;align-items:center;position:relative;z-index:2;padding:17px 0 1px}
+.action{border:2px solid #d7a12a;background:linear-gradient(160deg,#fffefa,#eee7d7);color:#1d1f17;min-height:59px;min-width:235px;border-radius:999px;display:flex;justify-content:center;align-items:center;gap:12px;font:700 24px Georgia,'Times New Roman',serif;box-shadow:0 0 0 2px #fff0b6 inset,0 5px 7px #271f1230;padding:10px 24px}
+.action svg{width:28px;height:28px}
+.action:hover{filter:brightness(1.04)}.action.primary{background:linear-gradient(#07985e,#006344 48%,#003e2a);color:white;border-color:#c99c2d;box-shadow:inset 0 2px 0 #9be2b3,0 5px 7px #261e1230;min-width:290px}
+.action.primary:disabled{opacity:.5;cursor:not-allowed}
+.demo-foot{position:absolute;bottom:10px;right:16px;font-size:10px;color:#5e6b60;z-index:1}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.toast{position:fixed;bottom:20px;right:20px;z-index:20;border:1px solid #bfa346;background:#edf8e8;color:#063c26;padding:13px 19px;border-radius:14px;box-shadow:0 12px 32px #102a2544;display:none;max-width:380px;line-height:1.4;font-size:14px}
+.toast.show{display:block}
+.closed{display:none;text-align:center;background:#fffaf0;border:2px solid #d6a332;box-shadow:var(--sombra);padding:35px;border-radius:24px;max-width:550px}
+.closed h1{font:700 30px Georgia,serif}.closed p{line-height:1.5}.closed button{background:#00583d;color:white;padding:12px 23px;border-radius:30px;border:2px solid #cd9c2e}
+.stage[data-closed="true"] .modal{display:none}.stage[data-closed="true"] .closed{display:block}
+@media(max-width:1200px){.stage{padding:8px}.modal{border-radius:20px}.top{min-height:70px;padding:9px 17px;gap:12px}.brand{font-size:25px}.brand svg{width:39px;height:40px}.top-title{font-size:27px}.hrule{display:none}.close-x{width:37px;height:37px;font-size:28px}.inner{padding:12px 17px 30px}.lead{margin:1px 0 12px;font-size:20px}.panel-title{min-height:45px;padding:7px 15px;font-size:24px}.panel-title svg{width:30px;height:30px}.current-content{grid-template-columns:160px minmax(0,1fr);gap:15px;padding:7px 15px}.foodart svg{width:130px;height:108px}.foodart{min-height:103px}.current-name{font-size:26px}.meal-tag{font-size:13px;padding:3px 13px;margin:4px 0 7px}.macros{gap:6px}.macro{min-height:48px;padding:6px;gap:6px}.macro-icon{width:32px;height:32px}.macro-icon svg{width:22px;height:22px}.macro .m-text{font-size:14px}.alt-panel{margin-top:14px}.alt-list{padding:10px 11px;gap:8px}.alt{grid-template-columns:64px minmax(150px,1fr) minmax(385px,1.7fr);gap:8px;padding:7px 9px}.alt-icon{width:60px;height:58px}.alt-icon svg{width:56px;height:51px}.alt-label{font-size:18px}.alt-label small{font-size:10px;margin-top:4px}.alt .macro{min-height:39px;padding:5px;gap:4px}.alt .macro-icon{width:27px;height:27px}.alt .macro-icon svg{width:20px;height:20px}.alt .macro .m-text{font-size:12px}.measures{font-size:12px;padding:6px 10px;margin-top:0}.notice{margin-top:8px;padding:8px 12px;font-size:13px}.actions{padding:12px 0 0;gap:17px}.action{font-size:20px;min-height:50px;min-width:180px}.action.primary{min-width:240px}.demo-foot{display:none}}
+@media(max-width:840px){.stage{padding:6px}.top-title{white-space:normal;font-size:22px}.brand{font-size:21px}.brand svg{width:33px;height:33px}.inner{padding:9px 11px 25px}.current-content{grid-template-columns:1fr}.foodart{display:none}.current-name{font-size:23px}.macros{grid-template-columns:repeat(2,minmax(0,1fr))}.alt{grid-template-columns:51px minmax(0,1fr)}.alt-icon{width:48px;height:52px}.alt-icon svg{width:46px;height:45px}.alt-macros{grid-column:1/-1}.alt-label small{white-space:normal}.alt .macro .m-text{font-size:13px}.measures{flex-wrap:wrap}.actions{gap:10px}.action,.action.primary{min-width:0;flex:1;font-size:18px}}
+@media(max-height:790px) and (min-width:841px){.stage{padding:4px}.top{min-height:63px;padding-top:5px;padding-bottom:5px}.inner{padding-top:8px;padding-bottom:20px}.lead{font-size:18px;margin:0 0 9px}.panel-title{min-height:40px;padding-top:5px;padding-bottom:5px}.current-content{grid-template-columns:130px minmax(0,1fr);padding:6px 13px}.foodart{min-height:85px}.foodart svg{width:105px;height:89px}.current-name{font-size:24px}.meal-tag{margin:3px 0 5px;font-size:13px}.macro{min-height:42px}.macro-icon{width:29px;height:29px}.alt-panel{margin-top:10px}.alt-list{padding:8px 12px;gap:5px}.alt{padding:5px 9px;grid-template-columns:55px minmax(180px,1fr) minmax(470px,1.7fr)}.alt-icon{width:50px;height:50px}.alt-icon svg{width:49px;height:45px}.alt-label{font-size:18px}.alt-label small{font-size:9px}.alt .macro{min-height:35px}.measures{padding:5px 9px;font-size:11px}.notice{padding:7px 10px;margin-top:7px;font-size:12px}.notice svg{height:22px;width:22px}.actions{padding-top:9px}.action{min-height:44px;font-size:19px}.demo-foot{display:none}}
+@media(prefers-reduced-motion:reduce){.alt{transition:none}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="ico-logo" viewBox="0 0 64 64"><path d="M21 23C9 14 5 26 10 38c4 9 17 17 22 19 8-6 22-16 23-30 1-10-13-17-23-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M31 27c-8-17-6-24 3-24 12 0 12 11-3 24Zm0 0C39 8 49 6 58 9c-2 12-10 17-27 18" fill="#83bb63" stroke="currentColor" stroke-width="2"/><path d="M16 43c12 8 27 8 40-2" fill="none" stroke="#f3cb58" stroke-width="3"/></symbol>
+  <symbol id="ico-utensil" viewBox="0 0 48 48"><path d="M5 4v15c0 7 11 7 11 0V4M10.5 4v39M30 43V4c13 9 13 22 0 25" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="ico-cloche" viewBox="0 0 48 48"><path d="M24 8v5m-4-6h8M8 32h32c0-11-7-19-16-19S8 21 8 32ZM4 35h40" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M11 32h26" stroke="#d6a02d" stroke-width="3"/></symbol>
+  <symbol id="ico-flame" viewBox="0 0 40 40"><path d="M21 3C19 12 6 17 6 27a14 14 0 0 0 28 0c0-8-4-13-11-17 2 6-3 9-5 12-4-5 1-11 3-19Z" fill="#f7bf4d" stroke="currentColor" stroke-width="1.5"/><path d="M20 22c-4 5-5 10-1 13 7 3 11-3 7-10-1 3-4 4-6-3" fill="#fff6ba"/></symbol>
+  <symbol id="ico-muscle" viewBox="0 0 48 48"><path d="M16 35c-6-2-6-9-4-13 1-4 5-7 9-6l3-11 7 2-1 8c8 1 12 6 12 15 0 8-6 13-16 13H12" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M18 29c5-2 10 0 13 5M23 17l7 4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="ico-drop" viewBox="0 0 48 48"><path d="M24 4C18 16 9 24 9 32a15 15 0 1 0 30 0C39 23 30 15 24 4Z" fill="#efcf68" stroke="currentColor" stroke-width="2.5"/><path d="M17 33c1 4 3 5 7 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="ico-grain" viewBox="0 0 48 48"><path d="M24 44V5M24 35C14 34 10 31 9 24c8 0 13 3 15 11Zm0-11C15 21 12 18 12 11c7 1 11 4 12 12Zm0 12c10-2 15-6 15-12-8 0-12 2-15 12Zm0-13c9-2 12-6 12-13-8 1-11 4-12 13Z" fill="#edcf73" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="ico-leaf" viewBox="0 0 48 48"><path d="M4 27C6 8 26 2 43 7 40 29 28 42 12 38" fill="#83bd57" stroke="currentColor" stroke-width="2.3"/><path d="M9 37c11-12 21-16 32-27M17 28l-3-10m12 4 6 3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="ico-plate" viewBox="0 0 120 100"><ellipse cx="60" cy="76" rx="48" ry="13" fill="#c7992c" opacity=".25"/><ellipse cx="60" cy="65" rx="48" ry="21" fill="#f7edcf" stroke="#906512" stroke-width="2.6"/><ellipse cx="60" cy="65" rx="38" ry="14" fill="#fffdf7" stroke="#c8a44e" stroke-width="2"/><path d="M29 65c9-17 22-19 31-11 7-7 19-5 28 11-9 12-26 11-31 6-9 6-19 3-28-6Z" fill="#85a846" stroke="#195735" stroke-width="2"/><path d="M37 63c3-12 21-16 30-8-3 13-18 19-30 8" fill="#e3b65d" stroke="#946a16" stroke-width="2"/><path d="M68 61q6-12 16 0l-3 8-12 1" fill="#f1ece1" stroke="#b99546" stroke-width="2"/><path d="M38 28c-4-8 3-10 0-18m19 19c-4-8 3-10 0-18m17 21c-4-8 3-10 0-18" stroke="#d3a22c" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="ico-turkey" viewBox="0 0 86 75"><path d="M23 48q-9-23 15-31 23-7 34 12 8 13-4 23-20 15-43 4Z" fill="#f9d38d" stroke="#94671b" stroke-width="2.5"/><path d="m63 29 13-10c8-11 16 3 7 8 11 1 5 14-3 10L68 44" fill="#faf3db" stroke="#815d22" stroke-width="2.5"/><path d="M21 47q-12 5-15 18 13 2 22-6" fill="#70a651" stroke="#0d663a" stroke-width="2"/><path d="M35 56q-8 8-7 12 16 0 22-11" fill="#4c923c" stroke="#0d663a" stroke-width="2"/></symbol>
+  <symbol id="ico-fish" viewBox="0 0 86 75"><path d="M14 40q26-31 56-3l13-13v33L69 44Q40 65 14 40Z" fill="#f8f9ef" stroke="#105e44" stroke-width="2.6"/><circle cx="29" cy="38" r="3.1" fill="#105e44"/><path d="M40 32q8 6 0 15m12-15q8 6 0 15" fill="none" stroke="#5a9c7d" stroke-width="2"/><path d="M17 55q3-12 19-7" fill="none" stroke="#d1a72e" stroke-width="2"/><circle cx="30" cy="60" r="9" fill="#fff5be" stroke="#d4a42f" stroke-width="2"/><path d="M24 56l12 8m-7-13 3 18" stroke="#d3b13d" stroke-width="1.6"/></symbol>
+  <symbol id="ico-omelette" viewBox="0 0 86 75"><path d="M10 56 29 19Q54 10 74 51L62 64H14Z" fill="#f8d57f" stroke="#b6800d" stroke-width="2.7"/><path d="m29 19 32 35" stroke="#f4e5ad" stroke-width="3"/><circle cx="35" cy="40" r="4" fill="#edb42d"/><circle cx="54" cy="43" r="4" fill="#edb42d"/><path d="M66 57c9-13 18-4 10 8-7 6-15 0-10-8Z" fill="#d4533f" stroke="#855124" stroke-width="2"/><path d="m68 54 5-4 2 5" stroke="#32873d" stroke-width="2"/></symbol>
+  <symbol id="ico-info" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#fff6d9" stroke="currentColor" stroke-width="2.8"/><circle cx="24" cy="13" r="2.5" fill="currentColor"/><path d="M24 21v14" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/></symbol>
+  <symbol id="ico-check" viewBox="0 0 48 48"><path d="M8 24 19 35 40 12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ico-cross" viewBox="0 0 48 48"><path d="M11 11 37 37M37 11 11 37" stroke="currentColor" stroke-width="4.8" stroke-linecap="round"/></symbol>
+  <symbol id="ico-arrow" viewBox="0 0 48 48"><path d="M6 24h33m-12-12 12 12-12 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ico-measure" viewBox="0 0 48 48"><path d="M8 40V10h30v30H8Z" fill="none" stroke="currentColor" stroke-width="2.7"/><path d="M17 10v9m0 5v6m0 5v5M24 10v5m0 5v5m0 5v5M31 10v9m0 5v6m0 5v5" stroke="currentColor" stroke-width="2"/></symbol>
+ </defs>
+</svg>
+<main class="stage" id="stage" data-closed="false">
+ <section class="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+  <header class="top">
+   <div class="brand"><svg aria-hidden="true"><use href="#ico-logo"/></svg><span>Dieta Fácil <strong>3.0</strong></span></div>
+   <div class="hrule"></div>
+   <div class="top-title" id="dialogTitle"><svg aria-hidden="true"><use href="#ico-utensil"/></svg> Cambiar comida o receta</div>
+   <div class="hrule"></div>
+   <button type="button" class="close-x" id="closeTop" aria-label="Cancelar y cerrar">×</button>
+  </header>
+  <div class="inner">
+   <p class="lead">Selecciona una alternativa para sustituir esta comida.</p>
+   <section class="panel" aria-label="Comida actual">
+    <div class="panel-title"><svg aria-hidden="true"><use href="#ico-cloche"/></svg>Comida actual</div>
+    <div class="current-content">
+     <div class="foodart"><svg aria-hidden="true"><use href="#ico-plate"/></svg></div>
+     <div>
+      <h1 class="current-name" id="currentName">Pollo con arroz y verduras</h1>
+      <div class="meal-tag" id="mealLabel">Comida · Lunes · Por recetas</div>
+      <div class="macros" id="currentMacros"></div>
+     </div>
+    </div>
+   </section>
+   <section class="panel alt-panel" aria-labelledby="alternativesLabel">
+    <div class="panel-title" id="alternativesLabel"><svg aria-hidden="true"><use href="#ico-leaf"/></svg>Elige una alternativa</div>
+    <div class="alt-list" id="options" role="radiogroup" aria-label="Alternativas disponibles"></div>
+    <div class="measures"><svg aria-hidden="true"><use href="#ico-measure"/></svg><span id="measureText"><strong>Medidas caseras:</strong> selecciona una alternativa para consultar sus cantidades orientativas.</span></div>
+    <p class="sr-only" id="selectionStatus" aria-live="polite"></p>
+   </section>
+   <div class="notice"><svg aria-hidden="true"><use href="#ico-info"/></svg><span><strong>Al confirmar el cambio</strong> se actualizarán la comida, los totales del día y la lista de la compra en la aplicación completa. <small>Este HTML es un prototipo con cifras de ejemplo.</small></span></div>
+   <div class="actions"><button type="button" class="action" id="cancel"><svg aria-hidden="true"><use href="#ico-cross"/></svg>Cancelar</button><button type="button" class="action primary" id="apply"><svg aria-hidden="true"><use href="#ico-arrow"/></svg>Aplicar cambio</button></div>
+  </div>
+  <div class="demo-foot">Prototipo visual · Valores de demostración</div>
+ </section>
+ <section class="closed" aria-live="polite" aria-labelledby="closedTitle"><h1 id="closedTitle">Ventana cerrada</h1><p>En la aplicación Windows volverás a «Mi semana» sin perder tu planificación actual.</p><button id="reopen" type="button">Volver a abrir la ventana</button></section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+ 'use strict';
+ const ALT=[
+  {id:'pavo',icon:'ico-turkey',name:'Pavo con arroz y calabacín',kcal:680,p:44,c:61,f:17,measures:['1 filete de pavo (150 g en crudo)','⅓ de vaso de arroz (60 g en crudo)','1 taza de calabacín (120 g aprox.)','1 cucharada de aceite de oliva (10 ml)']},
+  {id:'merluza',icon:'ico-fish',name:'Merluza con patata cocida y ensalada',kcal:640,p:39,c:58,f:16,measures:['1 lomo de merluza (180 g en crudo)','2 patatas pequeñas (200 g)','1 bol de ensalada (150 g aprox.)','1 cucharada de aceite de oliva (10 ml)']},
+  {id:'tortilla',icon:'ico-omelette',name:'Tortilla de patata ligera con tomate',kcal:620,p:28,c:52,f:22,measures:['2 huevos (2 unidades)','1 patata mediana (180 g)','1 tomate mediano (150 g)','1 cucharadita de aceite de oliva (5 ml)']}
+ ];
+ const current={name:'Pollo con arroz y verduras',kcal:680,p:42,c:68,f:18};
+ let selected='pavo';
+ const $=id=>document.getElementById(id);
+ function icon(name){return `<svg aria-hidden="true"><use href="#${name}"></use></svg>`}
+ function macro(key,value){const cfg={kcal:['ico-flame',value+' kcal'],p:['ico-muscle','P '+value+' g'],c:['ico-grain','HC '+value+' g'],f:['ico-drop','G '+value+' g']}[key];return `<span class="macro"><span class="macro-icon">${icon(cfg[0])}</span><span class="m-text">${cfg[1]}</span></span>`}
+ function macros(data){return ['kcal','p','c','f'].map(k=>macro(k,data[k])).join('')}
+ function updateMeasures(){const choice=ALT.find(x=>x.id===selected);$('measureText').innerHTML='<strong>Medidas caseras:</strong> '+choice.measures.map(s=>escapeHtml(s)).join(' · ')}
+ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function updateSelection(){for(const el of $('options').children){const on=el.dataset.id===selected;el.setAttribute('aria-checked',on?'true':'false');el.tabIndex=on?0:-1;}updateMeasures();$('selectionStatus').textContent='Seleccionado: '+ALT.find(x=>x.id===selected).name+'. Pulsa Aplicar cambio para confirmar.'}
+ function renderOptions(){ $('options').innerHTML=ALT.map(item=>`<button type="button" class="alt" role="radio" aria-checked="false" data-id="${item.id}" tabindex="-1"><span class="alt-icon">${icon(item.icon)}</span><span class="alt-label">${escapeHtml(item.name)}<small>Medidas caseras y gramos al seleccionar</small></span><span class="alt-macros">${macros(item)}</span></button>`).join('');for(const el of $('options').children)el.addEventListener('click',()=>{selected=el.dataset.id;updateSelection()});updateSelection()}
+ function renderCurrent(){ $('currentName').textContent=current.name;$('currentMacros').innerHTML=macros(current)}
+ function toast(text){const t=$('toast');t.textContent=text;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),5000)}
+ function cancel(){ $('stage').dataset.closed='true';$('reopen').focus() }
+ function apply(){const item=ALT.find(x=>x.id===selected);if(!item){toast('Selecciona una alternativa.');return}Object.assign(current,{name:item.name,kcal:item.kcal,p:item.p,c:item.c,f:item.f});renderCurrent();toast('Cambio aplicado en este prototipo: '+item.name+'. Al integrar, se recalcularán el menú y la compra.');$('currentName').focus?.()}
+ $('options').addEventListener('keydown',event=>{const keys=['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'];if(!keys.includes(event.key))return;event.preventDefault();let index=ALT.findIndex(item=>item.id===selected);index=(index+(keys.indexOf(event.key)<2?1:-1)+ALT.length)%ALT.length;selected=ALT[index].id;updateSelection();[...$('options').children][index].focus()});
+ $('cancel').addEventListener('click',cancel);$('closeTop').addEventListener('click',cancel);$('apply').addEventListener('click',apply);$('reopen').addEventListener('click',()=>{$('stage').dataset.closed='false';$('cancel').focus()});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('stage').dataset.closed==='false')cancel()});
+ renderCurrent();renderOptions();
+ // Punto de conexión futuro para la aplicación Windows: evento solo del prototipo.
+ window.DietaFacilCambiarComidaDemo={getSelection:()=>ALT.find(a=>a.id===selected),getCurrent:()=>({...current})};
+})();
+</script>
+<script>window.DF3_MODAL="cambiar";</script><script src="../puente.js"></script></body>
+</html>

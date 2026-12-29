@@ -1,0 +1,8 @@
+DIETA FACIL WINDOWS 3.7.0 - PILOTO
+Ejecutar 01_CREAR_INSTALADOR_WINDOWS.cmd.
+Generar un menu nuevo (no abrir un menu antiguo de la biblioteca para probar).
+Se conservan los catalogos originales (600 perfiles, 313 recetas canonicas, 201 alimentos, 80 Keto).
+Se separan las selecciones de alimentos y recetas; se ocultan ayuno y economicas de la seleccion nueva. Las fichas economicas siguen disponibles como reserva.
+Se permite 4 tomas. Las recetas recuperadas conservan los pasos originales; ajustar las cantidades puede requerir adaptar tiempos de preparacion.
+Pruebas Node: generacion de 5 dias, 4 tomas, 2225 kcal en las cuatro modalidades. Sin prueba de instalacion Windows ni validacion clinica.
+Importacion PDF y objetivo de 400 combinaciones revisadas: pendientes. No se garantiza que todas las combinaciones del catalogo sean adecuadas.

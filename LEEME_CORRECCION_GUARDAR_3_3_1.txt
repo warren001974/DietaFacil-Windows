@@ -1,0 +1,18 @@
+DIETA FÁCIL WINDOWS 3.3.1 — CORRECCIÓN DEL GUARDADO
+
+La tarjeta «Guardar un menú nuevo» de la ventana Guardar era solo informativa (div).
+Ahora es un botón accesible que ejecuta el mismo flujo de guardado que el botón inferior «Guardar».
+Se muestra una instrucción: «Pulsa aquí para guardarlo ahora».
+
+Se conservan los diseños de los diez paneles, el motor nutricional, el PDF y la impresión.
+No se cambia el AppId ni la ubicación de los datos de usuario.
+
+INSTALAR:
+1. Descomprimir el ZIP en una carpeta nueva.
+2. Ejecutar 01_CREAR_INSTALADOR_WINDOWS.cmd (recompilar .NET 10 e Inno Setup 7).
+3. Abrir INSTALADORES/DietaFacil_3_3_1_Setup_Win_x64_Todos_Usuarios.exe.
+4. Instalar sobre la 3.3 con Dieta Fácil cerrado. No borrar %LOCALAPPDATA%/DietaFacil.
+5. Generar un menú, pulsar «Guardar un menú nuevo», cerrar la aplicación y recuperarlo desde Mi biblioteca.
+
+La prueba real del guardado en un equipo Windows sigue siendo necesaria.
+Si el botón responde, pero después no aparece el menú, debe revisarse la confirmación de escritura nativa.

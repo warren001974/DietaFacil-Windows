@@ -1,0 +1,19 @@
+DIETA FÁCIL 3.4.2 — COMPARACIÓN DEL ARRANQUE
+===========================================
+
+La versión 3.4.2 incorpora mejoras de carga y mantiene el registro local de tiempos.
+El instalador 3.4.1 de diagnóstico sirve como respaldo y punto de comparación.
+
+1. Exporta una copia de «Mi biblioteca» y conserva el instalador anterior.
+2. Descomprime 3.4.2 en una carpeta nueva.
+3. Ejecuta 01_CREAR_INSTALADOR_WINDOWS.cmd (recompila la aplicación .NET).
+4. Instala el Setup con OPTIMIZADO en el nombre, con Dieta Fácil cerrado.
+5. Abre el programa y recorre Inicio, Objetivo, Configuración, Compra y Biblioteca.
+6. En «Archivo > Abrir diagnóstico del último arranque» encontrarás el archivo
+   ultimo_arranque.log. Adjunta ese registro si quieres medir la mejora real.
+
+RUTA DEL REGISTRO
+%LOCALAPPDATA%\DietaFacil\Windows\V3\Diagnostico\ultimo_arranque.log
+
+El registro incluye fases y tiempos, sin datos de recetas ni información personal.
+El resultado real de rendimiento debe medirse en Windows, no extrapolarse de Linux.

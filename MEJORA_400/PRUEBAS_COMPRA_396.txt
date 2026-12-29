@@ -1,0 +1,26 @@
+OK Huevos: 500 g comestibles → 10 huevos aprox. → caja de 12
+OK Huevos: múltiplo de 6 y cantidades superiores a 12
+OK Leche: 900 ml → 1 l; no convierte masa a volumen
+OK Yogures: 625 g → 5 unidades en formatos de referencia
+OK Atún: 180 g escurridos → 3 latas; atún genérico sin inferencia
+OK Arroz: 350 g secos → 500 g; cocido sin conversión
+OK Legumbres cocidas: compra neta de referencia, no peso seco
+OK Patatas: 850 g → 1 kg orientativo con aviso de mermas
+OK Suma sin redondear a la baja y sin mutar el plan
+OK Unidades incompatibles y referencias distintas no se mezclan
+OK Macarrones, fideos, fideuá y espaguetis no se mezclan
+OK No sumar tomas de suplementos a los alimentos
+OK Sin plan o cantidades inválidas
+  líneas: 33 con cantidad de compra: 24
+OK Plan real: recetas rapidas recetas
+  líneas: 40 con cantidad de compra: 18
+OK Plan real: recetas tradicionales recetas
+  líneas: 32 con cantidad de compra: 24
+OK Plan real: alimentos rapidas alimentos
+  líneas: 33 con cantidad de compra: 24
+OK Plan real: ayuno rapidas recetas
+  líneas: 32 con cantidad de compra: 24
+OK Plan real: ayuno rapidas alimentos
+  líneas: 34 con cantidad de compra: 4
+OK Plan real: keto rapidas recetas
+19 pruebas de compra superadas.

@@ -1,0 +1,61 @@
+DIETA FÁCIL 3.0 — FASE 3
+Motor nutricional de la versión 2.9 conectado a los paneles HTML aprobados.
+
+QUÉ INCLUYE
+- Motor nutricional y catálogos reales extraídos de la versión Windows 2.9.
+- Pantallas aprobadas de Dieta Fácil 3.0, con menús calculados y no platos de muestra.
+- 5 o 7 días, 3 o 5 tomas, restricciones culinarias, variantes, ayuno y Keto experimental.
+- Gramajes, medidas caseras aproximadas, kcal y macronutrientes.
+- Lista de la compra agregada de la dieta completa.
+- Biblioteca de menús editables: guardar, abrir, renombrar, duplicar y eliminar.
+- Exportación/impresión del menú completo mediante el diálogo del navegador.
+
+CÓMO ABRIRLO EN WINDOWS
+1. Haz clic derecho en el ZIP > Extraer todo.
+2. Entra en la carpeta DIETA_FACIL_3_0_MOTOR_2_9_INTEGRADO_FASE_3.
+3. Haz doble clic en index.html (Edge o Chrome).
+4. Completa perfil, objetivo, configuración y modalidad.
+5. Revisa el menú calculado en Mi semana; para PDF pulsa Guardar menú > Guardar como PDF.
+6. Cuando el navegador abra Imprimir, selecciona el destino «Guardar como PDF» para elegir carpeta y nombre.
+
+NO ABRAS LOS HTML SUELTOS DE LA CARPETA pantallas PARA PROBAR EL MOTOR:
+solo index.html conecta la biblioteca, el motor y los menús calculados.
+
+IMPORTANTE
+ESTA NO ES TODAVÍA LA APLICACIÓN WINDOWS DEFINITIVA.
+Los cálculos reutilizan el motor 2.9 de pruebas, con fuentes y controles que no están
+homologados clínicamente. No se garantizan alérgenos ni trazas, no se ha certificado
+la composición de suplementos ni se garantiza la idoneidad de dietas para terceros.
+No debe emplearse como prescripción nutricional personalizada para otras personas.
+La modalidad Keto usa una matriz experimental, con limitaciones propias de esa fuente.
+Las medidas caseras, especialmente en Keto, son aproximaciones; los gramos son
+los pesos que se emplean en el cálculo.
+
+La versión 2.9 existente NO SE MODIFICA NI SE SOBRESCRIBE.
+
+Consulta INFORME_CONTINUIDAD_FASE_3.md para el detalle técnico y los trabajos pendientes.
+
+REVISIÓN DEL MOTOR 2.9 — 26/11/2026
+Esta copia revisada conserva sin cambios los 20 HTML de pantallas y ventanas aprobados.
+Corrige la selección vegana por alimentos, evita tomas adicionales de creatina sola
+sin calorías, controla fallos de alternativas y conserva únicamente planes del motor
+para exportación. Detalles y limitaciones en INFORME_CONTINUIDAD_REVISION_MOTOR_29.md.
+La revisión funcional de lista de compra, PDF e impresión en Windows es posterior.
+
+FASE 3.1 — CORRECCIONES DE AUDITORÍA (26/11/2026)
+- Los cambios de perfil, objetivo y ajustes invalidan menús antiguos hasta regenerar o abrir un menú guardado.
+- Ayuno conserva el submodo y horario; se recupera también el estilo de recetas.
+- Lista de compra: alimentos en gramos y suplementos separados, sin dosificaciones inventadas.
+- Importación JSON validada: solo dietas reales de motor 2.9; se rechazan datos incoherentes.
+- Pruebas automáticas: 25 motor + 20 correcciones + 11 integración = 56 correctas.
+- Los diseños HTML aprobados están intactos; solo hay cambios en controladores JS y la inclusión de un script.
+- El PDF continúa obteniéndose desde el diálogo de impresión; probar en Windows antes de distribuir.
+- Consulta INFORME_CONTINUIDAD_FASE_3_1.md para el protocolo de pruebas y las limitaciones.
+
+FASE 3.2 — LISTA DE LA COMPRA: MARCAR TODO (26/11/2026)
+- Nuevo botón «Marcar todo», que cambia a «Desmarcar todo» cuando la lista está completa.
+- Afecta a alimentos y suplementos; actualiza el contador y las selecciones guardadas.
+- Se conserva el botón original «Borrar selección» y las opciones de PDF e impresión.
+- El motor 2.9 y los demás diseños siguen sin modificaciones.
+- La versión Fase 3.1 se conserva como copia de seguridad.
+- Ver INFORME_CONTINUIDAD_FASE_3_2.md para las pruebas.

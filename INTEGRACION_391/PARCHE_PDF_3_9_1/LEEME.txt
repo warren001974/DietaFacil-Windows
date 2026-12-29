@@ -1,0 +1,5 @@
+DIETA FÁCIL 3.9.1 — PARCHE DE EXPORTACIÓN DE MENÚS
+Base: ZIP fuente Windows 3.9.0. No es instalador.
+Aplicar pdf.diff sobre el proyecto (patch -p1 desde la raíz); si ya se modificó aplicacion.js para suplementación, fusionar manualmente las funciones de impresión, no sobrescribir el controlador entero. Se incluyen archivos completos de referencia.
+No modifica el motor, la base ni las cantidades. Conserva los totales del plan guardado, incluso si es un plan antiguo. Muestra los suplementos en tomas o aparte según los datos disponibles, sin inventar dosis ni horarios. El nuevo esquema de suplementación debe integrarse y comprobarse después. El parche no modifica la impresión de la lista de compra.
+Pruebas: node pruebas/test_pdf.js, desde esta carpeta. Cinco escenarios HTML sintéticos; sintaxis JS comprobada. Se realizó una previsualización con WeasyPrint, no con WebView2. Pendiente validar PDF real de 7 días, todas las modalidades, saltos de página, dosis y horarios tras integración, y desactivar encabezados/pies del diálogo de impresión para suprimir URL y fecha automáticas. No se recompiló Windows.

@@ -1,0 +1,316 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Dieta Fácil 4.0.3 · Keto (Panel 6)</title><style>
+:root{--forest:#003c2d;--deep:#002e25;--green:#00633e;--gold:#c99021;--goldsoft:#f4d37b;--paper:#fffaf3;--ink:#073a28;--shadow:0 7px 15px #4c3b2233;--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:var(--sans);color:#14291d;background:#f7f2e8}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #dca22d;outline-offset:3px}
+.sprite{position:absolute!important;width:0;height:0;overflow:hidden}svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}
+.app{display:grid;grid-template-columns:296px minmax(0,1fr);height:100dvh;min-height:530px;overflow:hidden}
+.sidebar{position:relative;z-index:3;background:linear-gradient(135deg,#003c2d,#002c23 65%,#003c2d);display:flex;flex-direction:column;color:#fff;min-height:0;box-shadow:3px 0 10px #001b1852}
+.brand{height:105px;flex:none;background:#002e24;overflow:hidden}.brand img{width:296px;height:105px;display:block;object-fit:contain;object-position:left center}
+.side-scroll{min-height:0;flex:1;overflow-y:auto;scrollbar-color:#a98942 transparent;scrollbar-width:thin}.nav{padding:12px 14px 0;display:flex;flex-direction:column;gap:1px}
+.nav h2{font:800 13px/1.2 var(--sans);color:#f4c56d;letter-spacing:.8px;margin:6px 10px 8px}
+.nav-link{width:100%;min-height:47px;border:0;background:transparent;border-radius:16px;color:#fff;display:flex;align-items:center;gap:17px;text-align:left;font-weight:730;font-size:17.3px;padding:7px 12px 7px 20px;text-shadow:0 1px 2px #001b198c}
+.nav-link svg{width:28px;height:28px;flex:none;color:#f5f0e2;stroke-width:1.95}.nav-link span{line-height:1.14}
+.nav-link:hover:not(.active){background:#e6c15e29}.nav-link.active{background:linear-gradient(105deg,#ffe6a0,#edbe5a);color:#003b29;border:1px solid #ffd884;box-shadow:inset 0 1px 1px #fff,0 3px 8px #001e1955;text-shadow:none}.nav-link.active svg{color:#003f2c}
+.nav-divider{height:2px;background:linear-gradient(90deg,#a57318,#e9c56c,#a57318);margin:11px 10px 12px}
+.side-art{flex:0 0 clamp(110px,25vh,272px);background-image:linear-gradient(0deg,transparent 70%,#003326 100%),url('../assets/imagenes-compartidas/4f1658781dd492bbee28.webp');background-repeat:no-repeat;background-size:100% 100%,100% 100%;background-position:center bottom;min-height:95px}
+.main{min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#fffaf5 url('../assets/imagenes-compartidas/2f8c1f8b0bad94980faa.svg') center top/850px auto repeat;position:relative}
+.hero{height:141px;display:flex;align-items:center;position:relative;overflow:hidden;padding:5px 26px 10px 29px;border-bottom:1px solid #e7c980;background:linear-gradient(90deg,#fffefaed 0%,#fffcf9b8 58%,#ffffff00 78%)}
+.hero-art{position:absolute;inset:0 0 0 auto;width:64%;background:url('../assets/imagenes-compartidas/514a2bba151a66798c07.webp') right center/cover no-repeat;z-index:0;pointer-events:none}
+.hero:before{content:'';height:100%;position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#fffbf7 0%,#fffbf7e0 25%,#fff9f733 54%,transparent 78%);pointer-events:none}
+.hero-title{position:relative;z-index:2;display:flex;gap:22px;align-items:center;min-width:0}.hero-mark{color:#b58b15;flex:none;width:66px;height:66px;stroke-width:1.35;filter:drop-shadow(0 2px 1px #fff)}
+.hero h1{color:#003b28;font:700 clamp(33px,3vw,53px)/1.03 var(--serif);margin:0 0 5px;letter-spacing:-1.8px;text-shadow:0 1px 0 #fff}.hero p{font-size:clamp(14px,1.3vw,21px);margin:0;color:#12211b;font-weight:540}
+.content{max-width:1530px;margin:auto;min-height:calc(100% - 141px);display:flex;flex-direction:column;padding:0 28px 27px}
+.section-bar{min-height:103px;display:flex;align-items:center;gap:27px;padding:16px 4px;border-bottom:1px solid #eadabe;background:linear-gradient(#fffdfc7a,#fff9f400)}
+.back{width:64px;height:57px;border:1.6px solid #d5a638;border-radius:15px;background:linear-gradient(#fffefa,#faf2dc);color:#005337;box-shadow:0 5px 9px #6e542d45;display:grid;place-items:center;flex:none}.back:hover{background:#f9e7b8}.back svg{width:36px;height:36px;stroke-width:2.5}
+.gold-rule{height:62px;width:4px;border-radius:4px;background:linear-gradient(90deg,#a4741b,#e5b74f,#a4741b)}
+.section-bar h2{font:700 clamp(30px,2.75vw,45px)/1.03 var(--serif);margin:0;color:#003923;letter-spacing:-1px}.section-bar p{font-size:clamp(14px,1.25vw,19px);margin:6px 0 0}
+.recipes{flex:1;display:flex;flex-direction:column;min-height:0}
+.intro{text-align:center;margin:18px 0 26px;color:#053c28}
+.chef-divider{display:flex;justify-content:center;align-items:center;gap:32px;color:#ad8521;height:47px}
+.chef-divider:before,.chef-divider:after{content:'';height:2px;width:clamp(65px,12vw,156px);background:linear-gradient(90deg,transparent,#d29b25)}.chef-divider:after{transform:rotate(180deg)}
+.chef-divider svg{height:48px;width:48px;stroke-width:1.4}
+.intro h3{font:italic 700 clamp(34px,3.7vw,61px)/1.1 var(--serif);margin:12px 0 6px;letter-spacing:-1.5px;text-shadow:0 1px 0 white}
+.intro .query{font:700 clamp(17px,2vw,30px)/1.23 var(--serif);color:#94640e;letter-spacing:2.7px;margin:6px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 22px}
+.recipe-card{min-width:0;overflow:hidden;position:relative;text-align:left;border-radius:24px;border:2px solid #e7c16b;background:linear-gradient(156deg,#fffdf8,#fff8e9);box-shadow:0 8px 14px #35291a38, inset 0 1px #fff;display:flex;flex-direction:column;padding:0;color:#002f23;transition:box-shadow .18s,transform .18s,border-color .18s}
+.recipe-card:hover{transform:translateY(-2px);box-shadow:0 11px 17px #35291a40}.recipe-card.selected{border:3px solid #00843b;background:linear-gradient(135deg,#f6fde8,#ddf4c5);box-shadow:0 6px 15px #00623155,0 0 0 2px #dcbd6f70}
+.recipe-photo{width:100%;height:clamp(130px,15vw,210px);overflow:hidden;background:#f6f3ec;position:relative;border-radius:20px 20px 0 0}
+.recipe-photo img{height:100%;width:100%;display:block;object-fit:cover;object-position:center center}
+.recipe-card.selected .recipe-photo{border-radius:19px 19px 0 0}
+.check-mark{position:absolute;right:13px;top:12px;width:51px;height:51px;background:linear-gradient(#15a951,#006332);border:2px solid #ddf9d8;border-radius:50%;display:none;place-items:center;color:#fff;filter:drop-shadow(0 3px 3px #002c1670)}.check-mark svg{width:32px;height:32px;stroke-width:3.8}.recipe-card.selected .check-mark{display:grid}
+.recipe-bottom{flex:1;min-height:140px;display:grid;grid-template-columns:86px 2px minmax(0,1fr);align-items:center;gap:17px;padding:17px 17px 18px 13px}
+.recipe-symbol{width:73px;height:73px;color:#4d6a16;stroke-width:1.7;filter:drop-shadow(0 2px 1px #e2c389);justify-self:center}
+.recipe-line{height:75%;width:1.5px;background:linear-gradient(transparent,#d0ab55,transparent)}
+.recipe-name{font:700 clamp(21px,2.05vw,31px)/1.03 var(--serif);letter-spacing:-.9px;display:block;margin:0 0 8px;color:#003927}
+.recipe-desc{display:block;font-size:clamp(13px,1.15vw,18px);font-weight:520;line-height:1.22;color:#1d2620}
+.info{width:100%;min-height:69px;display:flex;align-items:center;gap:23px;padding:12px 23px;border:1.6px solid #d9aa4a;border-radius:21px;color:#003b2a;background:linear-gradient(110deg,#fffefb,#fbf4e4);box-shadow:0 5px 8px #4f381e25;cursor:pointer;text-align:left;margin:auto 0 0;font-size:clamp(14px,1.28vw,20px);font-weight:780}
+.info:hover{background:#fff5dd}.info>svg{width:39px;height:39px;flex:none;color:#0c593c;stroke-width:2}.info-divider{height:37px;border-left:2px solid #b98a2d}
+.toast{position:fixed;z-index:10;right:25px;bottom:24px;max-width:min(550px,calc(100vw - 40px));padding:14px 19px;background:#013c2d;border:1px solid #eac96e;box-shadow:0 9px 25px #0006;border-radius:16px;color:#fff;font-size:15px;font-weight:600;transition:opacity .15s}.toast[hidden]{display:none}
+.modal{position:fixed;inset:0;background:#001d17a8;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}.modal[hidden]{display:none}
+.modal-card{width:min(600px,100%);border:2px solid #d4a037;border-radius:22px;background:#fffdfa url('../assets/imagenes-compartidas/2f8c1f8b0bad94980faa.svg') center/450px;box-shadow:0 20px 60px #0007;overflow:hidden}
+.modal-title{padding:16px 22px;background:linear-gradient(90deg,#08764a,#003d2b);font:700 27px var(--serif);color:white}.modal-content{padding:20px 24px;font-size:16px;line-height:1.5}.modal-actions{padding:4px 24px 24px;display:flex;justify-content:flex-end}.modal-actions button{padding:10px 25px;border:1px solid #d4a037;border-radius:13px;background:linear-gradient(#007849,#004c2e);font-weight:700;color:white}
+.next-action{display:flex;justify-content:center;align-items:center;margin:3px 0 20px}
+.next-btn{width:min(420px,100%);min-height:59px;display:flex;justify-content:center;align-items:center;gap:15px;border-radius:28px;border:2px solid #dbb14e;background:linear-gradient(180deg,#12854c 0%,#006f3d 35%,#003c2d 100%);box-shadow:inset 0 1px 1px #ffffffa6,0 5px 9px #15361e52;color:#fff;font:700 clamp(20px,1.8vw,27px)/1.1 var(--serif);text-shadow:0 2px 2px #001c137a;transition:transform .15s,box-shadow .15s}
+.next-btn svg{height:30px;width:30px;stroke-width:2.7}
+.next-btn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 1px #ffffffa6,0 8px 14px #15361e63}
+.next-btn:active{transform:translateY(1px)}
+.next-choice{font-size:13px;color:#486351;margin-left:13px;font-weight:650}
+@media(max-height:850px) and (min-width:810px){.next-action{margin:0 0 12px}.next-btn{min-height:46px;font-size:21px;width:350px}.next-btn svg{width:25px;height:25px}}
+@media(max-width:710px){.next-action{margin:7px 0 15px}.next-btn{min-height:51px}.next-choice{display:none}}
+@media(max-width:1300px){.app{grid-template-columns:268px minmax(0,1fr)}.brand,.brand img{height:101px}.brand img{width:268px}.content{padding:0 20px 18px}.cards{gap:16px}.recipe-bottom{grid-template-columns:60px 1px minmax(0,1fr);gap:12px;padding:12px 12px}.recipe-symbol{height:58px;width:58px}.recipe-desc{font-size:14px}.recipe-name{font-size:23px}}
+@media(max-height:850px) and (min-width:810px){.brand,.brand img{height:87px}.side-art{flex-basis:clamp(150px,25vh,200px)}.nav{padding:6px 12px 0}.nav h2{font-size:11px;margin:4px 8px 5px}.nav-link{min-height:39px;font-size:15px;gap:13px;padding:5px 8px 5px 15px}.nav-link svg{height:24px;width:24px}.nav-divider{margin:6px 8px 7px}.hero{height:104px}.hero-title{gap:14px}.hero-mark{width:45px;height:45px}.hero h1{font-size:34px}.hero p{font-size:14px}.content{min-height:calc(100% - 104px);padding-bottom:13px}.section-bar{min-height:80px;padding:8px 0}.section-bar h2{font-size:31px}.section-bar p{font-size:14px}.back{height:49px;width:52px}.gold-rule{height:48px}.intro{margin:9px 0 18px}.intro h3{font-size:37px;margin:4px 0}.intro .query{font-size:19px}.chef-divider{height:33px}.chef-divider svg{height:36px;width:36px}.cards{margin-bottom:15px}.recipe-photo{height:clamp(125px,15vh,170px)}.recipe-bottom{min-height:98px;padding:9px 11px}.recipe-symbol{width:45px;height:45px}.recipe-name{font-size:22px;margin-bottom:4px}.recipe-desc{font-size:12.5px}.info{min-height:52px;font-size:14px;padding:8px 15px}.info>svg{height:29px;width:29px}}
+@media(max-width:980px){.app{grid-template-columns:245px minmax(0,1fr)}.brand img{width:245px}.nav-link{font-size:14px}.cards{gap:10px}.recipe-bottom{display:flex;flex-direction:column;text-align:center;gap:6px}.recipe-line{height:1px;width:80%;background:#dbc078}.recipe-symbol{width:40px;height:40px}.intro h3{font-size:37px}.intro .query{font-size:17px;letter-spacing:1px}}
+@media(max-width:710px){.app{grid-template-columns:1fr;min-height:100dvh;height:auto;overflow:visible}.sidebar{height:auto}.brand{display:none}.side-scroll{overflow:visible}.side-art{display:none}.nav{padding:4px;flex-direction:row;flex-wrap:wrap}.nav h2,.nav-divider{display:none}.nav-link{width:auto;flex:1 1 42%;min-height:35px;padding:6px 9px;border-radius:11px;font-size:12px;gap:5px}.nav-link svg{width:20px;height:20px}.main{overflow:visible}.hero{height:102px}.hero h1{font-size:29px}.hero-mark{width:36px;height:36px}.hero p{font-size:12px}.hero-art{width:65%}.content{padding:0 12px 18px}.section-bar{min-height:75px;gap:10px}.section-bar h2{font-size:28px}.section-bar p{font-size:13px}.back{width:38px;height:40px;border-radius:10px}.back svg{width:24px}.gold-rule{height:40px}.cards{grid-template-columns:1fr;gap:14px}.recipe-photo{height:170px}.recipe-bottom{flex-direction:row;text-align:left;min-height:95px}.recipe-line{height:60px;width:1px}.recipe-symbol{height:60px;width:60px}.info{margin-top:9px}}
+@media(prefers-reduced-motion:reduce){.recipe-card,.toast{transition:none}}
+
+/* Panel 5 · Ayuno intermitente. Se comparte la identidad visual con el Panel 4. */
+.main{background-repeat:no-repeat;background-size:cover}
+.hero-art{background-image:url('../assets/imagenes-compartidas/694bec5a11845b3ef8dd.webp');background-position:right center;background-size:cover;width:68%}
+.hero-mark{color:#00603d;filter:drop-shadow(0 1px 0 #e0bb68)}
+.content{padding-top:18px;padding-bottom:22px;justify-content:space-evenly;gap:18px;min-height:calc(100% - 141px)}
+.fast-heading{display:flex;align-items:center;gap:22px;padding:0 4px 14px;border-bottom:1px solid #e1c58f}
+.fast-heading h2{font:700 clamp(32px,3.4vw,53px)/1.08 var(--serif);color:#003d29;margin:0}
+.fast-heading p{font:550 clamp(16px,1.55vw,24px)/1.35 var(--sans);color:#546274;margin:6px 0 0}
+.fast-heading>svg{height:64px;width:64px;flex:none;color:#00583a;stroke-width:2.3}
+.fast-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:stretch;min-height:0}
+.fast-card{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #e7c481;background:linear-gradient(145deg,#fffdfa,#f9f5ed);border-radius:27px;box-shadow:0 8px 15px #291b1033,inset 0 1px white;padding:10px 22px 19px;cursor:pointer;text-align:center;color:#003c2c;transition:box-shadow .17s,transform .17s,border-color .17s}
+.fast-card:hover{transform:translateY(-2px);box-shadow:0 10px 18px #291b1042}
+.fast-card.selected{border:3px solid #079b40;background:linear-gradient(158deg,#f8ffed,#e9f6d5);box-shadow:0 6px 17px #006a3d48,0 0 0 1px #e0be6b70}
+.fast-card .fast-illustration{height:clamp(168px,22.3vw,294px);width:min(94%,570px);object-fit:contain;display:block;filter:drop-shadow(0 7px 5px #392d1b1a)}
+.fast-card .fast-label{font:800 clamp(20px,2.5vw,33px)/1.05 var(--serif);letter-spacing:-.5px;min-height:57px;display:flex;align-items:center;justify-content:center;gap:16px;width:100%;border-radius:36px;background:linear-gradient(#fffbec,#ffe7b2);border:1px solid #e6c785;box-shadow:0 3px 5px #4f351327;color:#003b2a;text-transform:uppercase;padding:8px 14px}
+.fast-card.selected .fast-label{color:white;background:linear-gradient(180deg,#099451,#00442f);border:1px solid #bbdb9c;text-shadow:0 1px 1px #001e11}
+.fast-label svg{width:40px;height:38px;flex:none;stroke-width:2.2}
+.fast-desc{color:#52616b;font-weight:650;max-width:510px;font-size:clamp(14px,1.5vw,20px);line-height:1.25;margin-top:10px;min-height:45px}
+.fast-check{position:absolute;top:18px;right:18px;display:none;width:52px;height:52px;border-radius:50%;background:linear-gradient(#21c139,#007326);border:2px solid #d6f5c6;align-items:center;justify-content:center;box-shadow:0 3px 7px #003a246b;color:#fff;z-index:1}
+.fast-check svg{width:35px;height:35px;stroke-width:3.4}
+.fast-card.selected .fast-check{display:flex}
+.fast-alert{min-height:84px;background:linear-gradient(105deg,#fffdfa,#fff4da);border:1.5px solid #d7a745;border-radius:22px;box-shadow:0 4px 9px #6c4e262b;display:flex;align-items:center;gap:23px;padding:12px 28px;color:#053927}
+.fast-alert>svg{width:47px;height:47px;flex:none;color:#be8d1d;stroke-width:2}
+.fast-alert .alert-rule{height:50px;border-left:2px solid #d6a849;flex:none}
+.fast-alert b{font-size:clamp(16px,1.5vw,21px)}.fast-alert p{margin:2px 0 0;font-size:clamp(13px,1.3vw,18px);color:#506170;font-weight:550;line-height:1.3}
+.fast-actions{display:flex;justify-content:center;align-items:center;gap:33px}
+.fast-actions button{min-height:58px;min-width:min(300px,42%);display:inline-flex;align-items:center;justify-content:center;gap:16px;border:2px solid #e1b74d;border-radius:28px;padding:9px 25px;font:700 clamp(21px,1.85vw,27px)/1.13 var(--serif);box-shadow:0 5px 9px #36220f4d;transition:transform .15s,filter .15s}
+.fast-actions button:hover{filter:brightness(1.04);transform:translateY(-1px)}.fast-actions button:active{transform:translateY(1px)}
+.fast-actions svg{width:30px;height:30px;stroke-width:3}
+.fast-back{background:linear-gradient(#fffefa,#fff0cc);color:#02402e}
+.fast-next{background:linear-gradient(#098c4b,#003c2d);color:#fff;text-shadow:0 1px #001710}
+@media(max-width:1300px){.content{gap:14px;padding:12px 20px 16px}.fast-heading{gap:15px}.fast-cards{gap:16px}.fast-card{padding:7px 15px 14px}.fast-alert{padding:10px 17px}.fast-alert b{font-size:17px}}
+@media(max-height:850px) and (min-width:810px){.content{gap:12px;min-height:calc(100% - 104px);justify-content:space-evenly}.fast-heading{padding:0 3px 9px}.fast-heading>svg{height:45px;width:45px}.fast-heading h2{font-size:36px}.fast-heading p{font-size:16px;margin-top:2px}.fast-cards{gap:16px}.fast-card{padding:6px 12px 9px;border-radius:21px}.fast-card .fast-illustration{height:clamp(125px,19vh,183px);width:95%}.fast-card .fast-label{font-size:22px;min-height:46px;padding:7px 11px}.fast-label svg{width:28px;height:29px}.fast-desc{font-size:13px;min-height:35px;margin-top:7px}.fast-check{width:38px;height:38px;top:10px;right:12px}.fast-check svg{width:26px;height:26px}.fast-alert{min-height:66px;padding:8px 16px;gap:15px}.fast-alert>svg{height:34px;width:34px}.fast-alert .alert-rule{height:41px}.fast-alert b{font-size:15px}.fast-alert p{font-size:12.5px}.fast-actions{gap:22px}.fast-actions button{min-height:47px;font-size:20px}.fast-actions svg{height:25px;width:25px}}
+@media(max-width:980px){.fast-card .fast-label{font-size:21px;gap:6px}.fast-heading h2{font-size:32px}}
+@media(max-width:710px){.content{padding:12px 13px 22px;gap:16px}.fast-heading>svg{height:45px;width:45px}.fast-heading h2{font-size:30px}.fast-heading p{font-size:14px}.fast-cards{grid-template-columns:1fr}.fast-card .fast-illustration{height:185px}.fast-card .fast-label{font-size:24px}.fast-alert{padding:14px}.fast-alert>svg{width:35px;height:35px}.fast-actions{gap:12px}.fast-actions button{min-width:0;flex:1;font-size:19px;padding:9px 12px}.fast-actions svg{height:25px;width:25px}}
+@media(prefers-reduced-motion:reduce){.fast-card,.fast-actions button{transition:none}}
+
+
+/* DIETA FACIL 3.0 · KETO: diseño aprobado, con menú diario a ancho completo */
+.app{min-height:0}
+.main{scrollbar-color:#bfa46b #f4ebdc;}
+.hero{height:111px;padding:12px 30px;border-bottom:1px solid #d8ae5d;background:linear-gradient(90deg,#fffcf9ef,#fff9f5b7 50%,transparent 85%)}
+.hero-art{width:73%;background-image:url("../assets/imagenes-compartidas/a1b77c59156752975f6a.webp");background-repeat:no-repeat;background-position:right center;background-size:auto 100%}
+.hero:before{background:linear-gradient(90deg,#fff9f4 0%,#fff9f4f5 26%,#fff9f4bd 41%,transparent 83%)}
+.hero-title{gap:16px}.hero-mark{width:53px;height:53px;color:#547b29}.hero h1{font:700 clamp(30px,3vw,47px)/1 var(--serif);margin:0 0 6px}.hero p{font-size:clamp(13px,1.3vw,18px)}
+.content{max-width:1750px;padding:12px 28px 20px;min-height:calc(100% - 111px);display:block}
+.k-toolbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;align-items:center;margin-bottom:12px}
+.k-btn{min-height:45px;border:1.5px solid #d2a03e;color:#113e2b;background:linear-gradient(#fffdf8,#f6ead0);border-radius:13px;font-weight:700;font-size:clamp(12px,1.05vw,16px);box-shadow:0 4px 8px #5646293b;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:8px 8px}
+.k-btn svg{width:23px;height:23px;flex:none}.k-btn:hover{filter:brightness(1.025);transform:translateY(-1px)}
+.k-btn.green,.green{background:linear-gradient(#098253,#004c33);color:#fff;box-shadow:0 4px 9px #173d2e46;border-color:#c89b31}
+.k-titleline{display:flex;align-items:baseline;gap:15px;margin:8px 2px 11px;flex-wrap:wrap}
+.k-titleline .leaf{width:45px;height:45px;align-self:center;color:#557e21}
+.k-titleline h2{font:italic bold clamp(30px,3vw,44px)/1 var(--serif);color:#003d2e;margin:0}
+.k-titleline .rule{width:3px;height:41px;align-self:center;background:linear-gradient(#cca240,#ac7821);border-radius:2px}
+.k-titleline p{font:italic clamp(13px,1.36vw,20px)/1.25 var(--serif);margin:0;color:#1f3329}
+.k-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:10px}
+.k-stat{min-height:80px;border:1.4px solid #ddc59d;background:linear-gradient(145deg,#fffefa,#faf1df);border-radius:15px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 8px}
+.k-stat svg{color:#b68b20;width:43px;height:43px;flex:none}.k-stat span{display:block;font:600 clamp(12px,1vw,15px)/1.15 var(--serif);color:#27261b;white-space:normal}.k-stat strong{display:block;font:bold clamp(20px,1.9vw,30px)/1.08 var(--serif);color:#092d22;margin-top:4px}
+.k-banner{display:flex;align-items:center;gap:13px;border:1.7px solid #5c9349;border-radius:13px;background:linear-gradient(90deg,#ecf5db,#e1efcc);padding:6px 20px;margin-bottom:12px;min-height:47px;color:#153b25;font:bold clamp(19px,1.75vw,29px)/1 var(--serif)}
+.k-banner svg{width:33px;height:33px;color:#2b6b28}
+.k-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:0 12px 12px}
+.k-day{min-height:42px;border:1.4px solid #dbb575;border-radius:14px;background:linear-gradient(#fffdf8,#f7ecd8);box-shadow:0 3px 7px #6e4e273e;font:700 clamp(12px,1.15vw,18px)/1.1 var(--serif);color:#143426;padding:5px;white-space:nowrap}
+.k-day[aria-pressed="true"]{background:linear-gradient(#087d4f,#003f2c);color:#fff;border-color:#e3ba55;box-shadow:0 3px 9px #283b2958}
+.k-week-panel{border:1.6px solid #dec79b;background:linear-gradient(160deg,#fffdfaf5,#fcf5e8ee);border-radius:21px;box-shadow:0 7px 14px #5446282d;padding:9px 13px 8px}
+.k-week-header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #e4d1ab;padding:3px 7px 8px;margin-bottom:5px}
+.k-week-header h3{display:flex;align-items:center;gap:13px;color:#033b2a;font:700 clamp(24px,2vw,32px)/1.1 var(--serif);margin:0}
+.k-week-header h3 svg{width:33px;height:33px;color:#b68b21}.k-day-note{font-size:13px;color:#527159;font-weight:600}
+.k-meal{display:grid;grid-template-columns:clamp(125px,18vw,220px) minmax(0,1fr) clamp(90px,11vw,145px);align-items:center;gap:15px;border:1px solid #e0ccb0;background:#fffdfaed;border-radius:14px;padding:6px 10px;margin:6px 0;min-height:101px;box-shadow:0 2px 5px #775a2840}
+.k-meal-art{height:89px;width:100%;border-radius:11px;object-fit:cover;background:#ecf1e2}
+.k-meal-art.symbol{display:flex;justify-content:center;align-items:center;color:#927025;background:#f2eedc}
+.k-meal-art.symbol svg{width:62px;height:62px}
+.k-meal-name{font:700 clamp(17px,1.4vw,22px)/1.04 var(--serif);color:#0e3025;margin:2px 0 4px}
+.k-meal-kind{display:inline-block;background:linear-gradient(#f8e8bd,#e7bd61);border:1px solid #dcc47d;border-radius:15px;padding:2px 12px;color:#3c310f;font:bold 12px var(--serif);text-transform:uppercase;line-height:1.3}
+.k-macros{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.k-macro{font:600 clamp(11px,.93vw,14px)/1.1 var(--serif);color:#2c2a20;background:#fff9e9;border:1px solid #e4c48c;border-radius:99px;padding:4px 9px;white-space:nowrap}
+.k-macro b{color:#a87c18}
+.k-meal-actions{display:flex;flex-direction:column;gap:6px}.k-small{border:1px solid #c99b3d;border-radius:12px;background:linear-gradient(#fffdf9,#f1e8d4);box-shadow:0 2px 6px #6650324c;color:#153f2d;min-height:37px;font:700 clamp(13px,1.04vw,16px) var(--serif);padding:6px 9px;display:flex;justify-content:center;align-items:center;gap:7px}.k-small svg{width:18px;height:18px}.k-small.green{color:#fff;background:linear-gradient(#08794c,#00452f)}.k-small:hover{filter:brightness(1.06)}
+.k-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,35%);gap:14px;align-items:stretch;margin:11px 0 0}
+.k-note{display:flex;gap:14px;align-items:center;border:1px solid #d4b47c;border-radius:14px;padding:10px 16px;background:#fcf4e5d9;color:#3b3327;font:italic clamp(12px,1.12vw,15px)/1.3 var(--serif)}.k-note svg{width:29px;height:29px;flex:none;color:#a98525}
+.k-regenerate{border:1.7px solid #d3a53d;border-radius:16px;background:linear-gradient(#078150,#003e2b);color:#fff;box-shadow:0 3px 8px #4b4b294d;min-height:51px;font:700 clamp(16px,1.55vw,23px)/1.1 var(--serif);display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 14px}.k-regenerate svg{width:25px;height:25px}
+.k-regenerate:hover{filter:brightness(1.05)}
+/* Modal de detalle sin fotografías, según diseño aprobado */
+#k-modal{position:fixed;inset:0;z-index:50;background:#00271db8;display:flex;align-items:center;justify-content:center;padding:15px}
+#k-modal[hidden]{display:none}
+.k-dialog{width:min(900px,100%);max-height:min(92dvh,860px);display:flex;flex-direction:column;overflow:hidden;border:2px solid #ddb758;border-radius:22px;background:#fffdf7;box-shadow:0 24px 65px #0007}
+.k-dialog-head{background:linear-gradient(105deg,#06784b,#003925);color:#fff;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.k-dialog-head h3{font:700 clamp(22px,2.3vw,31px) var(--serif);margin:0}.k-x{border:1px solid #e7c578;border-radius:9px;background:#004d36;color:#fff;font-size:24px;line-height:1;padding:2px 10px}
+.k-dialog-body{padding:22px;overflow-y:auto;color:#123a2c}.k-dialog-body h4{font:700 25px var(--serif);margin:0 0 7px}.k-dialog-body p{margin:8px 0 13px}
+.k-nutrition{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 16px}.k-nutrition div{background:#f6faec;border:1px solid #d9bb70;border-radius:10px;text-align:center;padding:10px 6px;font-size:14px}.k-nutrition b{display:block;font-size:18px;color:#004934}
+.k-detail-cols{display:grid;grid-template-columns:1fr 1.2fr;gap:16px}.k-detail-section{border:1px solid #d7b575;border-radius:14px;overflow:hidden;background:#fffdf8}.k-detail-section h5{background:linear-gradient(90deg,#067449,#003e2d);color:#fff;padding:12px 16px;margin:0;font:700 19px var(--serif)}.k-detail-section ul,.k-detail-section ol{padding:13px 13px 13px 37px;margin:0;line-height:1.65;font-size:14px}.k-detail-section li+li{border-top:1px solid #eee0c6}
+.k-option{display:flex;gap:10px;align-items:center;padding:13px;margin:8px 0;border-radius:13px;border:1px solid #d7ba85;background:#fff9eb;color:#163c29;cursor:pointer;font-weight:600}.k-option:has(input:checked){background:#e7f6d9;border-color:#268b50;box-shadow:inset 0 0 0 1px #4a9d54}.k-option input{width:20px;height:20px;accent-color:#006c43;flex:none}.k-option .k-choice-macros{margin-left:auto;font-size:13px;color:#47644b}
+.k-dialog-foot{display:flex;justify-content:flex-end;gap:12px;padding:13px 21px;border-top:1px solid #d7b778;background:#fff8ee}.k-dialog-foot button{padding:10px 22px;border:1px solid #c99b3d;border-radius:13px;background:#f9efdc;color:#113e2a;font-weight:700}.k-dialog-foot .confirm{background:linear-gradient(#078253,#004b30);color:#fff}
+.k-message{background:#f4f6ec;border:1px solid #d7c083;border-radius:12px;padding:13px;color:#123c2c;font-size:14px}
+.k-hidden{display:none}
+@media(max-width:1350px){.content{padding:9px 15px 18px}.k-toolbar{gap:6px}.k-btn{gap:4px}.k-btn svg{width:19px;height:19px}.k-stat{gap:5px;min-height:71px}.k-stat svg{width:32px;height:32px}.k-stats{gap:7px}.k-days{gap:4px;margin:0 2px 9px}.k-meal{grid-template-columns:135px minmax(0,1fr) 90px;gap:10px}.k-meal-art{height:82px}.k-small{min-height:34px}}
+@media(max-width:1100px){.k-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}.k-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.k-meal{grid-template-columns:110px minmax(0,1fr) 83px}.k-meal-art{height:80px}.k-titleline p{flex-basis:100%}.k-titleline .rule{display:none}}
+@media(max-width:830px){.k-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.k-days{grid-template-columns:repeat(4,minmax(0,1fr))}.k-meal{grid-template-columns:86px minmax(0,1fr);gap:8px}.k-meal-actions{grid-column:2;flex-direction:row}.k-small{flex:1}.k-bottom{grid-template-columns:1fr}.k-detail-cols{grid-template-columns:1fr}.k-nutrition{grid-template-columns:repeat(2,1fr)}}
+@media(max-height:800px) and (min-width:830px){.hero{height:90px}.content{padding-top:7px}.k-toolbar{margin-bottom:8px}.k-btn{min-height:37px}.k-stat{min-height:62px}.k-stats{margin-bottom:8px}.k-banner{min-height:38px;margin-bottom:8px}.k-days{margin-bottom:7px}.k-day{min-height:36px}.k-meal{min-height:90px;margin:5px 0;padding:4px 9px}.k-meal-art{height:77px}.k-small{min-height:31px}.k-bottom{margin-top:7px}.k-regenerate{min-height:43px}.k-titleline{margin:2px 2px 7px}.k-week-panel{padding-top:5px}}
+@media print{.sidebar,.k-toolbar,.k-meal-actions,.k-regenerate,.k-dialog,#k-modal,.toast{display:none!important}.app{display:block;height:auto;overflow:visible}.main{overflow:visible!important}.hero{height:60px}.content{max-width:none;padding:8px}.k-week-panel,.k-meal{break-inside:avoid}.k-week-panel{box-shadow:none}.k-meal-art{display:none}.k-meal{grid-template-columns:minmax(0,1fr)}.k-bottom{display:none}}
+</style><link rel="stylesheet" href="../assets/estilo_402.css"></head><body><svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
+<symbol id="ico-home" viewbox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"></path></symbol>
+<symbol id="ico-target" viewbox="0 0 24 24"><circle cx="11" cy="13" r="8"></circle><circle cx="11" cy="13" r="4"></circle><path d="m11 13 9-9m-3 0h3v3"></path></symbol>
+<symbol id="ico-settings" viewbox="0 0 24 24"><path d="M10 2h4l.8 2.5 2.2 1.2 2.6-.6 2 3.5-1.9 1.9v2.6l1.9 1.9-2 3.5-2.6-.6-2.2 1.2L14 22h-4l-.8-2.5-2.2-1.2-2.6.6-2-3.5 1.9-1.9v-2.6L2.4 9l2-3.5 2.6.6 2.2-1.2Z"></path><circle cx="12" cy="12" r="3"></circle></symbol>
+<symbol id="ico-calendar" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 10h18M8 15h3m2 0h3m-8 3h3"></path></symbol>
+<symbol id="ico-cart" viewbox="0 0 24 24"><path d="M2 3h2l2.3 12.5h12.2L22 7H5"></path><circle cx="8" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></symbol>
+<symbol id="ico-folder" viewbox="0 0 24 24"><path d="M2 7a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"></path></symbol>
+<symbol id="ico-save" viewbox="0 0 24 24"><path d="M4 3h14l3 3v15H3V4a1 1 0 0 1 1-1Z"></path><path d="M7 3v7h10V3M7 21v-7h10v7"></path></symbol>
+<symbol id="ico-printer" viewbox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 14h12v8H6zM18 12h.1"></path></symbol>
+<symbol id="ico-user" viewbox="0 0 24 24"><circle cx="12" cy="7" r="4"></circle><path d="M4 21v-3a8 8 0 0 1 16 0v3"></path></symbol>
+<symbol id="ico-scale" viewbox="0 0 24 24"><rect height="17" rx="3" width="18" x="3" y="4"></rect><path d="M8 11a4 4 0 0 1 8 0M12 11l2-2"></path></symbol>
+<symbol id="ico-ruler" viewbox="0 0 24 24"><rect height="20" rx="1" width="8" x="8" y="2"></rect><path d="M8 6h4M8 10h4M8 14h4M8 18h4"></path></symbol>
+<!-- Iconos premium exclusivos de Datos personales: verde esmeralda y detalles dorados. -->
+<symbol id="ico-personal-peso" viewbox="0 0 48 48">
+<rect fill="#F6F3E5" height="34" rx="8" stroke="#075D3F" stroke-width="2.6" width="37" x="5.5" y="7"></rect>
+<rect fill="#DFEEE1" height="16" rx="5.5" width="28.6" x="9.7" y="11.4"></rect>
+<path d="M15 24a9 9 0 0 1 18 0" fill="none" stroke="#08593C" stroke-linecap="round" stroke-width="2.6"></path>
+<path d="M24 24.4l5.5-6" fill="none" stroke="#C58E22" stroke-linecap="round" stroke-width="3.2"></path>
+<circle cx="24" cy="24.4" fill="#086240" r="2.2"></circle>
+<path d="M14 34h20" stroke="#B8841E" stroke-linecap="round" stroke-width="2.4"></path>
+<path d="M19 34v2m10-2v2" stroke="#0B6A44" stroke-linecap="round" stroke-width="2"></path>
+</symbol>
+<symbol id="ico-personal-altura" viewbox="0 0 48 48">
+<rect fill="#F7F5E9" height="39" rx="4" stroke="#075D3F" stroke-width="2.5" width="18" x="15" y="4.5"></rect>
+<path d="M17 12h14" stroke="#C79730" stroke-linecap="round" stroke-width="5.8"></path>
+<path d="M16.5 37h15" stroke="#C79730" stroke-linecap="round" stroke-width="5.5"></path>
+<path d="M17 18h7m-7 5h11m-11 5h7m-7 5h11" stroke="#0B6242" stroke-linecap="round" stroke-width="2.3"></path>
+<path d="M33.4 9.5l4-4m-4 33 4 4" stroke="#C18D2D" stroke-linecap="round" stroke-width="1.7"></path>
+</symbol>
+<symbol id="ico-personal-edad" viewbox="0 0 48 48">
+<rect fill="#FCF9EE" height="31.5" rx="6" stroke="#075D3F" stroke-width="2.6" width="36" x="6" y="10.5"></rect>
+<path d="M6 19h36" stroke="#BF8B28" stroke-width="5"></path>
+<path d="M15 6v9m18-9v9" stroke="#0A6644" stroke-linecap="round" stroke-width="3.1"></path>
+<rect fill="#CDA035" height="6.8" rx="1.6" width="7" x="12" y="25"></rect>
+<rect fill="#D9EBD9" height="6.8" rx="1.6" stroke="#0B6242" stroke-width="1.2" width="7" x="22" y="25"></rect>
+<rect fill="#D9EBD9" height="6.8" rx="1.4" width="5" x="32" y="25"></rect>
+<path d="M13 36h21" stroke="#0B6242" stroke-linecap="round" stroke-width="1.9"></path>
+</symbol>
+<symbol id="ico-personal-sexo" viewbox="0 0 48 48">
+<circle cx="19.1" cy="21" fill="#E2F0E1" r="8.2" stroke="#086343" stroke-width="2.7"></circle>
+<path d="M19.1 29.5v12m-6-5.6h12" fill="none" stroke="#0A6244" stroke-linecap="round" stroke-width="2.7"></path>
+<circle cx="32.6" cy="15.3" fill="#FFF4D6" r="6.3" stroke="#B4811C" stroke-width="2.6"></circle>
+<path d="m37.3 10.6 6.2-6.1m-6.6 0h6.6v6.6" fill="none" stroke="#BA831B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7"></path>
+<path d="M28.3 30.7c2.6 0 5.6 1.6 7.5 4.4" fill="none" stroke="#C28D22" stroke-linecap="round" stroke-width="2.2"></path>
+</symbol>
+<symbol id="ico-activity" viewbox="0 0 24 24"><circle cx="14" cy="4" r="2"></circle><path d="m11 8-4 4 3 3-3 6m4-13 5 3 4-1m-9 5 4 2 2 4M7 11 4 9"></path></symbol>
+<symbol id="ico-leaf" viewbox="0 0 24 24"><path d="M21 3C7 3 3 10 3 17c0 3 5 4 8 3 6-2 10-9 10-17Z"></path><path d="M4 20c3-5 8-9 14-13"></path></symbol>
+<symbol id="ico-arrow" viewbox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"></path></symbol>
+<symbol id="ico-reset" viewbox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 6.2M3 4v7h7"></path></symbol>
+<symbol id="ico-close" viewbox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"></path></symbol>
+<symbol id="ico-check" viewbox="0 0 24 24"><path d="m4 12 5 5L20 6"></path></symbol>
+<symbol id="ico-info" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v6m0-10v.2"></path></symbol>
+<symbol id="ico-flag" viewbox="0 0 40 40"><path d="M9 6v29"></path><path d="M10 6c8-5 14 3 23-1v17c-9 5-15-3-23 2Z" fill="#119b23" stroke="#095a31" stroke-width="1.8"></path></symbol>
+<symbol id="ico-bars" viewbox="0 0 40 40"><rect fill="#e9c64d" height="12" rx="1" stroke="#bc891b" width="7" x="5" y="23"></rect><rect fill="#eac356" height="22" rx="1" stroke="#bc891b" width="7" x="16" y="13"></rect><rect fill="#e9bb46" height="29" rx="1" stroke="#bc891b" width="7" x="27" y="6"></rect></symbol>
+<symbol id="ico-pie" viewbox="0 0 40 40"><path d="M18 5a16 16 0 1 0 17 17H18Z" fill="#f5ce38" stroke="#925b00"></path><path d="M21 4v15h15A16 16 0 0 0 21 4Z" fill="#79c63d" stroke="#125f35"></path></symbol>
+<symbol id="ico-fire" viewbox="0 0 36 40"><path d="M19 3c3 8-1 10-1 14 6-2 8-6 8-8 10 11 9 22 0 27-6 4-17 0-19-9-1-6 3-11 7-16 0 6 1 8 5 10-1-7 1-10 0-18Z" fill="#ff851a" stroke="#d76b00" stroke-width="1.4"></path><path d="M20 22c1 4-4 7-2 10 2 3 7 1 8-3 0-3-1-5-3-8 0 3-1 4-3 5" fill="#f8d239" stroke="none"></path></symbol>
+<symbol id="ico-dna" viewbox="0 0 36 40"><path d="M11 4c18 8 15 23 2 32M25 4C7 12 10 28 23 36M12 10h12m-15 7h18m-17 7h16m-12 7h9" stroke="#d89f1d" stroke-width="2.3"></path></symbol>
+<symbol id="ico-drop" viewbox="0 0 36 40"><path d="M18 3c-7 12-12 18-12 25a12 12 0 0 0 24 0c0-7-5-14-12-25Z" fill="#f2d52e" stroke="#137345" stroke-width="2"></path><path d="M13 30c-1-4 0-7 3-11" stroke="#fff5a4" stroke-width="2"></path></symbol>
+<symbol id="ico-grain" viewbox="0 0 36 40"><path d="M18 36V4" stroke="#c48d1f" stroke-width="2.4"></path><path d="M17 13C6 13 9 5 11 4c7 0 7 7 6 9Zm2 0c11 0 8-8 6-9-7 0-7 7-6 9ZM17 24C6 24 9 16 11 15c7 0 7 7 6 9Zm2 0c11 0 8-8 6-9-7 0-7 7-6 9ZM17 34C6 34 9 26 11 25c7 0 7 7 6 9Zm2 0c11 0 8-8 6-9-7 0-7 7-6 9Z" fill="#e1b31a" stroke="#c3891f" stroke-width=".9"></path></symbol>
+<symbol id="ico-pen" viewbox="0 0 36 36"><path d="m6 25 19-19 5 5-19 19-7 2Z" fill="#ecc02d" stroke="#146a40" stroke-width="1.8"></path><path d="m20 11 5 5" stroke="#146a40" stroke-width="1.9"></path></symbol>
+<symbol id="ico-back" viewbox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h14"></path></symbol>
+<symbol id="ico-bowl" viewbox="0 0 40 40"><path d="M5 19h30c0 9-5 15-15 15S5 28 5 19Z"></path><path d="M17 18c-3-5 3-6 0-12m9 12c-3-5 3-6 0-12M9 35h22"></path></symbol>
+<symbol id="ico-pill" viewbox="0 0 40 40"><rect height="34" rx="8" transform="rotate(42 20 20)" width="16" x="12" y="3"></rect><path d="M8 15l18 15"></path></symbol>
+<symbol id="ico-next" viewbox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"></path></symbol>
+</svg>
+<div class="app"><aside aria-label="Barra lateral de Dieta Fácil 3.0" class="sidebar">
+<div class="brand"><img alt="Dieta Fácil · Tu menú, a tu medida" src="../assets/marca_402.svg"/></div>
+<div class="side-scroll"><nav aria-label="Navegación principal" class="nav">
+<h2>NAVEGACIÓN PRINCIPAL</h2>
+<button class="nav-link" data-nav="Inicio y perfil" type="button"><svg><use href="#ico-home"></use></svg><span>Inicio y perfil</span></button>
+<button class="nav-link" data-nav="Objetivo diario" type="button"><svg><use href="#ico-target"></use></svg><span>Objetivo diario</span></button>
+<button class="nav-link" data-nav="Configuración" type="button"><svg><use href="#ico-settings"></use></svg><span>Configuración</span></button>
+<button aria-current="page" class="nav-link active" data-nav="Mi semana" type="button"><svg><use href="#ico-calendar"></use></svg><span>Mi semana</span></button>
+<button class="nav-link" data-nav="Lista de la compra" type="button"><svg><use href="#ico-cart"></use></svg><span>Lista de la compra</span></button>
+<div aria-hidden="true" class="nav-divider"></div><h2>GESTIÓN DE MENÚS</h2>
+<button class="nav-link" data-nav="Mis menús guardados" type="button"><svg><use href="#ico-folder"></use></svg><span>Mis menús guardados</span></button>
+<div aria-hidden="true" class="nav-divider"></div><h2>HERRAMIENTAS</h2>
+<button class="nav-link" data-nav="Guardar menú" type="button"><svg><use href="#ico-save"></use></svg><span>Guardar menú</span></button>
+<button class="nav-link" data-nav="Imprimir menú" type="button"><svg><use href="#ico-printer"></use></svg><span>Imprimir menú</span></button>
+</nav></div><div aria-hidden="true" class="side-art"></div>
+</aside>
+
+<main class="main" id="principal">
+<header class="hero"><div class="hero-art" aria-hidden="true"></div><div class="hero-title">
+<svg class="hero-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 44C14 22 34 12 56 8c2 23-8 41-30 44L9 44Z"/><path d="M13 49c15-13 27-24 43-41"/></svg>
+<div><h1>Keto</h1><p>Planifica tus menús bajos en hidratos con una distribución adaptada.</p></div></div></header>
+<div class="content">
+<div class="k-toolbar" aria-label="Herramientas de la modalidad Keto">
+<button class="k-btn green" type="button" id="export-pdf"><svg><use href="#ico-save"/></svg>Guardar menú en PDF</button>
+<button class="k-btn" type="button" id="print-menu"><svg><use href="#ico-printer"/></svg>Imprimir menú</button>
+<button class="k-btn" type="button" id="save-copy"><svg><use href="#ico-save"/></svg>Guardar copia</button>
+<button class="k-btn" type="button" id="restore-copy"><svg viewBox="0 0 24 24"><path d="M4 8v6h6M4 14c0-6 4-10 10-10a9 9 0 0 1 0 18 9 9 0 0 1-7-3"/></svg>Restaurar copia</button>
+<button class="k-btn green" type="button" id="edit-profile"><svg viewBox="0 0 24 24"><path d="M4 20l5-1 11-11-4-4L5 15l-1 5ZM14 6l4 4"/></svg>Modificar datos</button>
+</div>
+<div class="k-titleline"><svg class="leaf" viewBox="0 0 64 64"><path d="M7 46C8 23 30 12 57 8c3 22-11 43-34 44Z"/><path d="M12 53C27 32 42 21 57 8"/></svg><h2>Keto</h2><span class="rule"></span><p>Planifica tus menús bajos en hidratos con una distribución adaptada.</p></div>
+<div class="k-stats" aria-label="Objetivos keto de ejemplo">
+<div class="k-stat"><svg><use href="#ico-target"/></svg><div><span>Objetivo diario</span><strong>1.650 kcal</strong></div></div>
+<div class="k-stat"><svg viewBox="0 0 64 64"><path d="M35 7c-7 18-3 32 0 50M35 21 20 9m15 23 15-13M35 42 20 31m15 20 16-12"/></svg><div><span>Carbohidratos netos</span><strong>20 g</strong></div></div>
+<div class="k-stat"><svg viewBox="0 0 64 64"><path d="M11 43c-8-13 1-19 11-18 8 0 10 7 15 7 3-9 8-14 13-12s8 9 4 14c-7 9-22 7-26 18H14Z"/></svg><div><span>Proteínas</span><strong>95 g</strong></div></div>
+<div class="k-stat"><svg viewBox="0 0 64 64"><path d="M32 7C22 23 14 33 14 42a18 18 0 0 0 36 0C50 33 41 22 32 7Z"/></svg><div><span>Grasas</span><strong>125 g</strong></div></div>
+<div class="k-stat"><svg><use href="#ico-calendar"/></svg><div><span>Plan</span><strong>7 días</strong></div></div>
+</div>
+<div class="k-banner"><svg viewBox="0 0 64 64"><path d="M6 36c4-20 24-22 49-29 4 27-9 42-31 42Z"/><path d="M7 56C24 34 38 22 55 7"/></svg><span>Modo keto activo</span></div>
+<div class="k-days" role="group" aria-label="Días de la semana">
+<button class="k-day" type="button" aria-pressed="true" data-day="0">Lunes</button><button class="k-day" type="button" aria-pressed="false" data-day="1">Martes</button><button class="k-day" type="button" aria-pressed="false" data-day="2">Miércoles</button><button class="k-day" type="button" aria-pressed="false" data-day="3">Jueves</button><button class="k-day" type="button" aria-pressed="false" data-day="4">Viernes</button><button class="k-day" type="button" aria-pressed="false" data-day="5">Sábado</button><button class="k-day" type="button" aria-pressed="false" data-day="6">Domingo</button>
+</div>
+<section class="k-week-panel" aria-labelledby="k-week-title"><div class="k-week-header"><h3 id="k-week-title"><svg viewBox="0 0 32 32"><path d="M3 4v14m5-14v14M2 4h7M5.5 18v10M17 4v24M17 4c16 2 13 16 0 16"/></svg><span>Menú keto del día · <span id="current-day">Lunes</span></span></h3><span class="k-day-note" id="day-note">Día 1 de 7</span></div><div id="meals" aria-live="polite"></div></section>
+<div class="k-bottom"><div class="k-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v7m0-12v1"/></svg><div>Valores nutricionales <strong>ilustrativos</strong>. Consulta el detalle de cada comida; al integrar el proyecto, los datos procederán del motor nutricional.</div></div><button type="button" class="k-regenerate" id="new-week"><svg viewBox="0 0 24 24"><path d="M3 7h6l-5 5m5-5-5-5m-1 5h4c6 0 7 10 12 10h2m-6 4 5-5-5-5"/></svg>Generar otra semana keto</button></div>
+</div>
+</main>
+</div><div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div id="k-modal" role="dialog" aria-modal="true" aria-labelledby="k-modal-title" hidden><div class="k-dialog"><div class="k-dialog-head"><h3 id="k-modal-title">Ver comida o receta</h3><button class="k-x" id="k-close" aria-label="Cerrar ventana" type="button">×</button></div><div class="k-dialog-body" id="k-dialog-body"></div><div class="k-dialog-foot" id="k-dialog-foot"></div></div></div><script>
+(()=>{'use strict';
+ const dayNames=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+ const recipes={"tortilla":{"name":"Tortilla con aguacate","kcal":420,"c":3,"p":24,"g":34,"pic":0,"kind":"Desayuno","ingredients":["2 huevos medianos (110 g sin cáscara, aprox.)","½ aguacate mediano (75 g, aprox.)","1 cucharadita de aceite de oliva (5 ml, aprox.)","1 pizca de sal y pimienta (al gusto)"],"steps":["Bate los huevos y calienta una sartén con unas gotas de aceite.","Cuaja la tortilla a fuego suave.","Acompaña con aguacate en láminas y salpimenta al gusto."]},"salmon":{"name":"Salmón con ensalada verde","kcal":620,"c":6,"p":42,"g":46,"pic":1,"kind":"Comida","ingredients":["1 filete grande de salmón (180 g; aprox.)","1 taza de lechuga y hojas verdes (100 g; aprox.)","½ tomate mediano de tomate (70 g; aprox.)","1½ cucharadas soperas de aceite de oliva (15 ml; aprox.)"],"steps":["Cocina el salmón a la plancha o al horno.","Lava las verduras y prepara una ensalada.","Añade el aceite de oliva y sirve el pescado acompañado."]},"chicken":{"name":"Pollo con calabacín y aceite","kcal":610,"c":11,"p":29,"g":45,"pic":2,"kind":"Cena","ingredients":["1 filete grande de pechuga de pollo (160 g; aprox.)","1 plato pequeño de calabacín (200 g; aprox.)","1½ cucharadas soperas de aceite de oliva (15 ml; aprox.)","Ajo y especias al gusto (cantidad al gusto)"],"steps":["Corta el calabacín y cocínalo a la plancha.","Haz el pollo en una sartén antiadherente.","Sirve con aceite de oliva y especias al gusto."]},"eggs":{"name":"Huevos revueltos con espinacas","kcal":430,"c":5,"p":26,"g":33,"pic":0,"kind":"Desayuno","ingredients":["2 huevos medianos (110 g sin cáscara, aprox.)","1 taza de espinacas (100 g; aprox.)","1 taza de queso curado (25 g; aprox.)","1 cucharada sopera de aceite de oliva (10 ml; aprox.)"],"steps":["Lava y saltea las espinacas.","Agrega los huevos batidos y remueve suavemente.","Sirve con queso rallado por encima."]},"mackerel":{"name":"Caballa con ensalada y aguacate","kcal":615,"c":7,"p":39,"g":46,"pic":1,"kind":"Comida","ingredients":["1 taza de caballa (160 g; aprox.)","½ aguacate mediano (75 g, aprox.)","1 taza de lechuga (90 g; aprox.)","1 cucharada sopera de aceite de oliva (10 ml; aprox.)"],"steps":["Cocina la caballa y retira las espinas.","Lava las hojas de ensalada.","Añade el aguacate y aliña suavemente."]},"turkey":{"name":"Pavo con champiñones","kcal":605,"c":8,"p":34,"g":43,"pic":2,"kind":"Cena","ingredients":["1 filete grande de filetes de pavo (160 g; aprox.)","1 taza de champiñones (160 g; aprox.)","1½ cucharadas soperas de aceite de oliva (15 ml; aprox.)","1 pizca de sal y especias (al gusto)"],"steps":["Limpia y lamina los champiñones.","Haz el pavo a la plancha.","Saltea los champiñones y sirve todo junto."]},"yogurt":{"name":"Yogur griego con nueces","kcal":415,"c":7,"p":22,"g":31,"pic":-1,"kind":"Desayuno","ingredients":["1 cuenco de yogur griego natural sin azúcar (200 g; aprox.)","1 puñado pequeño de nueces (30 g; aprox.)","Canela al gusto (cantidad al gusto)"],"steps":["Sirve el yogur en un cuenco.","Añade las nueces troceadas.","Espolvorea con canela, si lo deseas."]},"hake":{"name":"Merluza con espárragos","kcal":600,"c":6,"p":44,"g":39,"pic":1,"kind":"Comida","ingredients":["2 filetes pequeños de merluza (220 g; aprox.)","1 plato pequeño de espárragos (180 g; aprox.)","2 cucharadas soperas de aceite de oliva (20 ml; aprox.)"],"steps":["Haz la merluza al horno o a la plancha.","Cocina los espárragos ligeramente.","Sirve con aceite de oliva."]},"omelet":{"name":"Tortilla de queso y verduras","kcal":620,"c":8,"p":33,"g":48,"pic":0,"kind":"Cena","ingredients":["3 huevos medianos (165 g sin cáscara, aprox.)","1 taza de queso (35 g; aprox.)","1 taza de calabacín (120 g; aprox.)","1 cucharada sopera de aceite de oliva (10 ml; aprox.)"],"steps":["Saltea el calabacín.","Bate los huevos, añade el queso y mezcla.","Cuaja la tortilla y sirve caliente."]}};
+ const normal=[['tortilla','salmon','chicken'],['eggs','mackerel','turkey'],['yogurt','hake','omelet'],['tortilla','mackerel','turkey'],['eggs','salmon','omelet'],['yogurt','mackerel','chicken'],['tortilla','hake','turkey']];
+ const msg=document.getElementById('toast'); let tt;
+ function toast(s){msg.textContent=s;msg.hidden=false;clearTimeout(tt);tt=setTimeout(()=>msg.hidden=true,4200)}
+ const week=(()=>{try{let v=JSON.parse(localStorage.getItem('dieta-facil-3-keto-demo'));if(Array.isArray(v)&&v.length===7&&v.every(d=>Array.isArray(d)&&d.length===3&&d.every(id=>recipes[id])))return v}catch(e){} return normal.map(r=>r.slice())})();
+ let day=0, modalKind='', slot=0; let savedDemo=null;
+ const $=x=>document.getElementById(x);
+ const format=n=>Number(n).toLocaleString('es-ES');
+ const labels=['DESAYUNO','COMIDA','CENA'];
+ const icon=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8v13m5-13v13M2 8h9M6.5 22v8M19 5v25M19 5c17 1 15 18 0 18"/></svg>`;
+ const nIcons=['♨','♧','♨'];
+ const pics=["../assets/imagenes-compartidas/c6b0e8d066552dcf960b.webp", "../assets/imagenes-compartidas/95a424ea1b6e7a49760c.webp", "../assets/imagenes-compartidas/792c0638f580aa42dd03.webp"];
+ function get(r){return recipes[r]}
+ function mealsHtml(){return week[day].map((key,i)=>{
+  const m=get(key);let image=m.pic<0?`<div class="k-meal-art symbol" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 24c-9 0-12 9-6 17l18 15h22l6-17c6-8 3-15-6-15H16Z"/><path d="M24 17c-7-7 4-9 2-14M39 17c-6-7 4-9 2-14"/></svg></div>`:`<img class="k-meal-art" alt="Imagen representativa de ${m.name}" src="${pics[m.pic]}">`;
+  return `<article class="k-meal">${image}<div class="k-meal-info"><span class="k-meal-kind">${labels[i]}</span><div class="k-meal-name">${m.name}</div><div class="k-macros"><span class="k-macro"><b>♨</b> ${format(m.kcal)} kcal</span><span class="k-macro"><b>♧</b> ${m.c} g C</span><span class="k-macro"><b>♟</b> ${m.p} g P</span><span class="k-macro"><b>◉</b> ${m.g} g G</span></div></div><div class="k-meal-actions"><button type="button" class="k-small green" data-view="${i}" aria-label="Ver detalle de ${m.name}"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Ver</button><button type="button" class="k-small" data-change="${i}" aria-label="Cambiar ${m.name}"><svg viewBox="0 0 24 24"><path d="M21 8a8 8 0 0 0-14-3L4 8m0-5v5h5M3 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg>Cambiar</button></div></article>`
+ }).join('')}
+ function saveState(){savedDemo=week.map(d=>d.slice());try{localStorage.setItem('dieta-facil-3-keto-demo',JSON.stringify(week))}catch(e){}}
+ function render(){document.querySelectorAll('.k-day').forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===day));b.classList.toggle('active',i===day)});$('current-day').textContent=dayNames[day];$('meals').innerHTML=mealsHtml();const totals=week[day].reduce((a,k)=>a+recipes[k].kcal,0);$('day-note').textContent=`Día ${day+1} de 7 · ${format(totals)} kcal (ejemplo)`}
+ document.querySelectorAll('.k-day').forEach((b,i)=>b.addEventListener('click',()=>{day=i;render()}));
+ $('meals').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-view')){slot=Number(b.dataset.view);showDetail()}if(b.hasAttribute('data-change')){slot=Number(b.dataset.change);showChange()}});
+ function show(title,body,buttons){$('k-modal-title').textContent=title;$('k-dialog-body').innerHTML=body;const foot=$('k-dialog-foot');foot.innerHTML='';for(const o of buttons){let b=document.createElement('button');b.type='button';b.textContent=o.label;if(o.primary)b.className='confirm';b.addEventListener('click',o.action);foot.appendChild(b)}$('k-modal').hidden=false;$('k-close').focus()}
+ function closeModal(){$('k-modal').hidden=true}
+ $('k-close').addEventListener('click',closeModal);$('k-modal').addEventListener('click',e=>{if(e.target===$('k-modal'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('k-modal').hidden)closeModal()});
+ function nutrition(m){return `<div class="k-nutrition"><div><b>${m.kcal} kcal</b>Calorías</div><div><b>${m.c} g</b>Hidratos</div><div><b>${m.p} g</b>Proteínas</div><div><b>${m.g} g</b>Grasas</div></div>`}
+ function showDetail(){const m=get(week[day][slot]);show('Ver comida o receta',`<h4>${m.name}</h4><p>${dayNames[day]} · ${labels[slot]} · Valores de muestra orientativos.</p>${nutrition(m)}<div class="k-detail-cols"><div class="k-detail-section"><h5>Ingredientes y cantidades</h5><ul>${m.ingredients.map(s=>`<li>${s}</li>`).join('')}</ul></div><div class="k-detail-section"><h5>Preparación</h5><ol>${m.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div></div>`,[{label:'Cerrar',primary:true,action:closeModal}])}
+ function showChange(){const cur=get(week[day][slot]);const opts=(slot===0?['tortilla','eggs','yogurt']:slot===1?['salmon','mackerel','hake']:['chicken','turkey','omelet']);const choices=opts.map(key=>{const m=recipes[key];return `<label class="k-option"><input type="radio" name="new-recipe" value="${key}" ${week[day][slot]===key?'checked':''}><span>${m.name}</span><span class="k-choice-macros">${m.kcal} kcal · ${m.c} g C</span></label>`}).join('');show('Cambiar comida o receta',`<h4>${cur.name}</h4><p>Selecciona otra alternativa compatible con el ejemplo de menú keto. No se aplicará hasta pulsar «Aplicar cambio».</p>${nutrition(cur)}<div class="k-detail-section"><h5>Elige una alternativa</h5><div style="padding:10px">${choices}</div></div>`,[{label:'Cancelar',action:closeModal},{label:'Aplicar cambio',primary:true,action:()=>{const sel=document.querySelector('input[name=new-recipe]:checked');if(!sel){toast('Elige una alternativa.');return}week[day][slot]=sel.value;saveState();render();closeModal();toast('Comida cambiada en este menú de demostración.')}}])}
+ function infoModal(){show('Prototipo de Dieta Fácil 3.0',`<p>Esta pantalla muestra <b>menús de ejemplo</b> para aprobar el diseño visual del módulo Keto. Los valores y las preparaciones no sustituyen una planificación nutricional individualizada.</p><p>El motor nutricional, las restricciones del perfil y la lista de la compra se conectarán al integrar la aplicación.</p>`,[{label:'Entendido',primary:true,action:closeModal}])}
+ $('print-menu').addEventListener('click',()=>window.print());$('export-pdf').addEventListener('click',()=>{toast('En la ventana de impresión elige «Guardar como PDF».');setTimeout(()=>window.print(),300)});
+ $('save-copy').addEventListener('click',()=>{saveState();toast('Copia de este menú de muestra guardada en este navegador.')});
+ $('restore-copy').addEventListener('click',()=>{let exists=!!savedDemo;try{exists=exists||Boolean(localStorage.getItem('dieta-facil-3-keto-demo'))}catch(e){}if(!exists){toast('No hay una copia de demostración guardada.');return};show('Restaurar copia',`<p>¿Quieres restaurar la copia de demostración guardada? Se sustituirá el menú de ejemplo que estás viendo.</p>`,[{label:'Cancelar',action:closeModal},{label:'Restaurar',primary:true,action:()=>{try{const w=savedDemo||JSON.parse(localStorage.getItem('dieta-facil-3-keto-demo'));if(Array.isArray(w)&&w.length===7&&w.every(d=>Array.isArray(d)&&d.every(k=>recipes[k]))){week.splice(0,7,...w);day=0;render();toast('Copia restaurada.')}else toast('La copia guardada no es válida.')}catch(e){toast('No se ha podido recuperar la copia.')}closeModal()}}])});
+ $('new-week').addEventListener('click',()=>{show('Generar otra semana keto',`<p>En esta versión independiente se pueden reorganizar las comidas de ejemplo para comprobar la interfaz. La generación nutricional real se incorporará durante la integración.</p><p>¿Quieres crear una nueva distribución de los ejemplos?</p>`,[{label:'Cancelar',action:closeModal},{label:'Generar ejemplos',primary:true,action:()=>{for(let d=0;d<7;d++){week[d]=normal[(d+1+Math.floor(Math.random()*5))%7].slice()}day=0;render();closeModal();toast('Semana de ejemplo actualizada.')}}])});
+ $('edit-profile').addEventListener('click',()=>{show('Modificar datos',`<p>En el programa completo, esta opción abrirá «Inicio y perfil» con tus datos actuales.</p><p>Este HTML independiente no altera el perfil ni los cálculos nutricionales.</p>`,[{label:'Entendido',primary:true,action:closeModal}])});
+ document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.nav;if(v==='Imprimir menú')window.print();else if(v==='Guardar menú')$('save-copy').click();else if(v==='Mi semana')toast('Estás consultando Mi semana en modalidad Keto.');else toast(`El acceso «${v}» se conectará al integrar los paneles HTML.`)}));
+ render();
+
+window.DF3_SOURCE={catalog:recipes,getWeek:()=>week.map(d=>d.slice()),getActive:()=>day,setWeek:(v)=>{if(Array.isArray(v)&&v.length===7){week.splice(0,week.length,...v.map(d=>d.slice()));saveState();day=0;render()}}};
+})();
+</script><script>window.DF3_PAGE="keto";</script><script src="../fase2_semana.js"></script><script src="../puente.js"></script><script src="../fase3_vistas.js"></script></body></html>

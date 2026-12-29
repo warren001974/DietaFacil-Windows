@@ -1,0 +1,88 @@
+rapidas [
+  {
+    nombre: 'Yogur con fresas y almendras',
+    cantidades: [
+      '≈ 1 yogur natural (125 g)',
+      '≈ 1 ½ puñados grandes de fresas (150 g)',
+      '≈ ½ puñado pequeño de almendras (15 g)',
+      '≈ 8 ½ cucharadas soperas de avena (85 g · seca)'
+    ]
+  },
+  {
+    nombre: 'Arroz con verduras y pavo',
+    cantidades: [
+      '≈ ⅔ vaso de arroz en seco (100 g · seco)',
+      'Pavo: 190 g',
+      '≈ 1 ½ puñados grandes de mezcla de verduras congeladas (180 g)',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  },
+  {
+    nombre: 'Manzana con yogur y almendras',
+    cantidades: [
+      '1 manzana (150 g · comestibles)',
+      'Yogur natural: 150 g',
+      '≈ ½ puñado pequeño de almendras (15 g)'
+    ]
+  },
+  {
+    nombre: 'Arroz con champiñones y huevo',
+    cantidades: [
+      '≈ ½ vaso de arroz en seco (85 g · seco)',
+      '≈ 1 ½ puñados grandes de champiñones (180 g)',
+      '2 huevos (100 g)',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  }
+]
+tradicionales [
+  {
+    nombre: 'Bocadillo de lomo a la plancha',
+    cantidades: [
+      '≈ 3 rebanadas de pan (110 g)',
+      '≈ 1 filete fino de lomo de cerdo (90 g)',
+      '≈ ½ tomate de tamaño mediano (60 g)',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  },
+  {
+    nombre: 'Merluza a la romana con ensalada',
+    cantidades: [
+      '≈ 1 ración de merluza (160 g)',
+      'Harina: 20 g',
+      '2 huevos (100 g)',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)',
+      '≈ 1 ½ puñados de lechuga (80 g)',
+      'Tomate: 100 g',
+      '≈ 3 rebanadas de pan (100 g)'
+    ]
+  },
+  {
+    nombre: 'Arroz con leche casero',
+    cantidades: [
+      '≈ ¼ vaso de arroz en seco (35 g · seco)',
+      '≈ 1 ¼ vasos de leche semidesnatada (225 ml)',
+      'Azúcar: 8 g',
+      '≈ ½ cucharadita rasa de canela (1 g)',
+      'Piel de limón: 3 g'
+    ]
+  },
+  {
+    nombre: 'Cocido casero de garbanzos y pollo',
+    cantidades: [
+      'Garbanzos: 65 g · secos',
+      'Pollo sin piel: 140 g',
+      'Patata: 125 g',
+      '≈ 1 zanahoria de tamaño mediano (80 g)',
+      'Puerro: 50 g',
+      '≈ 1 cucharada rasa de aceite de oliva (10 g)'
+    ]
+  }
+]
+{
+  "items": 978,
+  "converted": 769,
+  "adjusted": 1028,
+  "meals": 40,
+  "alternatives": 5
+}

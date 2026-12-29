@@ -1,0 +1,6 @@
+OK: Error nativo: no se abre una biblioteca vacía
+OK: Reintento solicita nueva lectura
+OK: Lectura recuperada sin sobreescribir datos
+OK: Respuesta duplicada no vuelve a inicializar
+OK: Sin respuesta nativa: no abre estado local obsoleto
+5 pruebas de recuperación de biblioteca superadas.

@@ -1,0 +1,8 @@
+{"kcal":1200,"tomas":5,"style":"rapidas","seed":17,"ok":true,"gap":0.01908333333333341,"ms":3969}
+{"kcal":1200,"tomas":5,"style":"tradicionales","seed":17,"ok":true,"gap":0.01341666666666659,"ms":8523}
+{"kcal":2800,"tomas":3,"style":"rapidas","seed":17,"ok":false,"error":"No hay combinación del recetario nuevo con raciones razonables para Domingo. Ajusta las tomas, restricciones u objetivo.","ms":4441}
+{"kcal":2800,"tomas":3,"style":"deportiva","seed":17,"ok":true,"gap":0.0375,"ms":91}
+{"kcal":3000,"tomas":3,"style":"rapidas","seed":17,"ok":false,"error":"No hay combinación del recetario nuevo con raciones razonables para Martes. Ajusta las tomas, restricciones u objetivo.","ms":1641}
+{"kcal":3000,"tomas":3,"style":"tradicionales","seed":17,"ok":false,"error":"No hay combinación del recetario nuevo con raciones razonables para Viernes. Ajusta las tomas, restricciones u objetivo.","ms":2419}
+{"kcal":3000,"tomas":3,"style":"deportiva","seed":17,"ok":true,"gap":0.029833333333333333,"ms":104}
+{"kcal":3000,"tomas":4,"style":"deportiva","seed":17,"ok":true,"gap":0.03480000000000003,"ms":100}

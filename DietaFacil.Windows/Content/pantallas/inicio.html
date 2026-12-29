@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Dieta Fácil 4.0.3 — Inicio y perfil</title>
+  <style>
+:root{color-scheme:light;--forest:#003e2e;--dark:#002e25;--green:#00613a;--emerald:#007a45;--gold:#d8a22f;--goldsoft:#f5cc70;--ink:#10251c;--muted:#35483c;--ivory:#fffdf9;--border:#dba837;--shadow:0 5px 14px rgba(42,36,18,.17);--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:var(--sans);color:#0e1c16;background:#f9f5ec}.sprite,.sr-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0);white-space:nowrap}button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f0b42c;outline-offset:3px}svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}
+.app{display:grid;grid-template-columns:295px minmax(0,1fr);height:100dvh;min-height:600px;overflow:hidden}.sidebar{position:relative;z-index:2;display:flex;flex-direction:column;min-height:0;color:#fff;background:linear-gradient(125deg,#003d2e 0%,#002f26 65%,#004630 100%);box-shadow:4px 0 14px rgba(5,30,15,.16)}.brand{flex:none;height:113px;overflow:hidden;background:#002f26}.brand img{width:295px;max-width:100%;height:113px;object-fit:contain;object-position:left top;display:block}.side-content{position:relative;z-index:2;min-height:0;flex:1;overflow:auto;scrollbar-color:#bb9a4b transparent;scrollbar-width:thin}.side-nav{padding:7px 15px 6px;display:flex;flex-direction:column;gap:2px}.section-label{margin:4px 8px 4px;letter-spacing:.9px;color:#f2cc6c;font-size:12.8px;font-weight:850}.nav-item{border:0;background:transparent;color:#fefdfa;display:flex;gap:17px;align-items:center;width:100%;min-height:46px;border-radius:16px;text-align:left;font-size:17.3px;font-weight:770;padding:7px 15px 7px 21px;text-shadow:0 1px 1px #002d2499}.nav-item svg{flex:0 0 29px;width:29px;height:29px;color:#fff8e8;stroke-width:1.9}.nav-item span{line-height:1.17}.nav-item.active{color:#003b2c;background:linear-gradient(100deg,#f9d785,#f1c669);border:1px solid #f7db89;box-shadow:inset 0 1px 2px #fff6d6,0 3px 7px #001f1a55;text-shadow:none}.nav-item.active svg{color:#004633}.nav-item:not(.active):hover{background:rgba(235,208,119,.14)}.nav-divider{height:2px;margin:11px 10px 13px;background:linear-gradient(90deg,#9e741e,#e0b651,#906715)}.sidebar-art{z-index:1;flex:0 0 clamp(120px,25.2vh,320px);min-height:110px;background-image:linear-gradient(0deg,transparent 70%,#003326 100%),url('../assets/imagenes-compartidas/4f1658781dd492bbee28.webp');background-repeat:no-repeat;background-size:100% 100%,100% 100%;background-position:center bottom;pointer-events:none}
+.main{min-width:0;height:100dvh;overflow:auto;scrollbar-color:#d6c7a4 transparent;background:#fcfaf5 url('../assets/imagenes-compartidas/2f8c1f8b0bad94980faa.svg') center/cover fixed}.page-hero{height:132px;position:relative;display:flex;align-items:flex-start;padding:14px 24px 8px 34px;overflow:hidden;background:linear-gradient(100deg,#fffefaee 0%,#fffefaee 58%,#fffefa1f 100%)}.hero-heading{z-index:2;display:flex;align-items:flex-start;gap:13px;position:relative}.hero-home{display:block;width:65px;height:65px;color:#c88b12;filter:drop-shadow(0 1px 1px #765512);margin-top:1px}.hero-home svg{width:60px;height:60px;stroke-width:1.4}.hero-heading h1{font-family:var(--serif);font-size:clamp(37px,3.4vw,54px);line-height:1;letter-spacing:-1.9px;color:#003c2a;margin:0 0 9px;font-weight:900;text-shadow:0 1px 1px #ded8ca}.hero-heading p{font-size:19px;color:#161e19;white-space:normal;margin:0}.hero-art{z-index:1;position:absolute;right:0;top:0;width:min(40%,393px);height:112px;background:url('../assets/imagenes-compartidas/13ca0cc167a65fa3cf03.webp') no-repeat right top/contain}.hero-glow{position:absolute;inset:auto 0 0;height:13px;background:linear-gradient(0deg,rgba(215,186,127,.14),transparent)}
+.page-content{padding:15px 18px 16px 31px;max-width:1680px;margin:auto}#perfil-form{display:flex;flex-direction:column;gap:22px}.panel{background:linear-gradient(120deg,#fffdfaeb,#fefcf9f2);border:1.5px solid var(--border);border-radius:21px;box-shadow:0 6px 12px rgba(28,34,27,.17);overflow:hidden;min-width:0}.panel-title{height:51px;display:flex;align-items:center;padding:6px 20px;gap:15px;background:linear-gradient(125deg,#017342 0%,#005334 33%,#003d2d 100%);color:#fff;box-shadow:inset 0 -2px 4px #001b1940}.panel-title h2{font-family:var(--serif);font-size:clamp(21px,2.05vw,30px);font-weight:900;line-height:1.05;margin:0;letter-spacing:-.45px;text-shadow:0 2px 2px #001c1b88}.title-icon{height:32px;width:32px;color:#f3d17a;stroke-width:1.9;flex:none}.emoji-head{font-size:29px;line-height:1;filter:drop-shadow(0 1px 1px #422900)}
+.personal-panel{min-height:259px}.personal-body{min-height:205px;display:grid;grid-template-columns:35% minmax(0,1fr);align-items:stretch;padding:11px 19px 13px}.personal-illustration{height:180px;align-self:center;justify-self:center;display:flex;justify-content:center;align-items:center;min-width:0;max-width:100%}.personal-illustration img{height:180px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 62% 67% at 50% 50%,#000 66%,transparent 100%)}.personal-fields{display:grid;grid-template-rows:repeat(4,1fr);gap:4px;padding:0 13px 0 0;max-width:700px}.field-row{display:grid;grid-template-columns:1fr minmax(155px,245px);align-items:center;column-gap:10px;min-height:40px;cursor:default}.field-label{font-size:18px;font-weight:650;display:flex;align-items:center;gap:19px;color:#0d1510}.field-label svg{width:33px;height:33px;color:#004f35;flex:none}.field-entry{display:flex;align-items:center;justify-content:flex-start;gap:14px;font-size:18px;font-weight:700}.field-entry input,.field-entry select{height:40px;width:170px;border:1px solid #aaa9a4;border-radius:9px;box-shadow:0 2px 3px #cfc7bb55;background:#fff;color:#171716;text-align:center;font-size:20px;font-weight:650;min-width:0}.field-entry select{width:210px;padding:0 9px}.field-entry .unit{min-width:42px}.field-entry input::-webkit-inner-spin-button{opacity:.72}.field-entry input:invalid,.field-entry select:invalid{border-color:#b64a38}
+.second-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:21px}.second-row .panel{min-height:254px}.helper{font-size:17px;line-height:1.26;margin:0 0 12px}.modality-body{padding:10px 16px 13px}.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.mode{position:relative;min-width:0;height:147px;background:linear-gradient(125deg,#fff,#f9f8f5);border:1px solid #c7c2b9;border-radius:17px;box-shadow:0 3px 7px #6d644e25;display:flex;align-items:center;justify-content:flex-start;flex-direction:column;gap:0;padding:2px 4px 6px;color:#0a100e;font-size:18px;font-weight:850;line-height:1.04}.mode img{height:90px;max-width:100%;width:130px;object-fit:cover;object-position:center;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 59% 66% at 50% 50%,black 70%,transparent 100%)}.mode span:not(.mode-check){display:block}.mode small{display:block;font-size:12px;font-weight:600;margin-top:4px;white-space:nowrap}.mode.selected{background:linear-gradient(120deg,#f3ffdf,#dbf4d0);border:2px solid #168c23;box-shadow:0 1px 3px #215f2b55}.mode:hover{filter:brightness(.98)}.mode-check{display:none;position:absolute;right:-7px;top:-8px;border-radius:50%;width:34px;height:34px;background:linear-gradient(130deg,#25ba14,#00732b);color:white;box-shadow:0 3px 4px #09330d44;align-items:center;justify-content:center}.mode-check svg{width:25px;height:25px;stroke-width:3}.mode.selected .mode-check{display:flex}.activity-body{padding:11px 16px 15px 23px}.activity-picker{display:flex;align-items:center;gap:11px;margin-top:14px;border:1px solid #c2bdb4;background:linear-gradient(120deg,#fdfefd,#f7f5f1);border-radius:16px;height:99px;padding:6px 12px;box-shadow:0 3px 5px #66604f22}.activity-picker img{width:135px;height:88px;object-fit:cover;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 63% 68% at 50% 52%,black 68%,transparent 100%)}.activity-picker select{flex:1;min-width:0;border:0;background:transparent;color:#0b1510;font-size:17px;font-weight:750;height:65px;cursor:pointer;white-space:normal;outline-offset:0}
+.preferences-panel{min-height:199px}.preferences-body{display:grid;grid-template-columns:32% minmax(0,1fr);padding:6px 28px 9px 34px;min-height:145px;gap:13px}.preferences-visual{overflow:hidden}.preferences-visual p{font-size:17px;margin:0 0 0 2px;white-space:nowrap}.preferences-visual img{height:111px;max-width:100%;object-fit:contain;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 59% 68% at 48% 50%,black 65%,transparent 100%);margin-top:0}.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(32px,1fr));grid-auto-flow:column;column-gap:32px;align-items:center}.check-grid label{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:17px;font-weight:480;white-space:nowrap}.check-grid input{appearance:none;width:27px;height:27px;min-width:27px;border:2px solid #606c66;border-radius:6px;background:#fff;margin:0;display:grid;place-items:center}.check-grid input:checked{border-color:#00683b;background:#007545}.check-grid input:checked:after{content:'✓';color:#fff;font-size:23px;font-weight:800;line-height:1}.check-grid label:hover span{color:#00603e}
+.form-actions{display:flex;justify-content:center;align-items:center;gap:24px;margin:0;padding:0 0 0}.cta{height:62px;border-radius:32px;display:flex;gap:18px;align-items:center;justify-content:center;padding:0 30px;font-weight:750;font-size:22px;box-shadow:0 4px 7px #231c1255;border:2px solid #dea52e;transition:transform .1s}.cta:hover{transform:translateY(-1px)}.cta svg{width:31px;height:31px;stroke-width:2.4}.cta.primary{min-width:400px;background:linear-gradient(#008451,#003f2b);color:#fff;text-shadow:0 1px 1px #002519}.cta.secondary{min-width:253px;background:linear-gradient(#fffefd,#f8efe1);color:#171611}.test-note{text-align:center;font-size:11px;color:#70766d;opacity:.75;margin:9px 0 0}
+.toast{position:fixed;z-index:15;bottom:19px;left:50%;transform:translateX(-50%) translateY(20px);background:#003f30;color:#fff;padding:13px 21px;border:1px solid #ddbd64;border-radius:12px;box-shadow:0 7px 22px #0004;opacity:0;pointer-events:none;transition:.22s}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.custom-dialog{width:min(520px,calc(100vw - 30px));border-radius:20px;background:#fffdf7 url('../assets/imagenes-compartidas/2f8c1f8b0bad94980faa.svg') center/cover;border:2px solid #c79633;box-shadow:0 20px 80px #0009;padding:0;color:#082b20}.custom-dialog::backdrop{background:rgba(0,25,17,.55);backdrop-filter:blur(3px)}.dialog-header{display:flex;align-items:center;gap:14px;background:linear-gradient(110deg,#00663a,#003929);color:#fff;padding:15px 20px}.dialog-header h2{font-family:var(--serif);font-size:28px;margin:0}.dialog-header svg{width:29px;height:29px;color:#e4c06f}.dialog-body{padding:21px 23px;font-size:16px;line-height:1.45}.dialog-body p{margin:0}.dialog-summary{margin-top:13px;background:#f1f8df;border:1px solid #c4dc95;border-radius:9px;padding:10px 13px;white-space:pre-line}.dialog-actions{display:flex;justify-content:flex-end;gap:11px;padding:0 22px 20px}.dialog-actions button{border-radius:12px;min-width:115px;padding:10px 15px;font-weight:700;border:1px solid #ba8724}.dialog-cancel{background:#fff9e9}.dialog-confirm{background:#005d3a;color:white}
+@media(max-width:1240px){.app{grid-template-columns:265px minmax(0,1fr)}.brand,.brand img{height:104px}.brand img{width:265px}.page-content{padding-left:20px;padding-right:14px}#perfil-form{gap:17px}.hero-heading p{font-size:16px}.hero-heading h1{font-size:40px}.personal-body{grid-template-columns:32% minmax(0,1fr)}.field-row{grid-template-columns:1fr 200px}.field-entry input{width:130px}.field-entry select{width:170px}.second-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}.mode{font-size:15px}.mode small{font-size:10px}.mode img{height:80px}.mode{height:134px}.activity-picker img{width:95px}.preferences-visual p{white-space:normal}.check-grid{column-gap:9px}.check-grid label{font-size:14px}}
+@media(max-height:830px) and (min-width:801px){.brand,.brand img{height:86px}.side-nav{padding-top:1px}.section-label{font-size:11px;margin:2px 6px}.nav-item{min-height:36px;padding:4px 14px;gap:13px;font-size:15px;border-radius:12px}.nav-item svg{width:23px;height:23px;flex-basis:23px}.nav-divider{margin:5px 8px 7px}.sidebar-art{flex-basis:125px}.page-hero{height:113px}.page-content{padding-top:9px}#perfil-form{gap:14px}.personal-panel{min-height:225px}.personal-body{min-height:174px;padding:7px 13px}.personal-illustration,.personal-illustration img{height:157px}.personal-fields{gap:2px}.field-row{min-height:36px}.field-entry input,.field-entry select{height:35px}.second-row .panel{min-height:216px}.panel-title{height:44px}.modality-body{padding-top:6px}.modality-body .helper,.activity-body .helper{margin-bottom:7px}.mode{height:120px}.mode img{height:69px}.activity-picker{margin-top:8px;height:81px}.activity-picker img{height:67px}.preferences-panel{min-height:171px}.preferences-body{min-height:125px}.preferences-visual img{height:88px}.check-grid input{width:22px;height:22px;min-width:22px}.cta{height:51px;font-size:18px}.cta.primary{min-width:320px}.cta.secondary{min-width:215px}}
+@media(max-width:800px){.app{display:flex;flex-direction:column;min-height:100dvh;height:auto;overflow:visible}.sidebar{width:100%;flex-direction:row;min-height:78px;max-height:130px;overflow:auto}.brand{width:160px;height:78px}.brand img{width:185px;height:78px;object-fit:cover;object-position:left}.side-content{flex:1;overflow:auto}.side-nav{flex-direction:row;align-items:center;overflow-x:auto;gap:5px;padding:5px 7px;height:78px}.side-nav .section-label,.side-nav .nav-divider{display:none}.nav-item{width:auto;min-height:54px;min-width:110px;padding:6px 10px;font-size:12px;gap:6px;flex-direction:column;text-align:center}.nav-item svg{height:21px;width:21px;flex-basis:21px}.nav-item span{white-space:nowrap}.sidebar-art{display:none}.main{height:auto;overflow:visible;min-height:calc(100dvh - 78px)}.page-hero{height:120px;padding:12px 15px}.hero-heading h1{font-size:35px}.hero-heading p{font-size:14px}.hero-home,.hero-home svg{width:42px;height:42px}.hero-art{opacity:.45}.page-content{padding:10px 14px}.personal-body{grid-template-columns:1fr}.personal-illustration{display:none}.personal-fields{padding:7px}.second-row{grid-template-columns:1fr}.second-row .panel{min-height:0}.preferences-body{grid-template-columns:1fr}.preferences-visual img{display:none}.check-grid{min-height:105px}.form-actions{flex-wrap:wrap;gap:12px}.cta.primary,.cta.secondary{min-width:0;width:100%;max-width:460px}.mode img{height:75px}}
+@media(max-width:450px){.hero-heading h1{font-size:29px}.hero-heading p{font-size:12px}.field-row{grid-template-columns:1fr 136px}.field-label{font-size:14px;gap:7px}.field-label svg{width:24px;height:24px}.field-entry{gap:5px}.field-entry input{width:83px;font-size:15px}.field-entry select{width:122px;font-size:14px}.field-entry .unit{min-width:20px;font-size:13px}.modes{gap:5px}.mode{height:105px;font-size:11px;padding:2px}.mode img{height:63px;width:90px}.mode small{font-size:8px}.check-grid{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:repeat(6,31px)}.panel-title h2{font-size:20px}.activity-picker select{font-size:13px}}
+
+/* Ajustes de fidelidad visual tras revisar las capturas de 1535 y 1366 px */
+.hero-art{mask-image:linear-gradient(90deg,transparent,#000 12%)}
+.preferences-body{position:relative;padding-top:32px}
+.preferences-visual p{position:absolute;top:5px;left:34px;right:25px;white-space:normal;margin:0;overflow:visible}
+.preferences-visual img{display:block;max-width:100%;height:102px;margin:0}
+.activity-picker img{object-fit:contain;flex:none}
+@media(max-width:1240px){.preferences-visual p{font-size:15px;left:25px}}
+@media(max-height:830px) and (min-width:801px){.preferences-body{padding-top:28px}.preferences-visual img{height:80px}.sidebar-art{flex-basis:220px;background-size:100% 100%,100% 100%}}
+@media(max-width:800px){.preferences-body{padding-top:36px}.preferences-visual p{left:14px}.preferences-visual img{display:none}}
+
+/* DIETA FÁCIL 3.0 · Pulido aprobado de iconos en Datos personales.
+   Reglas limitadas a las cuatro etiquetas: no se alteran otros bloques ni controles. */
+.field-label .personal-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(177, 132, 35, .48);
+  border-radius: 12px;
+  background: linear-gradient(150deg, #fffdf5 0%, #eff5e6 53%, #f5e8bd 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 5px rgba(15, 68, 43, .13);
+}
+.field-label .personal-icon svg {
+  width: 35px;
+  height: 35px;
+  display: block;
+  fill: none;
+  stroke: none;
+}
+</style>
+  
+<link rel="stylesheet" href="../assets/estilo_402.css"></head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="ico-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+  <symbol id="ico-target" viewBox="0 0 24 24"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><path d="m11 13 9-9m-3 0h3v3"/></symbol>
+  <symbol id="ico-settings" viewBox="0 0 24 24"><path d="M10 2h4l.8 2.5 2.2 1.2 2.6-.6 2 3.5-1.9 1.9v2.6l1.9 1.9-2 3.5-2.6-.6-2.2 1.2L14 22h-4l-.8-2.5-2.2-1.2-2.6.6-2-3.5 1.9-1.9v-2.6L2.4 9l2-3.5 2.6.6 2.2-1.2Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ico-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h3m2 0h3m-8 3h3"/></symbol>
+  <symbol id="ico-cart" viewBox="0 0 24 24"><path d="M2 3h2l2.3 12.5h12.2L22 7H5"/><circle cx="8" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></symbol>
+  <symbol id="ico-folder" viewBox="0 0 24 24"><path d="M2 7a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="ico-save" viewBox="0 0 24 24"><path d="M4 3h14l3 3v15H3V4a1 1 0 0 1 1-1Z"/><path d="M7 3v7h10V3M7 21v-7h10v7"/></symbol>
+  <symbol id="ico-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6zM18 12h.1"/></symbol>
+  <symbol id="ico-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/></symbol>
+  <symbol id="ico-scale" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 11a4 4 0 0 1 8 0M12 11l2-2"/></symbol>
+  <symbol id="ico-ruler" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="20" rx="1"/><path d="M8 6h4M8 10h4M8 14h4M8 18h4"/></symbol>
+  <!-- Iconos premium exclusivos de Datos personales: verde esmeralda y detalles dorados. -->
+  <symbol id="ico-personal-peso" viewBox="0 0 48 48">
+    <rect x="5.5" y="7" width="37" height="34" rx="8" fill="#F6F3E5" stroke="#075D3F" stroke-width="2.6"/>
+    <rect x="9.7" y="11.4" width="28.6" height="16" rx="5.5" fill="#DFEEE1"/>
+    <path d="M15 24a9 9 0 0 1 18 0" fill="none" stroke="#08593C" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M24 24.4l5.5-6" fill="none" stroke="#C58E22" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="24" cy="24.4" r="2.2" fill="#086240"/>
+    <path d="M14 34h20" stroke="#B8841E" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M19 34v2m10-2v2" stroke="#0B6A44" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ico-personal-altura" viewBox="0 0 48 48">
+    <rect x="15" y="4.5" width="18" height="39" rx="4" fill="#F7F5E9" stroke="#075D3F" stroke-width="2.5"/>
+    <path d="M17 12h14" stroke="#C79730" stroke-width="5.8" stroke-linecap="round"/>
+    <path d="M16.5 37h15" stroke="#C79730" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M17 18h7m-7 5h11m-11 5h7m-7 5h11" stroke="#0B6242" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M33.4 9.5l4-4m-4 33 4 4" stroke="#C18D2D" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ico-personal-edad" viewBox="0 0 48 48">
+    <rect x="6" y="10.5" width="36" height="31.5" rx="6" fill="#FCF9EE" stroke="#075D3F" stroke-width="2.6"/>
+    <path d="M6 19h36" stroke="#BF8B28" stroke-width="5"/>
+    <path d="M15 6v9m18-9v9" stroke="#0A6644" stroke-width="3.1" stroke-linecap="round"/>
+    <rect x="12" y="25" width="7" height="6.8" rx="1.6" fill="#CDA035"/>
+    <rect x="22" y="25" width="7" height="6.8" rx="1.6" fill="#D9EBD9" stroke="#0B6242" stroke-width="1.2"/>
+    <rect x="32" y="25" width="5" height="6.8" rx="1.4" fill="#D9EBD9"/>
+    <path d="M13 36h21" stroke="#0B6242" stroke-width="1.9" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ico-personal-sexo" viewBox="0 0 48 48">
+    <circle cx="19.1" cy="21" r="8.2" fill="#E2F0E1" stroke="#086343" stroke-width="2.7"/>
+    <path d="M19.1 29.5v12m-6-5.6h12" fill="none" stroke="#0A6244" stroke-width="2.7" stroke-linecap="round"/>
+    <circle cx="32.6" cy="15.3" r="6.3" fill="#FFF4D6" stroke="#B4811C" stroke-width="2.6"/>
+    <path d="m37.3 10.6 6.2-6.1m-6.6 0h6.6v6.6" fill="none" stroke="#BA831B" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M28.3 30.7c2.6 0 5.6 1.6 7.5 4.4" fill="none" stroke="#C28D22" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ico-activity" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m11 8-4 4 3 3-3 6m4-13 5 3 4-1m-9 5 4 2 2 4M7 11 4 9"/></symbol>
+  <symbol id="ico-leaf" viewBox="0 0 24 24"><path d="M21 3C7 3 3 10 3 17c0 3 5 4 8 3 6-2 10-9 10-17Z"/><path d="M4 20c3-5 8-9 14-13"/></symbol>
+  <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="ico-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 6.2M3 4v7h7"/></symbol>
+  <symbol id="ico-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+  <symbol id="ico-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="ico-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-10v.2"/></symbol>
+</svg>
+<div class="app" id="app">
+  <aside class="sidebar" aria-label="Navegación de Dieta Fácil">
+    <div class="brand"><img src="../assets/marca_402.svg" alt="Dieta Fácil · Tu menú, a tu medida" width="295" height="115"></div>
+    <div class="side-content">
+      <nav class="side-nav" aria-label="Navegación principal">
+        <p class="section-label">NAVEGACIÓN PRINCIPAL</p>
+        <button type="button" class="nav-item active" data-dest="inicio" aria-current="page"><svg><use href="#ico-home"/></svg><span>Inicio y perfil</span></button>
+        <button type="button" class="nav-item" data-dest="objetivo"><svg><use href="#ico-target"/></svg><span>Objetivo diario</span></button>
+        <button type="button" class="nav-item" data-dest="configuracion"><svg><use href="#ico-settings"/></svg><span>Configuración</span></button>
+        <button type="button" class="nav-item" data-dest="semana"><svg><use href="#ico-calendar"/></svg><span>Mi semana</span></button>
+        <button type="button" class="nav-item" data-dest="compra"><svg><use href="#ico-cart"/></svg><span>Lista de la compra</span></button>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <p class="section-label">GESTIÓN DE MENÚS</p>
+        <button type="button" class="nav-item" data-dest="guardados"><svg><use href="#ico-folder"/></svg><span>Mis menús guardados</span></button>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <p class="section-label">HERRAMIENTAS</p>
+        <button type="button" class="nav-item" data-dest="guardar"><svg><use href="#ico-save"/></svg><span>Guardar menú</span></button>
+        <button type="button" class="nav-item" data-dest="imprimir"><svg><use href="#ico-printer"/></svg><span>Imprimir menú</span></button>
+      </nav>
+    </div>
+    <div class="sidebar-art" role="img" aria-label="Manzana verde, cinta métrica y pesas"></div>
+  </aside>
+
+  <main class="main" id="principal">
+    <header class="page-hero">
+      <div class="hero-heading"><span class="hero-home" aria-hidden="true"><svg><use href="#ico-home"/></svg></span>
+        <div><h1>Inicio y perfil</h1><p>Configura tus datos, objetivo y modalidad del plan.</p></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+    </header>
+
+    <div class="page-content">
+      <form id="perfil-form" novalidate>
+        <section class="panel personal-panel" aria-labelledby="datos-title">
+          <div class="panel-title"><svg class="title-icon"><use href="#ico-user"/></svg><h2 id="datos-title">Datos personales</h2></div>
+          <div class="personal-body">
+            <div class="personal-illustration"><img src="../assets/imagenes-compartidas/9fd088744cb899141d3a.webp" alt="Carpeta de datos personales con hojas y bolígrafo"></div>
+            <div class="personal-fields">
+              <label class="field-row" for="peso"><span class="field-label"><span class="personal-icon" aria-hidden="true"><svg><use href="#ico-personal-peso"/></svg></span><span>Peso</span></span><span class="field-entry"><input id="peso" name="peso" type="number" min="20" max="400" step="0.1" inputmode="decimal" value="75" required aria-describedby="peso-unit"><span id="peso-unit" class="unit">kg</span></span></label>
+              <label class="field-row" for="altura"><span class="field-label"><span class="personal-icon" aria-hidden="true"><svg><use href="#ico-personal-altura"/></svg></span><span>Altura</span></span><span class="field-entry"><input id="altura" name="altura" type="number" min="100" max="250" step="1" inputmode="numeric" value="175" required><span class="unit">cm</span></span></label>
+              <label class="field-row" for="edad"><span class="field-label"><span class="personal-icon" aria-hidden="true"><svg><use href="#ico-personal-edad"/></svg></span><span>Edad</span></span><span class="field-entry"><input id="edad" name="edad" type="number" min="18" max="120" step="1" inputmode="numeric" value="35" required><span class="unit">años</span></span></label>
+              <label class="field-row" for="sexo"><span class="field-label"><span class="personal-icon" aria-hidden="true"><svg><use href="#ico-personal-sexo"/></svg></span><span>Sexo</span></span><span class="field-entry"><select name="sexo" id="sexo" required><option value="" disabled>Selecciona</option><option value="hombre" selected>Hombre</option><option value="mujer">Mujer</option></select></span></label>
+            </div>
+          </div>
+        </section>
+
+        <div class="second-row">
+          <section class="panel modality-panel" aria-labelledby="modalidad-title">
+            <div class="panel-title"><span class="emoji-head" aria-hidden="true">🍽</span><h2 id="modalidad-title">Modalidad del plan</h2></div>
+            <div class="modality-body"><p class="helper">Selecciona cómo quieres que se genere tu dieta:</p>
+              <div class="modes" role="group" aria-label="Modalidad de alimentación">
+                <button type="button" class="mode" data-mode="recetas" aria-pressed="false"><img src="../assets/imagenes-compartidas/73b38b0de664aa8378e3.webp" alt="" aria-hidden="true"><span>Por<br>recetas</span><span class="mode-check"><svg><use href="#ico-check"/></svg></span></button>
+                <button type="button" class="mode" data-mode="ayuno" aria-pressed="false"><img src="../assets/imagenes-compartidas/fce0028f7667bd70f877.webp" alt="" aria-hidden="true"><span>Ayuno<br>intermitente</span><span class="mode-check"><svg><use href="#ico-check"/></svg></span></button>
+                <button type="button" class="mode" data-mode="keto" aria-pressed="false"><img src="../assets/imagenes-compartidas/1311dd8ba1d39152caa2.webp" alt="" aria-hidden="true"><span>Keto<small>(baja en hidratos)</small></span><span class="mode-check"><svg><use href="#ico-check"/></svg></span></button>
+                <button type="button" class="mode selected" data-mode="alimentos" aria-pressed="true"><img src="../assets/imagenes-compartidas/6b9fe0ca6bcc56e19523.webp" alt="" aria-hidden="true"><span>Por<br>alimentos</span><span class="mode-check"><svg><use href="#ico-check"/></svg></span></button>
+              </div>
+            </div>
+          </section>
+          <section class="panel activity-panel" aria-labelledby="actividad-title">
+            <div class="panel-title"><svg class="title-icon"><use href="#ico-activity"/></svg><h2 id="actividad-title">Nivel de actividad física</h2></div>
+            <div class="activity-body"><p class="helper">Selecciona tu nivel de actividad habitual:</p>
+              <div class="activity-picker"><img src="../assets/imagenes-compartidas/9d908c964b413d831719.webp" alt="Zapatilla deportiva verde" aria-hidden="true"><label class="sr-only" for="actividad">Nivel de actividad física</label><select id="actividad" name="actividad" required>
+                <option value="" disabled>Selecciona tu actividad</option>
+                <option value="sedentaria">Sedentaria · Actividad mínima</option>
+                <option value="ligera">Ligera · 1–2 días por semana</option>
+                <option value="moderada" selected>Moderada · Entreno 3–5 días por semana</option>
+                <option value="alta">Alta · 6–7 días por semana</option>
+                <option value="muy-alta">Muy alta · Actividad intensa</option>
+              </select></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel preferences-panel" aria-labelledby="restricciones-title">
+          <div class="panel-title"><svg class="title-icon"><use href="#ico-leaf"/></svg><h2 id="restricciones-title">Alimentos que no deseas consumir</h2></div>
+          <div class="preferences-body"><div class="preferences-visual"><p>Marca los grupos que quieres excluir.</p><img src="../assets/imagenes-compartidas/08080dc0d3240b50c297.webp" alt="Ensalada de verduras con utensilios" aria-hidden="true"></div>
+            <div class="check-grid"><label><input type="checkbox" name="restriccion" value="sin-pescado"><span>Sin pescado/marisco</span></label><label><input type="checkbox" name="restriccion" value="sin-huevo"><span>Sin huevo</span></label><label><input type="checkbox" name="restriccion" value="sin-legumbres"><span>Sin legumbres/soja</span></label><label><input type="checkbox" name="restriccion" value="sin-carne"><span>Sin carne</span></label><label><input type="checkbox" name="restriccion" value="sin-lacteos"><span>Sin lácteos</span></label><label><input type="checkbox" name="restriccion" value="sin-frutos-secos"><span>Sin frutos secos</span></label></div>
+          </div>
+          <p style="margin:0 20px 10px;font-size:13px;color:#42564b">Se excluirán los ingredientes identificados de los grupos marcados. Si no hay menú compatible, se avisará. No es un filtro certificado de alergias ni trazas.</p>
+        </section>
+
+        <div class="form-actions"><button type="submit" class="cta primary"><svg><use href="#ico-arrow"/></svg><span>Continuar al objetivo</span></button><button type="button" class="cta secondary" id="restablecer"><svg><use href="#ico-reset"/></svg><span>Restablecer</span></button></div>
+      </form>
+      <p class="test-note">Prototipo HTML del panel 1 · Los siguientes paneles se integrarán después de su revisión.</p>
+    </div>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="dialogo" class="custom-dialog" aria-labelledby="dialogo-titulo"><div class="dialog-header"><svg><use href="#ico-info"/></svg><h2 id="dialogo-titulo">Información</h2></div><div class="dialog-body"><p id="dialogo-texto"></p><div id="dialogo-resumen" class="dialog-summary" hidden></div></div><div class="dialog-actions"><button type="button" id="dialogo-cancelar" class="dialog-cancel">Cancelar</button><button type="button" id="dialogo-confirmar" class="dialog-confirm">Entendido</button></div></dialog>
+<script>
+/* Dieta Fácil 3.0 · Prototipo del panel 1. No genera dietas ni sobrescribe archivos del programa anterior. */
+(()=>{'use strict';
+const KEY='dieta-facil-3.0-prototipo-perfil-v1';
+const form=document.querySelector('#perfil-form');
+const modes=[...document.querySelectorAll('.mode')];
+const dialog=document.querySelector('#dialogo');
+const dialogText=document.querySelector('#dialogo-texto');
+const dialogSummary=document.querySelector('#dialogo-resumen');
+const cancel=document.querySelector('#dialogo-cancelar');
+const confirm=document.querySelector('#dialogo-confirmar');
+const toast=document.querySelector('#toast');
+let mode='alimentos',afterConfirm=null,to=null;
+const names={recetas:'Por recetas',ayuno:'Ayuno intermitente',keto:'Keto',alimentos:'Por alimentos'};
+function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(to);to=setTimeout(()=>toast.classList.remove('show'),3500)}
+function showModal({title='Información',body='',summary='',ok='Entendido',dismiss=false,action=null}){
+ document.querySelector('#dialogo-titulo').textContent=title;dialogText.textContent=body;
+ dialogSummary.textContent=summary;dialogSummary.hidden=!summary;
+ cancel.hidden=!dismiss;confirm.textContent=ok;afterConfirm=action;
+ dialog.showModal();confirm.focus();
+}
+function close(){dialog.close();afterConfirm=null}
+cancel.addEventListener('click',close);
+confirm.addEventListener('click',()=>{const fn=afterConfirm;close();if(fn)fn()});
+dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+function setMode(value){mode=value;modes.forEach(b=>{const active=b.dataset.mode===value;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active))})}
+function read(){return {peso:document.querySelector('#peso').value,altura:document.querySelector('#altura').value,edad:document.querySelector('#edad').value,sexo:document.querySelector('#sexo').value,actividad:document.querySelector('#actividad').value,modalidad:mode,restricciones:[...document.querySelectorAll('input[name="restriccion"]:checked')].map(n=>n.value)}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(read()))}catch(err){/* Puede estar bloqueado en algunos navegadores; el prototipo sigue siendo utilizable. */}}
+function restore(data){try{if(data===undefined)data=JSON.parse(localStorage.getItem(KEY)||'null');if(!data)return;for(const k of ['peso','altura','edad','sexo','actividad']){if(Object.hasOwn(data,k))document.getElementById(k).value=data[k]}setMode(data.modalidad||'');const chosen=new Set(data.restricciones||[]);document.querySelectorAll('input[name="restriccion"]').forEach(cb=>cb.checked=chosen.has(cb.value))}catch(err){}}
+modes.forEach(btn=>btn.addEventListener('click',()=>{setMode(btn.dataset.mode);save()}));
+form.addEventListener('change',save);form.addEventListener('input',()=>{clearTimeout(form.saveTimer);form.saveTimer=setTimeout(save,200)});
+form.addEventListener('submit',e=>{
+ e.preventDefault();const d=read();const errors=[];
+ if(!(Number(d.peso)>=20&&Number(d.peso)<=400))errors.push('peso entre 20 y 400 kg');
+ if(!(Number(d.altura)>=100&&Number(d.altura)<=250))errors.push('altura entre 100 y 250 cm');
+ if(!(Number(d.edad)>=18&&Number(d.edad)<=120))errors.push('edad entre 18 y 120 años');
+ if(!d.sexo)errors.push('sexo');if(!d.actividad)errors.push('actividad física');if(!d.modalidad)errors.push('modalidad');
+ if(errors.length){showModal({title:'Completa el perfil',body:'Revisa estos campos antes de continuar: '+errors.join(', ')+'.'});return}
+ save();showModal({title:'Perfil preparado',body:'Los datos de Inicio y perfil se han conservado en este prototipo del navegador. El próximo paso será conectar el panel «Objetivo diario» cuando esté diseñado y aprobado.',summary:`Peso: ${d.peso} kg  ·  Altura: ${d.altura} cm  ·  Edad: ${d.edad} años\nModalidad: ${names[d.modalidad]}  ·  Actividad: ${document.querySelector('#actividad').selectedOptions[0].text}`,ok:'Perfecto'});
+});
+document.querySelector('#restablecer').addEventListener('click',()=>showModal({title:'Restablecer perfil',body:'¿Quieres vaciar todos los datos personales, la modalidad, la actividad y las restricciones? Esta acción también borra los datos guardados por este prototipo en el navegador.',ok:'Sí, restablecer',dismiss:true,action:()=>{form.reset();for(const id of ['peso','altura','edad','sexo','actividad'])document.getElementById(id).value='';setMode('');document.querySelectorAll('input[name="restriccion"]').forEach(n=>n.checked=false);try{localStorage.removeItem(KEY)}catch(e){}notify('Perfil restablecido; los campos están vacíos.')}}));
+document.querySelectorAll('[data-dest]').forEach(btn=>btn.addEventListener('click',()=>{
+ const dest=btn.dataset.dest;
+ if(dest==='inicio'){document.querySelector('#principal').scrollTo({top:0,behavior:'smooth'});return}
+ if(dest==='guardar'||dest==='imprimir'){showModal({title:dest==='guardar'?'Guardar menú':'Imprimir menú',body:'Todavía no hay un menú generado en este prototipo. Primero deberás completar el asistente y generar tu semana. Esta función se integrará en las próximas pantallas.'});return}
+ const titles={objetivo:'Objetivo diario',configuracion:'Configuración',semana:'Mi semana',compra:'Lista de la compra',guardados:'Mis menús guardados'};
+ showModal({title:titles[dest],body:'Esta pantalla forma parte del siguiente trabajo de Dieta Fácil 3.0. Por ahora estamos validando «Inicio y perfil»; los otros paneles se irán incorporando utilizando las fotografías aprobadas. Los datos de este panel permanecerán guardados en el prototipo.'});
+}));
+window.DF3_PROFILE={apply:restore};
+restore();
+})();
+
+</script>
+<script>window.DF3_PAGE="inicio";</script><script src="../puente.js"></script></body>
+</html>

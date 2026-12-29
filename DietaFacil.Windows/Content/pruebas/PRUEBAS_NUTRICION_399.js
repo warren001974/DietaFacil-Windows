@@ -1,0 +1,13 @@
+/* Verifica unidades y conservación de cálculos, sobre todas las recetas exportadas. */
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert/strict');
+const root=path.resolve(__dirname,'..');
+function load(motor){const ctx={window:{},console,structuredClone};vm.createContext(ctx);for(const n of ['motor_29_catalogos.js','catalogo_maestro_38.js',motor,'integridad.js']){let s=fs.readFileSync(path.resolve(root,n),'utf8');if(n===motor)s=s.replace('window.DF3_MOTOR29=Object.freeze({','window.testOutput399=outputMaster;window.DF3_MOTOR29=Object.freeze({');vm.runInContext(s,ctx,{filename:n});}return ctx.window;}
+const w=load('motor_29.js'),old=process.argv[2]?load(process.argv[2]):null;let count=0,volumes=0,states=0;
+const recipes=[...w.DF38_MASTER.recipes,...w.DF38_MASTER.variants];
+for(const r of recipes){const input={r,q:r.items.map(i=>i.q),slot:'comida'},meal=w.testOutput399(input);if(old){const before=old.testOutput399(input);assert.equal(JSON.stringify(meal.macros),JSON.stringify(before.macros));assert.equal(JSON.stringify(meal.cantidades),JSON.stringify(before.cantidades));assert.equal(JSON.stringify(meal.ingredientes.map(({id,gramos})=>({id,gramos}))),JSON.stringify(before.ingredientes.map(({id,gramos})=>({id,gramos}))));}
+const p={dias:[{tomas:[meal]}]},snapshot=JSON.stringify(p),rows=w.DF3_INTEGRIDAD.shopping(p,w.DF3_MOTOR29_CATALOGOS);assert.equal(JSON.stringify(p),snapshot);
+for(let n=0;n<r.items.length;n++){const i=r.items[n],a=meal.ingredientes[n];assert.equal(a.gramos,i.q);if(a.volumenEstimado){assert.equal(i.originalUnit,'ml');assert.equal(i.unit,'g');assert.equal(i.q,i.originalQty);assert.equal(a.unidad,'ml');assert.ok(rows.some(x=>x.foodId===i.id&&x.unit==='ml'&&x.purchaseNote.includes('Volumen aproximado')));volumes++;}else assert.equal(a.unidad,i.unit);if(a.estadoPeso){assert.ok(rows.some(x=>x.foodId===i.id));states++;}}count++;}
+assert.equal(count,218);assert.ok(volumes>=11);
+const r=w.DF38_MASTER.recipes.find(r=>r.id==='TR-021'),meal=w.testOutput399({r,q:r.items.map(i=>i.q),slot:'comida'});assert.ok(w.DF3_INTEGRIDAD.shopping({dias:[{tomas:[meal]}]},w.DF3_MOTOR29_CATALOGOS).some(x=>/Lentejas \(en seco\)/i.test(x.name)));
+const soy=w.DF38_MASTER.recipes.find(r=>r.id==='AMP-001'),s=w.testOutput399({r:soy,q:soy.items.map(i=>i.q),slot:'desayuno'});assert.ok(w.DF3_INTEGRIDAD.shopping({dias:[{tomas:[s]}]},w.DF3_MOTOR29_CATALOGOS).some(x=>x.foodKey==='soy_milk'&&x.unit==='ml'&&x.purchaseQuantity>=200));
+console.log(JSON.stringify({recetas:count,liquidosAproximados:volumes,estadosPeso:states,comparacionCon398:!!old,resultado:'OK'},null,2));

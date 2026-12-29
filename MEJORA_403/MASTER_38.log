@@ -1,0 +1,47 @@
+colecciones [ 'economicas_sencillas', 'tradicionales' ]
+  kcal: 1483.1, 1500.4, 1466.5, 1528.7, 1454.9
+OK rapidas 1500 kcal 3 tomas
+  kcal: 1488.9, 1498.8, 1516.4, 1476.9, 1476.4
+OK rapidas 1500 kcal 4 tomas
+  kcal: 1511.4, 1530, 1541.5, 1542.7, 1540.2
+OK rapidas 1500 kcal 5 tomas
+  kcal: 1788.3, 1777.5, 1799.8, 1788.5, 1788.2
+OK rapidas 1800 kcal 3 tomas
+  kcal: 1778.5, 1799.7, 1797.3, 1754.6, 1825.2
+OK rapidas 1800 kcal 4 tomas
+  kcal: 1781.8, 1805.7, 1817.5, 1821.3, 1835.5
+OK rapidas 1800 kcal 5 tomas
+  kcal: 2229.3, 2178.9, 2230.2, 2187.3, 2225.2
+OK rapidas 2225 kcal 3 tomas
+  kcal: 2243.5, 2212, 2212.3, 2209.9, 2223.5
+OK rapidas 2225 kcal 4 tomas
+  kcal: 2181.8, 2234.8, 2237.8, 2207.7, 2224.2
+OK rapidas 2225 kcal 5 tomas
+  kcal: 2725.7, 2767.1, 2711.3, 2726.8, 2759.2
+OK rapidas 2800 kcal 3 tomas
+  kcal: 2798.3, 2800.2, 2797.2, 2801.3, 2748.7
+OK rapidas 2800 kcal 4 tomas
+  kcal: 2787.3, 2784.5, 2744.3, 2803.8, 2798.6
+OK rapidas 2800 kcal 5 tomas
+  kcal: 1483.9, 1500.6, 1501.6, 1501.6, 1500.2
+OK tradicionales 1500 kcal 3 tomas
+  kcal: 1484.6, 1497.1, 1483.8, 1502.9, 1505.5
+OK tradicionales 1500 kcal 4 tomas
+  kcal: 1548.7, 1537.4, 1556.1, 1524.8, 1537.6
+OK tradicionales 1500 kcal 5 tomas
+  kcal: 1785.5, 1793.8, 1800.8, 1792, 1801
+OK tradicionales 1800 kcal 3 tomas
+  kcal: 1777.6, 1800.5, 1788.4, 1802.4, 1801.3
+OK tradicionales 1800 kcal 4 tomas
+  kcal: 1785.9, 1795.5, 1798.2, 1803.4, 1821.4
+OK tradicionales 1800 kcal 5 tomas
+  kcal: 2222.8, 2209.3, 2215.9, 2219.1, 2225.7
+OK tradicionales 2225 kcal 3 tomas
+  kcal: 2224.8, 2217.5, 2224.6, 2217.9, 2221.5
+OK tradicionales 2225 kcal 4 tomas
+  kcal: 2216.8, 2235.7, 2210.2, 2212.2, 2232.7
+OK tradicionales 2225 kcal 5 tomas
+  kcal: 2798.8, 2785.6, 2798.6, 2811.5, 2804
+OK tradicionales 2800 kcal 3 tomas
+  kcal: 2804.6, 2791, 2799.8, 2793.7, 2796.1
+OK tradicionales 2800 kcal 4 tomas

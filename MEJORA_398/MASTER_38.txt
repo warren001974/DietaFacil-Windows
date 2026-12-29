@@ -1,0 +1,61 @@
+colecciones [ 'economicas_sencillas', 'tradicionales' ]
+  kcal: 1478, 1493.7, 1500, 1496.1, 1498.4
+OK rapidas 1500 kcal 3 tomas
+  kcal: 1453.1, 1500.4, 1522, 1513, 1482.7
+OK rapidas 1500 kcal 4 tomas
+  kcal: 1519.2, 1552.4, 1524.5, 1563.2, 1545.2
+OK rapidas 1500 kcal 5 tomas
+  kcal: 1754.7, 1798.6, 1779.4, 1778.1, 1797.5
+OK rapidas 1800 kcal 3 tomas
+  kcal: 1769.1, 1766.2, 1807.2, 1815.6, 1805.3
+OK rapidas 1800 kcal 4 tomas
+  kcal: 1777.3, 1804.8, 1819.9, 1801.8, 1810.4
+OK rapidas 1800 kcal 5 tomas
+  kcal: 2188.3, 2177, 2223.9, 2227.1, 2226.8
+OK rapidas 2225 kcal 3 tomas
+  kcal: 2222.1, 2167.9, 2224.4, 2211.4, 2206.4
+OK rapidas 2225 kcal 4 tomas
+  kcal: 2238.5, 2211.2, 2217.9, 2242.6, 2189.1
+OK rapidas 2225 kcal 5 tomas
+  kcal: 2775, 2767.1, 2677, 2784.5, 2787.6
+OK rapidas 2800 kcal 3 tomas
+  kcal: 2748.8, 2797, 2798.8, 2801.3, 2794
+OK rapidas 2800 kcal 4 tomas
+  kcal: 2787.3, 2784.6, 2751.9, 2792.3, 2779.9
+OK rapidas 2800 kcal 5 tomas
+  kcal: 1500.1, 1498.7, 1501.1, 1498.9, 1499.9
+OK tradicionales 1500 kcal 3 tomas
+  kcal: 1501, 1500.2, 1484.2, 1485.1, 1489.2
+OK tradicionales 1500 kcal 4 tomas
+  kcal: 1535.7, 1533.3, 1550.8, 1529.5, 1487.7
+OK tradicionales 1500 kcal 5 tomas
+  kcal: 1787.2, 1800.5, 1774.3, 1797.4, 1805.4
+OK tradicionales 1800 kcal 3 tomas
+  kcal: 1761.9, 1799.4, 1780.7, 1806, 1786.2
+OK tradicionales 1800 kcal 4 tomas
+  kcal: 1794.8, 1798.8, 1801.1, 1825.7, 1810.5
+OK tradicionales 1800 kcal 5 tomas
+  kcal: 2226, 2209.3, 2212.8, 2225.4, 2225.2
+OK tradicionales 2225 kcal 3 tomas
+  kcal: 2212.8, 2221.9, 2214, 2226, 2225.7
+OK tradicionales 2225 kcal 4 tomas
+  kcal: 2230.1, 2192.9, 2225.8, 2224, 2226.4
+OK tradicionales 2225 kcal 5 tomas
+  kcal: 2810.1, 2795.9, 2804, 2792.2, 2777.8
+OK tradicionales 2800 kcal 3 tomas
+  kcal: 2799.7, 2788, 2793.7, 2799.8, 2797.8
+OK tradicionales 2800 kcal 4 tomas
+  kcal: 2797.2, 2797.8, 2785.7, 2791.8, 2800.7
+OK tradicionales 2800 kcal 5 tomas
+OK Ayuno por recetas
+OK Por alimentos
+OK Ayuno por alimentos
+OK Keto 1500 kcal
+OK 7 días, 5 tomas, 2225 kcal, rapidas
+OK 7 días, 5 tomas, 2225 kcal, tradicionales
+OK Sin pescado
+{
+  "pass": 31,
+  "fail": 0,
+  "errors": []
+}

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dieta Fácil 3.0 — Ventana 10 · Avisos y confirmaciones</title>
+<meta name="color-scheme" content="light">
+<style>
+:root {--verde:#004b35;--verde2:#006947;--oscuro:#002e22;--oro:#d4a12b;--oro-claro:#ffdf8b;--tinta:#0a3828;--marfil:#fff9ee;--sombra:0 17px 40px #172b2940}
+* {box-sizing:border-box}
+html,body {margin:0;min-height:100%;font-family:Segoe UI,Arial,sans-serif;color:var(--tinta)}
+body {background:#f6f4ee}
+button {font:inherit;cursor:pointer}
+button:focus-visible {outline:3px solid #e6af27;outline-offset:4px}
+svg {display:block}
+.app {display:flex;min-height:100dvh}
+.sidebar {position:sticky;top:0;align-self:flex-start;width:264px;height:100dvh;flex:0 0 264px;display:flex;flex-direction:column;color:white;background:linear-gradient(115deg,#004c36,#002b20 76%);box-shadow:4px 0 12px #163b2c30;z-index:2;overflow:hidden}
+.brand {height:108px;display:flex;align-items:center;padding:11px 12px;gap:7px;border-bottom-right-radius:28px;background:linear-gradient(120deg,#004735,#00261d)}
+.brand svg {width:58px;height:62px;flex:none;color:#f4d07b;filter:drop-shadow(0 2px 2px #001c18)}
+.brand-name {font:italic 700 27px/1.1 Georgia,serif;white-space:nowrap;color:white;letter-spacing:-1px}
+.brand-name em {font-style:normal;color:#eec35e}
+.brand-name:after {content:"";display:block;margin:11px auto 0;width:86px;height:3px;border-radius:50%;background:#e8f7e6;transform:rotate(-7deg)}
+.nav {flex:1;min-height:0;overflow:auto;padding:15px 11px 5px;scrollbar-width:thin;scrollbar-color:#bba059 transparent}
+.section-label {color:#e6c373;font-size:12px;font-weight:800;letter-spacing:.7px;margin:2px 8px 10px}
+.nav-item {width:100%;min-height:47px;display:flex;align-items:center;gap:12px;padding:6px 14px;color:#e8f8ed;font-size:16px;font-weight:700;border-radius:13px;margin:2px 0;line-height:1.2}
+.nav-item svg {height:24px;width:24px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active {color:#043e2b;background:linear-gradient(110deg,#ffdfa1,#edc463);box-shadow:0 4px 8px #00170d70}
+.line {margin:12px 8px 16px;height:1.5px;background:linear-gradient(90deg,transparent,#d6a84f 18% 85%,transparent)}
+.sidebar-photo {flex:none;height:clamp(105px,22vh,270px);background:linear-gradient(0deg,#00382a56,#00382a05),url("../assets/imagenes-compartidas/05dea5a22baea1f4b398.webp") center bottom/cover no-repeat}
+.main {flex:1;min-width:0;padding:0 23px 34px;background:radial-gradient(circle at 79% 3%,#fffdf8 1%,transparent 48%),repeating-linear-gradient(135deg,#fcfaf5 0 85px,#f1e8d733 86px,#fffdfb 89px,#fffaf4 175px)}
+.hero {position:relative;min-height:124px;padding:21px 29px 21px;display:flex;align-items:center;gap:20px;border-bottom:2px solid #d7ad62;background:linear-gradient(125deg,#fffaf0a8,#fffdfb75);overflow:hidden}
+.hero:after {content:"";position:absolute;right:-70px;top:-110px;width:410px;height:255px;border:22px solid #0b6045;border-radius:50%;transform:rotate(-23deg);opacity:.12}
+.hero-icon {width:72px;height:72px;flex:none;display:grid;place-items:center;color:#bd8721;background:linear-gradient(135deg,#fcf1d4,#fff);border:1px solid #ebc985;border-radius:22px;box-shadow:0 3px 8px #283a2d18}
+.hero-icon svg {width:41px;height:41px;stroke-width:2}
+.hero h1 {font:700 clamp(30px,3vw,46px)/1.05 Georgia,serif;margin:0;color:#07442e}
+.hero p {font-size:16px;margin:9px 0 0;color:#53695c}
+.version {margin-left:auto;z-index:1;padding:9px 18px;border:2px solid #cfa039;border-radius:25px;color:#08462f;background:#fffdf8;font-weight:800;white-space:nowrap;box-shadow:0 2px 8px #142d2032}
+.workspace {max-width:1280px;margin:0 auto;padding:18px 0}
+.select-heading {font-size:12px;letter-spacing:1px;color:#946f21;font-weight:900;margin:0 0 8px}
+.scenarios {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.scenario {padding:11px 9px;min-height:57px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(#fffdf9,#f9f1e3);border:1.6px solid #d6b05d;border-radius:14px;color:#144833;font-weight:780;font-size:13px;line-height:1.12;text-align:center;box-shadow:0 2px 4px #2d31291a}
+.scenario svg{width:21px;height:21px;flex:none}
+.scenario[aria-pressed="true"] {background:linear-gradient(130deg,#008755,#003f2e);color:#fff;border-color:#d5b355;box-shadow:inset 0 0 0 1px #efcd78,0 4px 9px #002e264c}
+.preview-label {display:flex;align-items:center;gap:11px;justify-content:space-between;margin:16px 0 7px;color:#7b816f;font-size:12px}
+.preview-label span:last-child {color:#b38b3d}
+.modal {width:min(890px,100%);margin:0 auto;border:2.6px solid #d7a635;border-radius:23px;background:linear-gradient(126deg,#fffefa,#faf6ec 60%,#fffdf8);box-shadow:0 15px 39px #0d312f39,inset 0 0 0 2px #fff2c1;overflow:hidden;position:relative;isolation:isolate}
+.modal:before {content:"";position:absolute;inset:0;z-index:-1;opacity:.5;pointer-events:none;background:repeating-linear-gradient(128deg,transparent 0 110px,#d1b98a38 112px,transparent 114px,transparent 250px)}
+.modal:after {content:"";pointer-events:none;position:absolute;bottom:0;left:0;right:0;height:25px;background:linear-gradient(145deg,#bd8823 6%,#ffdc83 18%,#00734d 50%,#00472e 100%);clip-path:polygon(0 5%,24% 100%,75% 100%,100% 5%,100% 100%,0 100%)}
+.modal-header {display:flex;align-items:center;gap:12px;color:white;background:linear-gradient(100deg,#006744,#003c2e 51%,#006241);border-bottom:3px solid #edcc79;padding:12px 20px;min-height:69px}
+.modal-header .brand-icon {width:29px;height:29px;color:#f8d77c;flex:none}
+.modal-header strong {font:700 24px/1 Georgia,serif;white-space:nowrap}
+.modal-header strong em {font-style:normal;color:#f5d171}
+.modal-header .separator {height:1.5px;background:#edca70;opacity:.85;flex:1}
+.dialog-type {font:700 25px/1.1 Georgia,serif;white-space:nowrap}
+.header-close {display:grid;place-items:center;width:36px;height:36px;border:2px solid #e0bc68;border-radius:9px;background:#003926;color:#ffe3ab;font-size:28px;line-height:1}
+.header-close:hover {background:#056c4a}
+.modal-main {padding:21px 29px 49px}
+.intro {display:grid;grid-template-columns:142px 1fr;align-items:center;gap:22px;margin-bottom:18px}
+.intro-illustration {height:128px;display:grid;place-items:center;border-right:2px solid #d6ad53}
+.illustration-icon {width:108px;height:108px;padding:17px;border-radius:50%;color:#b28a2b;background:radial-gradient(circle,#fffbea,#f5e5bc);box-shadow:inset 0 0 0 2px #eed38d,0 4px 14px #332c211e}
+.illustration-icon svg {width:100%;height:100%;stroke-width:1.8}
+.intro h2 {font:700 clamp(28px,3.5vw,41px)/1.05 Georgia,serif;color:#073f2b;margin:0 0 9px}
+.intro p {font-size:16px;line-height:1.45;margin:0;color:#52675a}
+.panel-info {border:1.7px solid #e0be77;border-radius:16px;padding:16px 19px;background:linear-gradient(125deg,#fffdf7,#f7f1e4);box-shadow:0 3px 8px #142c251a}
+.notice {font-weight:750;font-size:18px;line-height:1.35;margin:0 0 12px;color:#173c2e}
+.note {font-size:14px;line-height:1.46;color:#58675a;margin:9px 0 0}
+.columns {display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.info-column {padding:12px 15px;border-radius:11px;background:#fffaf1;border:1px solid #e2cba3}
+.info-column h3 {font-size:14px;letter-spacing:.2px;margin:0 0 9px;color:#5c674b}
+.info-column p {display:flex;gap:7px;align-items:start;font-size:13.5px;line-height:1.35;margin:5px 0}
+.info-column svg {width:16px;height:16px;flex:none;stroke-width:2.5}
+.info-column.lost svg {color:#c05e41}.info-column.safe svg {color:#007446}
+.mini-stats {display:flex;gap:12px;justify-content:center;margin:16px 0 0;font-size:12px;color:#748073}
+.stat {border:1px solid #e2cfad;background:#fffefa;padding:7px 14px;border-radius:30px}
+.stat b {color:#003f2c}
+.buttons {display:flex;justify-content:center;gap:14px;margin:20px 0 0;flex-wrap:wrap}
+.action {display:flex;align-items:center;justify-content:center;gap:9px;min-height:55px;min-width:215px;padding:10px 18px;border:2px solid #ce9b2e;border-radius:34px;font:700 20px/1.1 Georgia,serif;box-shadow:inset 0 2px #fff7da,0 5px 8px #272b1d2c}
+.action svg {height:24px;width:24px}
+.action.secondary {background:linear-gradient(#fffefa,#f4e4bc);color:#133d2a}
+.action.primary {background:linear-gradient(#0a9860,#00472f);color:white}
+.action.danger {background:linear-gradient(#bc493b,#8f291f);color:white;border-color:#ac6c36}
+.action:hover {filter:brightness(1.06)}.action:active {transform:translateY(1px)}
+.footer-hint {display:flex;align-items:center;gap:10px;max-width:890px;margin:10px auto 0;padding:10px 14px;color:#526c5d;font-size:12px;background:#f5f1e6;border:1px solid #e3d3b6;border-radius:12px}
+.footer-hint svg{height:21px;width:21px;color:#ad8528;flex:none}
+.toast {margin:15px auto 0;width:min(890px,100%);padding:14px 17px;border-radius:15px;border:2px solid #cfb15b;background:linear-gradient(#eef8e9,#fffdf5);color:#0b5536;display:none;align-items:center;gap:11px;box-shadow:0 4px 8px #182d2824;font-size:15px;font-weight:600}
+.toast.show {display:flex}.toast svg{width:26px;height:26px;flex:none}
+.status-title {margin:0;font:700 clamp(26px,3vw,36px)/1.1 Georgia,serif;color:#006444}
+.status-card {text-align:center;padding:30px 20px 10px}
+.status-card .bigicon {display:grid;place-items:center;width:76px;height:76px;margin:0 auto 13px;border-radius:50%;background:linear-gradient(#e6f5dc,#cce8c5);color:#00714b;border:2px solid #d1b45e}
+.status-card .bigicon svg {width:43px;height:43px}
+.status-card p {font-size:16px;line-height:1.5;color:#5b6b61;margin:13px auto 0;max-width:570px}
+.status-card .action {margin:auto}
+.visually-hidden{position:absolute!important;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:1240px){.sidebar{width:234px;flex-basis:234px}.brand-name{font-size:22px}.brand svg{width:48px}.main{padding:0 14px 22px}.hero{min-height:108px}.hero h1{font-size:32px}.scenario{font-size:12px}.modal-main{padding:16px 22px 38px}.intro{margin-bottom:13px}.intro-illustration{height:112px}.illustration-icon{height:94px;width:94px}.panel-info{padding:12px 14px}}
+@media(max-height:850px){.brand{height:82px;padding:6px}.brand-name{font-size:22px}.brand svg{width:43px;height:50px}.nav{padding-top:6px}.nav-item{min-height:39px;font-size:14px;margin:0}.nav-item svg{width:21px;height:21px}.section-label{font-size:11px;margin-bottom:5px}.line{margin:7px 8px 10px}.sidebar-photo{height:85px}.hero{min-height:93px;padding:13px 20px}.hero-icon{width:57px;height:57px}.hero-icon svg{width:33px}.hero h1{font-size:31px}.hero p{margin-top:4px;font-size:13px}.workspace{padding-top:10px}.scenario{min-height:46px;padding:7px}.preview-label{margin:9px 0 5px}.modal-header{min-height:56px;padding:9px 16px}.modal-header strong{font-size:20px}.dialog-type{font-size:21px}.modal-main{padding:12px 22px 35px}.intro{grid-template-columns:110px 1fr;gap:15px;margin-bottom:8px}.intro-illustration{height:92px}.illustration-icon{height:79px;width:79px;padding:13px}.intro h2{font-size:30px;margin-bottom:6px}.intro p{font-size:13px}.notice{font-size:15px;margin-bottom:6px}.info-column{padding:8px 11px}.info-column h3{margin-bottom:5px}.info-column p{font-size:12px;margin:4px 0}.note{margin-top:5px;font-size:12px}.mini-stats{margin-top:10px}.buttons{margin-top:12px}.action{min-height:47px;font-size:17px}.footer-hint{margin-top:7px}}
+@media(max-width:920px){.sidebar{width:202px;flex-basis:202px}.brand-name{font-size:18px}.brand svg{width:38px}.nav-item{font-size:13px;padding:6px 9px}.version{display:none}.scenarios{grid-template-columns:repeat(2,minmax(0,1fr))}.dialog-type{font-size:18px}.modal-header strong{font-size:17px}}
+@media(max-width:680px){.app{display:block}.sidebar{position:relative;width:100%;height:auto;min-height:0}.brand{height:70px}.nav{display:grid;grid-template-columns:repeat(2,1fr);overflow:visible}.section-label,.line{grid-column:1/-1}.sidebar-photo{display:none}.main{padding:0 10px 18px}.hero{padding:12px}.hero-icon{width:42px;height:42px}.hero-icon svg{width:27px;height:27px}.hero h1{font-size:24px}.hero p{font-size:12px}.scenario{font-size:11px}.modal-header{gap:6px;padding:9px}.modal-header strong{font-size:15px}.modal-header .separator{display:none}.dialog-type{font-size:16px;flex:1;text-align:center}.header-close{width:31px;height:31px;font-size:22px}.modal-main{padding:13px 12px 32px}.intro{grid-template-columns:70px 1fr;gap:9px}.intro-illustration{height:80px}.illustration-icon{height:65px;width:65px;padding:10px}.intro h2{font-size:25px}.intro p{font-size:12px}.columns{grid-template-columns:1fr}.panel-info{padding:10px}.mini-stats{flex-wrap:wrap}.buttons{gap:8px}.action{min-width:0;flex:1;font-size:15px;padding:10px}.footer-hint{font-size:11px}}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="apple" viewBox="0 0 64 64"><path d="M30 18c-14-12-25-1-23 17s14 25 23 20c9 5 24-9 26-24 2-15-12-23-26-13Z" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M30 19c2-12 13-14 22-13-3 10-9 14-22 13Z" fill="currentColor"/><path d="M30 19c-6-8-13-10-19-8 3 9 10 11 19 8Z" fill="currentColor"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3Z"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/><path d="m13 11 7-8"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="m10 2 4 0 .8 2.3 2 1.1 2.5-.4 2 3.5-1.7 1.8v2.4l1.7 1.8-2 3.5-2.5-.4-2 1.1L14 22h-4l-.8-2.3-2-1.1-2.5.4-2-3.5 1.7-1.8v-2.4L2.7 9.5l2-3.5 2.5.4 2-1.1Z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></symbol>
+<symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 13h12l2-9H6"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v13H3Z"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M4 3h14l3 3v15H3V3Z"/><path d="M7 3v7h10V3M7 21v-8h11v8"/></symbol>
+<symbol id="printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3v-9h18v9h-3M6 15h12v7H6Z"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><path d="m12 2 10 19H2Z"/><path d="M12 8v6M12 18v.3"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 5"/><path d="M20 4v7h-7"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="xmark" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 10v7M12 6v.5"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6Z"/><path d="M15 2v5h4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m5 12 6 6L20 6"/></symbol>
+</svg>
+<div class="app">
+<aside class="sidebar" aria-label="Barra lateral de referencia">
+<div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#apple"/></svg><div class="brand-name">Dieta Fácil <em>3.0</em></div></div>
+<nav class="nav" aria-label="Navegación del programa (vista ilustrativa)">
+<div class="section-label">NAVEGACIÓN PRINCIPAL</div>
+<div class="nav-item"><svg><use href="#home"/></svg>Inicio y perfil</div>
+<div class="nav-item"><svg><use href="#target"/></svg>Objetivo diario</div>
+<div class="nav-item active"><svg><use href="#gear"/></svg>Configuración</div>
+<div class="nav-item"><svg><use href="#calendar"/></svg>Mi semana</div>
+<div class="nav-item"><svg><use href="#cart"/></svg>Lista de la compra</div>
+<div class="line"></div>
+<div class="section-label">GESTIÓN DE MENÚS</div>
+<div class="nav-item"><svg><use href="#folder"/></svg>Mis menús guardados</div>
+<div class="line"></div>
+<div class="section-label">HERRAMIENTAS</div>
+<div class="nav-item"><svg><use href="#save"/></svg>Guardar menú</div>
+<div class="nav-item"><svg><use href="#printer"/></svg>Imprimir menú</div>
+</nav>
+<div class="sidebar-photo" aria-hidden="true"></div>
+</aside>
+<main class="main">
+<header class="hero"><div class="hero-icon"><svg fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><use href="#warn"/></svg></div><div><h1>Avisos y confirmaciones</h1><p>Mensajes claros para proteger tus datos y evitar operaciones accidentales.</p></div><div class="version">Versión 3.0</div></header>
+<div class="workspace">
+<p class="select-heading">SELECCIONA EL AVISO PARA PROBARLO</p>
+<div class="scenarios" role="group" aria-label="Ejemplos de avisos">
+<button type="button" class="scenario" data-scenario="reset" aria-pressed="true"><svg fill="none" stroke="currentColor" stroke-width="2"><use href="#refresh"/></svg>Restablecer datos</button>
+<button type="button" class="scenario" data-scenario="saveempty" aria-pressed="false"><svg fill="none" stroke="currentColor" stroke-width="2"><use href="#save"/></svg>Guardar sin menú</button>
+<button type="button" class="scenario" data-scenario="printempty" aria-pressed="false"><svg fill="none" stroke="currentColor" stroke-width="2"><use href="#printer"/></svg>Imprimir sin menú</button>
+<button type="button" class="scenario" data-scenario="dirty" aria-pressed="false"><svg fill="none" stroke="currentColor" stroke-width="2"><use href="#warn"/></svg>Cambios sin guardar</button>
+</div>
+<div class="preview-label"><span>VISTA PREVIA DE LA VENTANA EMERGENTE</span><span>Modo demostración · Datos ficticios</span></div>
+<section class="modal" role="dialog" aria-modal="false" aria-label="Ventana de aviso de prueba" id="dialog">
+<header class="modal-header"><svg class="brand-icon"><use href="#apple"/></svg><strong>Dieta Fácil <em>3.0</em></strong><div class="separator"></div><span class="dialog-type" id="dialogType">Restablecer datos</span><button type="button" id="close" class="header-close" aria-label="Cancelar el aviso">×</button></header>
+<div class="modal-main" id="modalMain" aria-live="polite"></div>
+</section>
+<div class="toast" role="status" aria-live="polite" id="toast"><svg fill="none" stroke="currentColor" stroke-width="2.4"><use href="#check"/></svg><span id="toastText"></span></div>
+<div class="footer-hint"><svg fill="none" stroke="currentColor" stroke-width="2"><use href="#info"/></svg>Estos avisos son prototipos. No modifican tu perfil real ni tus menús guardados. En la aplicación definitiva aparecerán únicamente cuando correspondan.</div>
+</div>
+</main></div>
+<script>
+(()=>{
+'use strict';
+const names={reset:'Restablecer datos',saveempty:'Guardar sin menú',printempty:'Imprimir sin menú',dirty:'Cambios sin guardar'};
+const icons={reset:'refresh',saveempty:'save',printempty:'printer',dirty:'warn'};
+let current='reset';
+const state={weight:83,height:180,age:52,hasPlan:true,savedMenus:2,dirty:true};
+const el=(x)=>document.getElementById(x);
+const svg=(icon)=>`<svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#${icon}"/></svg>`;
+function notify(message){el('toastText').textContent=message;el('toast').classList.add('show')}
+function hideToast(){el('toast').classList.remove('show')}
+function render(){
+ document.querySelectorAll('[data-scenario]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scenario===current)));
+ el('dialogType').textContent=names[current];hideToast();
+ const intro=(icon,title,description)=>`<div class="intro"><div class="intro-illustration"><div class="illustration-icon">${svg(icon)}</div></div><div><h2>${title}</h2><p>${description}</p></div></div>`;
+ const btn=(action,label,style,icon)=>`<button type="button" class="action ${style}" data-action="${action}">${svg(icon)}${label}</button>`;
+ let html='';
+ if(current==='reset'){
+ html+=intro('refresh','¿Restablecer todos los datos?','Esta acción dejará a cero los datos del perfil y la configuración utilizada para preparar una dieta nueva.');
+ html+=`<div class="panel-info"><p class="notice">Antes de continuar, comprueba qué se restablecerá.</p><div class="columns"><div class="info-column lost"><h3>SE RESTABLECERÁN</h3><p>${svg('xmark')}Peso, altura, edad y sexo</p><p>${svg('xmark')}Objetivo y configuración nutricional</p><p>${svg('xmark')}Menú actualmente en edición</p></div><div class="info-column safe"><h3>SE CONSERVARÁN</h3><p>${svg('check')}Los menús que hayas guardado</p><p>${svg('check')}Sus nombres, datos y recetas</p><p>${svg('check')}Las copias de seguridad existentes</p></div></div><p class="note">El restablecimiento no borra la biblioteca de menús guardados.</p></div>`;
+ html+=`<div class="mini-stats"><span class="stat">Peso de prueba: <b>${state.weight} kg</b></span><span class="stat">Menús guardados: <b>${state.savedMenus}</b></span></div>`;
+ html+=`<div class="buttons">${btn('cancel','Cancelar','secondary','xmark')}${btn('confirmReset','Restablecer datos','danger','refresh')}</div>`;
+ } else if(current==='saveempty' || current==='printempty'){
+ const save=current==='saveempty';
+ html+=intro(save?'save':'printer','Todavía no hay un menú generado',save?'Para guardar una dieta, primero debes generar tu semana de alimentación.':'Para imprimir una dieta, primero debes generar tu semana de alimentación.');
+ html+=`<div class="panel-info"><p class="notice">No hay ninguna dieta disponible para ${save?'guardar':'imprimir'}.</p><p class="note">Completa Inicio y perfil, Objetivo diario y Configuración. Después genera «Mi semana». Cuando exista un menú, podrás ${save?'guardarlo con el nombre que quieras':'imprimirlo o guardarlo como PDF'}.</p></div>`;
+ html+=`<div class="buttons">${btn('ack','Entendido','primary','check')}</div>`;
+ } else {
+ html+=intro('warn','Tienes cambios sin guardar','Si abandonas la pantalla ahora, se perderán las modificaciones que aún no hayas guardado.');
+ html+=`<div class="panel-info"><p class="notice">¿Qué quieres hacer con los cambios pendientes?</p><div class="columns"><div class="info-column safe"><h3>SEGUIR EDITANDO</h3><p>${svg('check')}Conserva las modificaciones actuales</p><p>${svg('check')}Permanece en la misma pantalla</p></div><div class="info-column lost"><h3>DESCARTAR CAMBIOS</h3><p>${svg('xmark')}No guardará los cambios recientes</p><p>${svg('xmark')}Volverá al estado anterior</p></div></div><p class="note">Los menús que ya estaban guardados permanecerán intactos.</p></div>`;
+ html+=`<div class="buttons">${btn('keep','Seguir editando','secondary','check')}${btn('discard','Salir sin guardar','danger','xmark')}</div>`;
+ }
+ el('modalMain').innerHTML=html;
+}
+function result(title,description,icon='check'){
+ const buttons=`<div class="buttons"><button type="button" class="action primary" data-action="retry">${svg('refresh')}Volver a probar</button></div>`;
+ el('modalMain').innerHTML=`<div class="status-card"><div class="bigicon">${svg(icon)}</div><h2 class="status-title">${title}</h2><p>${description}</p>${buttons}</div>`;
+}
+function action(key){
+ if(key==='retry'){if(current==='reset' && state.weight===0){state.weight=83;state.height=180;state.age=52;state.hasPlan=true;}render();return}
+ if(key==='cancel'){result('Operación cancelada','No se ha restablecido ningún dato. Puedes seguir utilizando el perfil y menú actuales.');return}
+ if(key==='confirmReset'){state.weight=0;state.height=0;state.age=0;state.hasPlan=false;state.dirty=false;result('Datos restablecidos','El perfil y el plan de demostración se han puesto a cero. Los '+state.savedMenus+' menús guardados siguen disponibles.');return}
+ if(key==='ack'){result('Aviso cerrado','No se ha creado ningún PDF ni se ha guardado ningún menú.');return}
+ if(key==='keep'){result('Continuar editando','Las modificaciones de demostración se conservan y no se ha cambiado de pantalla.');return}
+ if(key==='discard'){state.dirty=false;result('Cambios descartados','Se han descartado las modificaciones no guardadas del ejemplo. Los menús guardados no se han modificado.');return}
+}
+document.querySelector('.scenarios').addEventListener('click',e=>{const b=e.target.closest('[data-scenario]');if(!b)return;current=b.dataset.scenario;render()});
+el('modalMain').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b)action(b.dataset.action)});
+el('close').addEventListener('click',()=>result('Ventana cerrada','Se ha cerrado el aviso sin confirmar ninguna acción.'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();result('Ventana cerrada','Se ha cerrado el aviso sin confirmar ninguna acción.')}});
+render();
+})();
+</script>
+<script>window.DF3_MODAL="avisos";</script><script src="../puente.js"></script></body>
+</html>

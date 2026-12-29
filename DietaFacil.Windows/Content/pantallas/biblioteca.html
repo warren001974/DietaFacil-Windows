@@ -1,0 +1,253 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Dieta Fácil 4.0.3 · Mis menús guardados</title><style>
+:root{--forest:#003c2d;--deep:#002e25;--green:#00633e;--gold:#c99021;--goldsoft:#f4d37b;--paper:#fffaf3;--ink:#073a28;--shadow:0 7px 15px #4c3b2233;--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:var(--sans);color:#14291d;background:#f7f2e8}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #dca22d;outline-offset:3px}
+.sprite{position:absolute!important;width:0;height:0;overflow:hidden}svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}
+.app{display:grid;grid-template-columns:296px minmax(0,1fr);height:100dvh;min-height:530px;overflow:hidden}
+.sidebar{position:relative;z-index:3;background:linear-gradient(135deg,#003c2d,#002c23 65%,#003c2d);display:flex;flex-direction:column;color:#fff;min-height:0;box-shadow:3px 0 10px #001b1852}
+.brand{height:105px;flex:none;background:#002e24;overflow:hidden}.brand img{width:296px;height:105px;display:block;object-fit:contain;object-position:left center}
+.side-scroll{min-height:0;flex:1;overflow-y:auto;scrollbar-color:#a98942 transparent;scrollbar-width:thin}.nav{padding:12px 14px 0;display:flex;flex-direction:column;gap:1px}
+.nav h2{font:800 13px/1.2 var(--sans);color:#f4c56d;letter-spacing:.8px;margin:6px 10px 8px}
+.nav-link{width:100%;min-height:47px;border:0;background:transparent;border-radius:16px;color:#fff;display:flex;align-items:center;gap:17px;text-align:left;font-weight:730;font-size:17.3px;padding:7px 12px 7px 20px;text-shadow:0 1px 2px #001b198c}
+.nav-link svg{width:28px;height:28px;flex:none;color:#f5f0e2;stroke-width:1.95}.nav-link span{line-height:1.14}
+.nav-link:hover:not(.active){background:#e6c15e29}.nav-link.active{background:linear-gradient(105deg,#ffe6a0,#edbe5a);color:#003b29;border:1px solid #ffd884;box-shadow:inset 0 1px 1px #fff,0 3px 8px #001e1955;text-shadow:none}.nav-link.active svg{color:#003f2c}
+.nav-divider{height:2px;background:linear-gradient(90deg,#a57318,#e9c56c,#a57318);margin:11px 10px 12px}
+.side-art{flex:0 0 clamp(110px,25vh,272px);background-image:linear-gradient(0deg,transparent 70%,#003326 100%),url('../assets/imagenes-compartidas/4f1658781dd492bbee28.webp');background-repeat:no-repeat;background-size:100% 100%,100% 100%;background-position:center bottom;min-height:95px}
+.main{min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#fffaf5 url('../assets/imagenes-compartidas/2f8c1f8b0bad94980faa.svg') center top/850px auto repeat;position:relative}
+.hero{height:141px;display:flex;align-items:center;position:relative;overflow:hidden;padding:5px 26px 10px 29px;border-bottom:1px solid #e7c980;background:linear-gradient(90deg,#fffefaed 0%,#fffcf9b8 58%,#ffffff00 78%)}
+.hero-art{position:absolute;inset:0 0 0 auto;width:64%;background:url('../assets/imagenes-compartidas/514a2bba151a66798c07.webp') right center/cover no-repeat;z-index:0;pointer-events:none}
+.hero:before{content:'';height:100%;position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#fffbf7 0%,#fffbf7e0 25%,#fff9f733 54%,transparent 78%);pointer-events:none}
+.hero-title{position:relative;z-index:2;display:flex;gap:22px;align-items:center;min-width:0}.hero-mark{color:#b58b15;flex:none;width:66px;height:66px;stroke-width:1.35;filter:drop-shadow(0 2px 1px #fff)}
+.hero h1{color:#003b28;font:700 clamp(33px,3vw,53px)/1.03 var(--serif);margin:0 0 5px;letter-spacing:-1.8px;text-shadow:0 1px 0 #fff}.hero p{font-size:clamp(14px,1.3vw,21px);margin:0;color:#12211b;font-weight:540}
+.content{max-width:1530px;margin:auto;min-height:calc(100% - 141px);display:flex;flex-direction:column;padding:0 28px 27px}
+
+/* Panel 10 — Mis menús guardados. Base visual idéntica a los paneles 7–9. */
+.main{background-position:center;background-attachment:local}
+.library-hero{height:137px;gap:18px;justify-content:space-between}
+.library-hero .hero-art{width:75%;opacity:.92}
+.library-hero .hero-title{gap:19px}
+.library-hero .hero-mark{color:#c18d0d;width:71px;height:66px;stroke-width:1.55}
+.library-hero h1{font-style:italic;font-size:clamp(29px,3.15vw,49px);letter-spacing:-.95px}
+.library-hero p{font-size:clamp(13px,1.23vw,18px);white-space:normal}
+.library-toolbar{display:flex;position:relative;z-index:2;flex:none;gap:12px;align-items:center}
+.gold-button{border:1.5px solid #d8ae55;border-radius:28px;background:linear-gradient(#fffefa,#fff1d1);color:#102c1d;box-shadow:0 4px 7px #41301e40,inset 0 1px #fff;display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px/1.1 var(--sans);padding:11px 16px;white-space:nowrap;min-height:49px}
+.gold-button:hover{filter:brightness(1.02);transform:translateY(-1px)}.gold-button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.gold-button svg{height:24px;width:24px;color:#0f4a33;stroke-width:2.2}
+.gold-button.primary{background:linear-gradient(#128049,#00432c);color:#fff;border-color:#d6b157;text-shadow:0 1px 2px #00271a}.gold-button.primary svg{color:#fff}
+.library-content{max-width:1680px;margin:auto;display:flex;flex-direction:column;gap:18px;padding:20px 20px 19px;min-height:calc(100% - 137px)}
+.library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;align-items:start}
+.menu-card{min-width:0;border-radius:24px;border:1.5px solid #d5ab51;background:linear-gradient(150deg,#fffefa,#fff7ea);box-shadow:0 5px 12px #3125113c,inset 0 1px white;overflow:hidden;position:relative;transition:box-shadow .18s}
+.menu-card.selected{border:3px solid #edaa24;box-shadow:0 5px 15px #a8712066}
+.menu-card-head{min-height:49px;display:flex;gap:14px;align-items:center;padding:7px 17px;background:linear-gradient(103deg,#087f48,#003c2e 78%);color:#fff;border-bottom:1px solid #e7bb5e}
+.menu-card-icon{height:36px;width:36px;display:grid;place-items:center;border-radius:11px;color:#efcd6a;flex:none}
+.menu-card-icon svg{height:30px;width:30px;stroke-width:1.7}
+.menu-card-title{color:#fff;font:700 clamp(20px,1.8vw,28px)/1.05 var(--serif);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;text-shadow:0 1px #0006}
+.card-active-mark{background:#eac55e;border:1px solid #ffe0a4;color:#004f2e;border-radius:50%;height:32px;width:32px;flex:none;display:grid;place-items:center;box-shadow:0 2px 4px #03291666}
+.card-active-mark svg{width:22px;height:22px;stroke-width:3}
+.menu-card-main{display:grid;grid-template-columns:38% 1px minmax(0,1fr);align-items:center;gap:16px;padding:10px 15px 6px;min-height:138px}
+.menu-photo{width:100%;height:124px;object-fit:contain;display:block;border-radius:15px;filter:drop-shadow(0 4px 3px #49361a29)}
+.menu-photo-rule{height:104px;width:1.5px;background:linear-gradient(transparent,#c49438,#c49438,transparent)}
+.menu-fields{display:grid;gap:6px;min-width:0;margin:0}
+.menu-field{display:grid;grid-template-columns:24px 76px minmax(0,1fr);gap:6px;align-items:center;min-width:0;font-size:clamp(12.5px,1.03vw,16px);line-height:1.05;color:#202c23}
+.menu-field svg{color:#075f3d;width:22px;height:22px;stroke-width:2.3}
+.menu-field dt{font-weight:800;white-space:nowrap}.menu-field dd{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:0 13px 13px}
+.menu-actions button{border:1.4px solid #cead66;border-radius:25px;background:linear-gradient(#fffefa,#fff2dc);box-shadow:0 2px 5px #7c633735;padding:8px 5px;min-width:0;min-height:40px;display:flex;justify-content:center;align-items:center;gap:5px;font-size:clamp(12px,1vw,15px);font-weight:730;white-space:nowrap;color:#25291d;transition:transform .13s}
+.menu-actions button svg{height:19px;width:19px;flex:none;stroke-width:2.2;color:#654a20}.menu-actions button.danger svg{color:#aa1922}
+.menu-actions button:hover{transform:translateY(-1px);background:#fff5e0}
+.menu-actions button.open{color:#fff;background:linear-gradient(#078849,#004329);border-color:#cda447;text-shadow:0 1px #002015}.menu-actions button.open svg{color:#fff}
+.library-note{min-height:58px;border:1px solid #d2a446;border-radius:19px;background:linear-gradient(108deg,#fffdf8,#fff5e4);box-shadow:0 4px 10px #59402431;display:flex;align-items:center;gap:16px;padding:10px 21px;color:#053b28;font-size:clamp(14px,1.12vw,18px);font-weight:690;line-height:1.25}
+.library-note svg{height:32px;width:32px;stroke-width:2.3;flex:none;color:#0a5b42}.note-divider{height:37px;width:2px;flex:none;background:#d09c3c}
+.library-extra{color:#7c6c54;font-size:12px;margin:-9px 0 0 6px}
+.empty-state{grid-column:1/-1;border:1px solid #e3c38c;border-radius:22px;background:#fffcf6;padding:44px;text-align:center;box-shadow:var(--shadow)}
+.empty-state svg{height:56px;width:56px;color:#a67e20}.empty-state h2{font:700 30px var(--serif);color:#02412e;margin:14px 0}.empty-state p{margin:8px 0;color:#58655c}
+.status-toast{position:fixed;bottom:22px;right:25px;z-index:60;max-width:min(470px,90vw);border:1px solid #e8c46a;border-radius:15px;background:#003c2d;color:white;padding:13px 17px;box-shadow:0 9px 20px #0005;font-weight:620;display:none}.status-toast.show{display:block}
+.dialog-backdrop{position:fixed;inset:0;z-index:70;background:#001e17ad;display:none;justify-content:center;align-items:center;padding:22px;backdrop-filter:blur(3px)}.dialog-backdrop.show{display:flex}
+.dialog{max-height:min(92dvh,860px);overflow:auto;width:min(570px,100%);border:3px solid #dbaa42;border-radius:26px;background:linear-gradient(130deg,#fffefa,#fbf3e7);box-shadow:0 20px 60px #00160f94;position:relative}
+.dialog-bar{display:flex;align-items:center;gap:11px;min-height:67px;padding:12px 20px;background:linear-gradient(105deg,#056e42,#002f23);border-bottom:3px solid #d7b251;color:#fff}
+.dialog-bar svg{height:27px;width:27px;flex:none;color:#f2d36a}.dialog-bar h2{font:700 clamp(23px,2vw,32px)/1.08 var(--serif);margin:0;flex:1}
+.dialog-close{border:1px solid #e9cc74;background:transparent;color:#f9de8d;border-radius:8px;width:35px;height:35px;display:grid;place-items:center}.dialog-close svg{color:inherit;height:24px;width:24px}
+.dialog-body{padding:23px 25px 12px;color:#213025;font-size:16px;line-height:1.5}.dialog-body p{margin:0 0 14px}.dialog-body .muted{color:#4a5d52}.dialog-body .menu-summary{border:1px solid #e4c888;background:#fffaf0;padding:14px 16px;border-radius:16px;margin:14px 0}.dialog-body .menu-summary strong{color:#004832}
+.dialog-body label{display:block;font-weight:780;color:#06452f;margin:12px 0 7px}.dialog-body input[type=text]{font:600 17px var(--sans);width:100%;padding:12px 14px;border-radius:13px;background:#fff;border:1.5px solid #ccaa65;color:#163625}
+.dialog-body input[type=text]:focus{outline:3px solid #d7b35188;border-color:#07754c}.dialog-body .danger-box{background:#fff1ef;border:1px solid #d8777c;border-radius:16px;padding:14px 15px;color:#8c1621}
+.dialog-body .radio-choice{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;margin:9px 0;border:1.5px solid #d9bc80;border-radius:14px;background:#fffdf8;cursor:pointer}
+.dialog-body .radio-choice input{accent-color:#0d783d;margin-top:5px;transform:scale(1.2)}
+.dialog-body .radio-choice b{display:block;color:#06452f}.dialog-body .radio-choice small{display:block;line-height:1.3;color:#657164}
+.dialog-actions{display:flex;justify-content:center;gap:13px;padding:10px 22px 22px;flex-wrap:wrap}
+.dialog-actions .gold-button{min-width:180px;font-size:16px}.dialog-actions .danger-confirm{background:linear-gradient(#ae2029,#7f0c1e);color:white}.dialog-actions .danger-confirm svg{color:white}
+@media(max-width:1440px){.library-hero .hero-mark{height:52px;width:52px}.library-toolbar{gap:7px}.gold-button{min-height:43px;padding:8px 12px;font-size:14px}.gold-button svg{width:22px;height:22px}.library-content{gap:13px;padding:13px 13px 16px}.library-grid{gap:14px 13px}.menu-card-main{gap:9px;padding:7px 10px 6px;min-height:112px}.menu-photo{height:110px}.menu-photo-rule{height:93px}.menu-field{gap:4px;grid-template-columns:20px 69px minmax(0,1fr);font-size:13px}.menu-field svg{width:20px;height:20px}.menu-card-title{font-size:clamp(19px,1.8vw,25px)}.menu-card-head{min-height:44px;padding:5px 13px}.menu-actions{padding:0 9px 10px;gap:6px}.menu-actions button{font-size:12px;min-height:35px}.menu-actions button svg{width:17px;height:17px}}
+@media(max-height:850px) and (min-width:811px){.brand,.brand img{height:87px}.nav{padding:7px 12px 0}.nav h2{font-size:11px;margin:4px 8px 5px}.nav-link{min-height:39px;font-size:15px;gap:13px;padding:5px 8px 5px 15px}.nav-link svg{width:24px;height:24px}.nav-divider{margin:7px 8px 8px}.side-art{flex-basis:clamp(105px,22vh,175px)}.library-hero{height:110px;padding:5px 18px}.library-hero h1{font-size:34px}.library-hero .hero-mark{width:44px;height:44px}.library-hero p{font-size:13px}.library-content{gap:10px;padding:10px 14px}.library-grid{gap:12px}.menu-card-head{min-height:40px}.menu-card-main{min-height:103px}.menu-photo{height:90px}.menu-photo-rule{height:82px}.menu-field{gap:3px;font-size:12px}.menu-fields{gap:3px}.menu-field svg{height:17px;width:17px}.menu-actions{gap:5px;padding:0 9px 9px}.menu-actions button{font-size:12px;min-height:32px;padding:6px 2px}.library-note{min-height:48px;font-size:13px;padding:8px 12px}}
+@media(max-width:1080px){.app{grid-template-columns:262px minmax(0,1fr)}.brand img{width:262px}.library-toolbar .gold-button{font-size:12px}.library-hero h1{font-size:31px}.menu-card-main{grid-template-columns:34% 1px minmax(0,1fr);gap:7px}.menu-actions button svg{display:none}.menu-actions button{font-size:11px}.menu-card-title{font-size:20px}}
+@media(max-width:900px) and (min-width:711px){.library-grid{grid-template-columns:1fr}.library-toolbar{flex-direction:column;align-items:stretch}.library-hero{height:140px}.menu-card-main{grid-template-columns:35% 1px minmax(0,1fr)}.menu-actions button svg{display:block}}
+@media(max-width:710px){.app{height:auto;min-height:100dvh;grid-template-columns:1fr;overflow:visible}.sidebar{height:auto}.brand,.side-art{display:none}.side-scroll{overflow:visible}.nav{display:flex;flex-wrap:wrap;flex-direction:row;padding:5px}.nav h2,.nav-divider{display:none}.nav-link{width:auto;flex:1 1 42%;padding:8px;font-size:12px;min-height:39px;gap:6px}.nav-link svg{width:19px;height:19px}.main{overflow:visible}.library-hero{height:auto;min-height:155px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:17px 13px;gap:15px}.library-hero .hero-art{width:100%}.library-hero .hero-title{gap:10px}.library-hero h1{font-size:29px}.library-hero p{font-size:13px}.library-toolbar{flex-direction:row;flex-wrap:wrap}.library-content{gap:13px;padding:15px 11px}.library-grid{grid-template-columns:1fr}.menu-card-title{font-size:22px}.menu-actions button svg{display:block}.menu-field{font-size:13px}.library-note{font-size:14px}}
+@media(max-width:440px){.menu-card-main{grid-template-columns:30% 1px minmax(0,1fr)}.menu-photo{height:87px}.menu-field{font-size:12px;grid-template-columns:18px 65px minmax(0,1fr)}.menu-field svg{width:17px;height:17px}.menu-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.menu-actions button{font-size:13px}.library-toolbar .gold-button{font-size:13px}.dialog-body{padding:14px 16px}}
+/* Ritmo vertical más cercano al diseño definitivo, también en 1366 × 768. */
+.menu-field dd{padding-left:4px}
+.library-hero:before{background:linear-gradient(90deg,#fffbf7 0%,#fffbf7f2 24%,#fffbf7ce 44%,#fffaf78c 60%,transparent 82%)}
+@media(min-width:1100px){.menu-card-head{min-height:55px}.menu-card-main{min-height:157px;padding:11px 15px 9px}.menu-photo{height:137px}.menu-photo-rule{height:118px}.menu-actions button{min-height:43px}.menu-actions{padding-bottom:13px}.library-content{gap:19px;padding-top:20px}}
+@media(max-height:850px) and (min-width:1100px){.menu-card-head{min-height:45px}.menu-card-main{min-height:136px;padding:9px 12px 8px}.menu-photo{height:117px}.menu-photo-rule{height:102px}.menu-actions button{min-height:39px}.menu-actions{padding-bottom:11px}.library-content{gap:14px;padding-top:13px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition:none!important}}
+</style><link rel="stylesheet" href="../assets/estilo_402.css"></head><body><svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
+<symbol id="ico-home" viewbox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"></path></symbol>
+<symbol id="ico-target" viewbox="0 0 24 24"><circle cx="11" cy="13" r="8"></circle><circle cx="11" cy="13" r="4"></circle><path d="m11 13 9-9m-3 0h3v3"></path></symbol>
+<symbol id="ico-settings" viewbox="0 0 24 24"><path d="M10 2h4l.8 2.5 2.2 1.2 2.6-.6 2 3.5-1.9 1.9v2.6l1.9 1.9-2 3.5-2.6-.6-2.2 1.2L14 22h-4l-.8-2.5-2.2-1.2-2.6.6-2-3.5 1.9-1.9v-2.6L2.4 9l2-3.5 2.6.6 2.2-1.2Z"></path><circle cx="12" cy="12" r="3"></circle></symbol>
+<symbol id="ico-calendar" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4M17 3v4M3 10h18M8 15h3m2 0h3m-8 3h3"></path></symbol>
+<symbol id="ico-cart" viewbox="0 0 24 24"><path d="M2 3h2l2.3 12.5h12.2L22 7H5"></path><circle cx="8" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></symbol>
+<symbol id="ico-folder" viewbox="0 0 24 24"><path d="M2 7a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"></path></symbol>
+<symbol id="ico-save" viewbox="0 0 24 24"><path d="M4 3h14l3 3v15H3V4a1 1 0 0 1 1-1Z"></path><path d="M7 3v7h10V3M7 21v-7h10v7"></path></symbol>
+<symbol id="ico-printer" viewbox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 14h12v8H6zM18 12h.1"></path></symbol>
+<symbol id="ico-user" viewbox="0 0 24 24"><circle cx="12" cy="7" r="4"></circle><path d="M4 21v-3a8 8 0 0 1 16 0v3"></path></symbol>
+<symbol id="ico-scale" viewbox="0 0 24 24"><rect height="17" rx="3" width="18" x="3" y="4"></rect><path d="M8 11a4 4 0 0 1 8 0M12 11l2-2"></path></symbol>
+<symbol id="ico-ruler" viewbox="0 0 24 24"><rect height="20" rx="1" width="8" x="8" y="2"></rect><path d="M8 6h4M8 10h4M8 14h4M8 18h4"></path></symbol>
+<!-- Iconos premium exclusivos de Datos personales: verde esmeralda y detalles dorados. -->
+<symbol id="ico-personal-peso" viewbox="0 0 48 48">
+<rect fill="#F6F3E5" height="34" rx="8" stroke="#075D3F" stroke-width="2.6" width="37" x="5.5" y="7"></rect>
+<rect fill="#DFEEE1" height="16" rx="5.5" width="28.6" x="9.7" y="11.4"></rect>
+<path d="M15 24a9 9 0 0 1 18 0" fill="none" stroke="#08593C" stroke-linecap="round" stroke-width="2.6"></path>
+<path d="M24 24.4l5.5-6" fill="none" stroke="#C58E22" stroke-linecap="round" stroke-width="3.2"></path>
+<circle cx="24" cy="24.4" fill="#086240" r="2.2"></circle>
+<path d="M14 34h20" stroke="#B8841E" stroke-linecap="round" stroke-width="2.4"></path>
+<path d="M19 34v2m10-2v2" stroke="#0B6A44" stroke-linecap="round" stroke-width="2"></path>
+</symbol>
+<symbol id="ico-personal-altura" viewbox="0 0 48 48">
+<rect fill="#F7F5E9" height="39" rx="4" stroke="#075D3F" stroke-width="2.5" width="18" x="15" y="4.5"></rect>
+<path d="M17 12h14" stroke="#C79730" stroke-linecap="round" stroke-width="5.8"></path>
+<path d="M16.5 37h15" stroke="#C79730" stroke-linecap="round" stroke-width="5.5"></path>
+<path d="M17 18h7m-7 5h11m-11 5h7m-7 5h11" stroke="#0B6242" stroke-linecap="round" stroke-width="2.3"></path>
+<path d="M33.4 9.5l4-4m-4 33 4 4" stroke="#C18D2D" stroke-linecap="round" stroke-width="1.7"></path>
+</symbol>
+<symbol id="ico-personal-edad" viewbox="0 0 48 48">
+<rect fill="#FCF9EE" height="31.5" rx="6" stroke="#075D3F" stroke-width="2.6" width="36" x="6" y="10.5"></rect>
+<path d="M6 19h36" stroke="#BF8B28" stroke-width="5"></path>
+<path d="M15 6v9m18-9v9" stroke="#0A6644" stroke-linecap="round" stroke-width="3.1"></path>
+<rect fill="#CDA035" height="6.8" rx="1.6" width="7" x="12" y="25"></rect>
+<rect fill="#D9EBD9" height="6.8" rx="1.6" stroke="#0B6242" stroke-width="1.2" width="7" x="22" y="25"></rect>
+<rect fill="#D9EBD9" height="6.8" rx="1.4" width="5" x="32" y="25"></rect>
+<path d="M13 36h21" stroke="#0B6242" stroke-linecap="round" stroke-width="1.9"></path>
+</symbol>
+<symbol id="ico-personal-sexo" viewbox="0 0 48 48">
+<circle cx="19.1" cy="21" fill="#E2F0E1" r="8.2" stroke="#086343" stroke-width="2.7"></circle>
+<path d="M19.1 29.5v12m-6-5.6h12" fill="none" stroke="#0A6244" stroke-linecap="round" stroke-width="2.7"></path>
+<circle cx="32.6" cy="15.3" fill="#FFF4D6" r="6.3" stroke="#B4811C" stroke-width="2.6"></circle>
+<path d="m37.3 10.6 6.2-6.1m-6.6 0h6.6v6.6" fill="none" stroke="#BA831B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7"></path>
+<path d="M28.3 30.7c2.6 0 5.6 1.6 7.5 4.4" fill="none" stroke="#C28D22" stroke-linecap="round" stroke-width="2.2"></path>
+</symbol>
+<symbol id="ico-activity" viewbox="0 0 24 24"><circle cx="14" cy="4" r="2"></circle><path d="m11 8-4 4 3 3-3 6m4-13 5 3 4-1m-9 5 4 2 2 4M7 11 4 9"></path></symbol>
+<symbol id="ico-leaf" viewbox="0 0 24 24"><path d="M21 3C7 3 3 10 3 17c0 3 5 4 8 3 6-2 10-9 10-17Z"></path><path d="M4 20c3-5 8-9 14-13"></path></symbol>
+<symbol id="ico-arrow" viewbox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"></path></symbol>
+<symbol id="ico-reset" viewbox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 6.2M3 4v7h7"></path></symbol>
+<symbol id="ico-close" viewbox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"></path></symbol>
+<symbol id="ico-check" viewbox="0 0 24 24"><path d="m4 12 5 5L20 6"></path></symbol>
+<symbol id="ico-info" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 11v6m0-10v.2"></path></symbol>
+<symbol id="ico-flag" viewbox="0 0 40 40"><path d="M9 6v29"></path><path d="M10 6c8-5 14 3 23-1v17c-9 5-15-3-23 2Z" fill="#119b23" stroke="#095a31" stroke-width="1.8"></path></symbol>
+<symbol id="ico-bars" viewbox="0 0 40 40"><rect fill="#e9c64d" height="12" rx="1" stroke="#bc891b" width="7" x="5" y="23"></rect><rect fill="#eac356" height="22" rx="1" stroke="#bc891b" width="7" x="16" y="13"></rect><rect fill="#e9bb46" height="29" rx="1" stroke="#bc891b" width="7" x="27" y="6"></rect></symbol>
+<symbol id="ico-pie" viewbox="0 0 40 40"><path d="M18 5a16 16 0 1 0 17 17H18Z" fill="#f5ce38" stroke="#925b00"></path><path d="M21 4v15h15A16 16 0 0 0 21 4Z" fill="#79c63d" stroke="#125f35"></path></symbol>
+<symbol id="ico-fire" viewbox="0 0 36 40"><path d="M19 3c3 8-1 10-1 14 6-2 8-6 8-8 10 11 9 22 0 27-6 4-17 0-19-9-1-6 3-11 7-16 0 6 1 8 5 10-1-7 1-10 0-18Z" fill="#ff851a" stroke="#d76b00" stroke-width="1.4"></path><path d="M20 22c1 4-4 7-2 10 2 3 7 1 8-3 0-3-1-5-3-8 0 3-1 4-3 5" fill="#f8d239" stroke="none"></path></symbol>
+<symbol id="ico-dna" viewbox="0 0 36 40"><path d="M11 4c18 8 15 23 2 32M25 4C7 12 10 28 23 36M12 10h12m-15 7h18m-17 7h16m-12 7h9" stroke="#d89f1d" stroke-width="2.3"></path></symbol>
+<symbol id="ico-drop" viewbox="0 0 36 40"><path d="M18 3c-7 12-12 18-12 25a12 12 0 0 0 24 0c0-7-5-14-12-25Z" fill="#f2d52e" stroke="#137345" stroke-width="2"></path><path d="M13 30c-1-4 0-7 3-11" stroke="#fff5a4" stroke-width="2"></path></symbol>
+<symbol id="ico-grain" viewbox="0 0 36 40"><path d="M18 36V4" stroke="#c48d1f" stroke-width="2.4"></path><path d="M17 13C6 13 9 5 11 4c7 0 7 7 6 9Zm2 0c11 0 8-8 6-9-7 0-7 7-6 9ZM17 24C6 24 9 16 11 15c7 0 7 7 6 9Zm2 0c11 0 8-8 6-9-7 0-7 7-6 9ZM17 34C6 34 9 26 11 25c7 0 7 7 6 9Zm2 0c11 0 8-8 6-9-7 0-7 7-6 9Z" fill="#e1b31a" stroke="#c3891f" stroke-width=".9"></path></symbol>
+<symbol id="ico-pen" viewbox="0 0 36 36"><path d="m6 25 19-19 5 5-19 19-7 2Z" fill="#ecc02d" stroke="#146a40" stroke-width="1.8"></path><path d="m20 11 5 5" stroke="#146a40" stroke-width="1.9"></path></symbol>
+<symbol id="ico-back" viewbox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h14"></path></symbol>
+<symbol id="ico-bowl" viewbox="0 0 40 40"><path d="M5 19h30c0 9-5 15-15 15S5 28 5 19Z"></path><path d="M17 18c-3-5 3-6 0-12m9 12c-3-5 3-6 0-12M9 35h22"></path></symbol>
+<symbol id="ico-pill" viewbox="0 0 40 40"><rect height="34" rx="8" transform="rotate(42 20 20)" width="16" x="12" y="3"></rect><path d="M8 15l18 15"></path></symbol>
+<symbol id="ico-next" viewbox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"></path></symbol>
+<symbol id="food-eggs" viewbox="0 0 64 64"><ellipse class="food-fill" cx="27" cy="36" rx="18" ry="14"></ellipse><path d="M9 36c0-8 8-14 18-14s18 6 18 14-8 14-18 14S9 44 9 36Z"></path><circle cx="27" cy="36" fill="#e3b63b" r="8" stroke="#af8118"></circle><path class="food-gold" d="M41 18c5 2 9 7 10 14M8 53h48"></path></symbol>
+<symbol id="food-chicken" viewbox="0 0 64 64"><path class="food-fill" d="M13 34c2-12 16-22 27-17s13 19 6 27-18 10-26 4l-8 1-5-6 5-5Z"></path><path d="M13 34c2-12 16-22 27-17s13 19 6 27-18 10-26 4l-8 1-5-6 5-5Z"></path><path class="food-gold" d="M41 23c3 4 5 7 4 12M18 24l-7-6m6 29-3 7"></path></symbol>
+<symbol id="food-fish" viewbox="0 0 64 64"><path class="food-fill" d="M10 34c8-13 20-18 32-11l12-9-2 18 3 17-14-8C28 49 17 43 10 34Z"></path><path d="M10 34c8-13 20-18 32-11l12-9-2 18 3 17-14-8C28 49 17 43 10 34Z"></path><circle cx="27" cy="31" fill="#c59825" r="2.5" stroke="none"></circle><path class="food-gold" d="M38 23c0 9-6 14-5 19"></path></symbol>
+<symbol id="food-yogurt" viewbox="0 0 64 64"><path class="food-fill" d="M13 20h38l-5 34H18L13 20ZM10 15h44v6H10Z"></path><path d="M13 20h38l-5 34H18L13 20ZM10 15h44v6H10Z"></path><path class="food-gold" d="M24 32c3-5 13-5 16 0m-5 4c-2 2-6 2-8 0"></path></symbol>
+</svg><svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
+<symbol id="lib-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="lib-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></symbol>
+<symbol id="lib-edit" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16v4Z M14 6l4 4"/></symbol>
+<symbol id="lib-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></symbol>
+<symbol id="lib-delete" viewBox="0 0 24 24"><path d="M4 6h16M10 3h4M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+<symbol id="lib-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-9v.4"/></symbol>
+<symbol id="lib-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+<symbol id="lib-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="lib-chef" viewBox="0 0 24 24"><path d="M7 16V11a4 4 0 0 1 1-7c2-2 6-2 8 0a4 4 0 0 1 1 7v5m-10 0h10v5H7v-5Z"/></symbol>
+<symbol id="lib-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l5 2"/></symbol>
+<symbol id="lib-leaf" viewBox="0 0 24 24"><path d="M20 4C11 3 5 7 4 14c0 3 3 6 6 6 7-1 11-7 10-16ZM7 17l10-10"/></symbol>
+<symbol id="lib-basket" viewBox="0 0 24 24"><path d="M3 10h18l-2 11H5L3 10Zm4 0 5-7 5 7M9 13v5m6-5v5"/></symbol>
+<symbol id="lib-trend" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7 15 4-5 3 2 4-5"/></symbol>
+</svg><div class="app"><aside aria-label="Barra lateral de Dieta Fácil 3.0" class="sidebar">
+<div class="brand"><img alt="Dieta Fácil · Tu menú, a tu medida" src="../assets/marca_402.svg"/></div>
+<div class="side-scroll"><nav aria-label="Navegación principal" class="nav">
+<h2>NAVEGACIÓN PRINCIPAL</h2>
+<button class="nav-link" data-nav="Inicio y perfil" type="button"><svg><use href="#ico-home"></use></svg><span>Inicio y perfil</span></button>
+<button class="nav-link" data-nav="Objetivo diario" type="button"><svg><use href="#ico-target"></use></svg><span>Objetivo diario</span></button>
+<button class="nav-link" data-nav="Configuración" type="button"><svg><use href="#ico-settings"></use></svg><span>Configuración</span></button>
+<button class="nav-link" data-nav="Mi semana" type="button"><svg><use href="#ico-calendar"></use></svg><span>Mi semana</span></button>
+<button class="nav-link" data-nav="Lista de la compra" type="button"><svg><use href="#ico-cart"></use></svg><span>Lista de la compra</span></button>
+<div aria-hidden="true" class="nav-divider"></div><h2>GESTIÓN DE MENÚS</h2>
+<button aria-current="page" class="nav-link active" data-nav="Mis menús guardados" type="button"><svg><use href="#ico-folder"></use></svg><span>Mis menús guardados</span></button>
+<div aria-hidden="true" class="nav-divider"></div><h2>HERRAMIENTAS</h2>
+<button class="nav-link" data-nav="Guardar menú" type="button"><svg><use href="#ico-save"></use></svg><span>Guardar menú</span></button>
+<button class="nav-link" data-nav="Imprimir menú" type="button"><svg><use href="#ico-printer"></use></svg><span>Imprimir menú</span></button>
+</nav></div><div aria-hidden="true" class="side-art"></div>
+</aside>
+<main class="main" id="principal">
+<header class="hero library-hero"><div class="hero-art" aria-hidden="true"></div>
+<div class="hero-title"><svg class="hero-mark" aria-hidden="true"><use href="#ico-folder"></use></svg><div><h1>Mis menús guardados</h1><p>Recupera, revisa y modifica tus planes guardados.</p></div></div>
+<div class="library-toolbar"><button class="gold-button primary" type="button" id="new-menu"><svg aria-hidden="true"><use href="#lib-plus"></use></svg>Nuevo menú</button><button class="gold-button" id="import-menu" type="button"><svg aria-hidden="true"><use href="#lib-download"></use></svg>Importar copia</button></div></header>
+<section class="library-content" aria-label="Biblioteca de menús"><div class="library-grid" id="menu-grid"></div>
+<div class="library-note"><svg aria-hidden="true"><use href="#lib-info"></use></svg><span class="note-divider" aria-hidden="true"></span><span>Al abrir un menú guardado, podrás actualizar el existente o guardar una copia nueva.</span></div>
+<div class="library-extra">Prototipo visual · Los menús se crean desde el asistente. La biblioteca conserva tus copias editables en este navegador hasta conectar el almacenamiento de Windows.</div>
+</section></main></div>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+<div role="status" aria-live="polite" class="status-toast" id="status-toast"></div>
+<div class="dialog-backdrop" id="dialog-overlay" aria-hidden="true"><section role="dialog" aria-modal="true" aria-labelledby="dialog-heading" class="dialog"><header class="dialog-bar"><svg aria-hidden="true" id="dialog-symbol"><use href="#ico-folder"></use></svg><h2 id="dialog-heading">Gestionar menú</h2><button class="dialog-close" id="dialog-close" type="button" aria-label="Cerrar"><svg><use href="#lib-close"></use></svg></button></header><div id="dialog-body" class="dialog-body"></div><div class="dialog-actions" id="dialog-actions"></div></section></div>
+<script>const PHOTOS={"recipes": "../assets/imagenes-compartidas/3c5d6aa51c6a8b6bc611.webp", "fasting": "../assets/imagenes-compartidas/a2cdd3c43f3cb3b66e9b.webp", "keto": "../assets/imagenes-compartidas/ba4679ae6ef07a532f7f.webp", "foods": "../assets/imagenes-compartidas/3d81b5ac2c2b9d9eb8c7.webp"};
+(()=>{'use strict';
+const STORAGE='df3_panel_10_menus_demo_v1';
+const SEED=[
+{id:'demo-recetas',name:'Menú pérdida de peso',mode:'Por recetas',goal:'Perder peso',days:7,date:'24/11/2026',art:'recipes'},
+{id:'demo-ayuno',name:'Menú ayuno 14:10',mode:'Ayuno intermitente',goal:'Mantener peso',days:7,date:'20/11/2026',art:'fasting'},
+{id:'demo-keto',name:'Menú keto semanal',mode:'Keto',goal:'Perder peso',days:7,date:'18/11/2026',art:'keto'},
+{id:'demo-alimentos',name:'Menú por alimentos fácil',mode:'Por alimentos',goal:'Mantener peso',days:7,date:'15/11/2026',art:'foods'}];
+const $=id=>document.getElementById(id);
+const icon=(id,cls='')=>`<svg aria-hidden="true" class="${cls}"><use href="#${id}"></use></svg>`;
+const esc=(v)=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toLocaleDateString('es-ES');
+const U=()=>{try{return crypto.randomUUID()}catch(e){return 'id-'+Date.now()+'-'+Math.random().toString(36).slice(2)}};
+function cleanMenu(x){if(!x||typeof x!=='object'||Array.isArray(x))return null;
+ const name=typeof x.name==='string'?x.name.trim().slice(0,68):'';if(!name)return null;
+ const m=['Por recetas','Ayuno intermitente','Keto','Por alimentos'].includes(x.mode)?x.mode:'Por recetas';
+ const g=['Perder peso','Mantener peso','Ganar peso'].includes(x.goal)?x.goal:'Mantener peso';
+ return {id:typeof x.id==='string'&&x.id.length<120?x.id:U(),name,mode:m,goal:g,days:[5,7].includes(+x.days)?+x.days:7,date:typeof x.date==='string'?x.date.slice(0,20):today(),art:['recipes','fasting','keto','foods'].includes(x.art)?x.art:(m==='Keto'?'keto':m==='Por alimentos'?'foods':m==='Ayuno intermitente'?'fasting':'recipes')};}
+function read(){try{let raw=localStorage.getItem(STORAGE);if(raw!==null){let parsed=JSON.parse(raw);if(Array.isArray(parsed))return parsed.map(cleanMenu).filter(Boolean)}}catch(e){}return []}
+let menus=read(),selected=menus[0]?.id||null,active= null,storageWarning=false;
+let editingDirty=false,previousFocus=null,toastTimer;
+function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(menus));return true}catch(e){if(!storageWarning){toast('El navegador no permite guardar datos de forma permanente en este archivo.');storageWarning=true}return false}}
+function toast(message){const el=$('status-toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3400)}
+function menuIcon(m){return m.mode==='Keto'?'lib-leaf':m.mode==='Ayuno intermitente'?'lib-clock':m.mode==='Por alimentos'?'lib-basket':'lib-chef'}
+function render(){const grid=$('menu-grid');if(!menus.length){grid.innerHTML=`<div class="empty-state">${icon('ico-folder')}<h2>Todavía no tienes menús guardados</h2><p>Cuando guardes un plan, aparecerá aquí para poder recuperarlo y modificarlo.</p><p>«Nuevo menú» iniciará el asistente cuando integremos las pantallas.</p></div>`;return}
+ if(!menus.some(m=>m.id===selected))selected=menus[0].id;
+ grid.innerHTML=menus.map(m=>`<article class="menu-card ${m.id===selected?'selected':''}" data-id="${esc(m.id)}">
+ <div class="menu-card-head"><span class="menu-card-icon">${icon(menuIcon(m))}</span><h2 class="menu-card-title" title="${esc(m.name)}">${esc(m.name)}</h2>${m.id===selected?`<span class="card-active-mark" title="Menú seleccionado">${icon('lib-check')}</span>`:''}</div>
+ <div class="menu-card-main"><img class="menu-photo" src="${PHOTOS[m.art]}" alt="Ilustración de la modalidad ${esc(m.mode)}"><span class="menu-photo-rule" aria-hidden="true"></span>
+ <dl class="menu-fields"><div class="menu-field">${icon('lib-chef')}<dt>Modalidad:</dt><dd title="${esc(m.mode)}">${esc(m.mode)}</dd></div><div class="menu-field">${icon('lib-trend')}<dt>Objetivo:</dt><dd>${esc(m.goal)}</dd></div><div class="menu-field">${icon('ico-calendar')}<dt>Plan:</dt><dd>${m.days} días</dd></div><div class="menu-field">${icon('ico-calendar')}<dt>Guardado:</dt><dd>${esc(m.date)}</dd></div></dl></div>
+ <div class="menu-actions"><button class="open" type="button" data-action="open" data-id="${esc(m.id)}">${icon('ico-folder')}Abrir</button><button type="button" data-action="rename" data-id="${esc(m.id)}">${icon('lib-edit')}Renombrar</button><button type="button" data-action="duplicate" data-id="${esc(m.id)}">${icon('lib-copy')}Duplicar</button><button class="danger" type="button" data-action="delete" data-id="${esc(m.id)}">${icon('lib-delete')}Eliminar</button></div></article>`).join('')}
+function find(id){return menus.find(m=>m.id===id)}
+function openDialog(title,body,buttons,si='ico-folder'){previousFocus=document.activeElement;$('dialog-heading').textContent=title;$('dialog-symbol').querySelector('use').setAttribute('href','#'+si);$('dialog-body').innerHTML=body;$('dialog-actions').innerHTML='';for(const btn of buttons){let el=document.createElement('button');el.type='button';el.className='gold-button'+(btn.primary?' primary':'')+(btn.danger?' danger-confirm':'');el.textContent=btn.label;if(btn.disabled)el.disabled=true;el.addEventListener('click',btn.action);$('dialog-actions').appendChild(el)}$('dialog-overlay').classList.add('show');$('dialog-overlay').setAttribute('aria-hidden','false');setTimeout(()=>{const input=$('dialog-body').querySelector('input');(input||$('dialog-close')).focus()},0)}
+function closeDialog(){$('dialog-overlay').classList.remove('show');$('dialog-overlay').setAttribute('aria-hidden','true');$('dialog-body').innerHTML='';editingDirty=false;if(previousFocus&&previousFocus.isConnected)previousFocus.focus()}
+function summary(m){return `<div class="menu-summary"><strong>${esc(m.name)}</strong><br>Modalidad: ${esc(m.mode)} · ${m.days} días<br>Objetivo: ${esc(m.goal)} · Guardado: ${esc(m.date)}</div>`}
+function nameUsed(name,except=null){return menus.some(m=>m.id!==except&&m.name.toLocaleLowerCase('es')===name.toLocaleLowerCase('es'))}
+function validation(input,except=null){const n=input.value.trim();if(!n){input.setCustomValidity('Escribe un nombre para el menú.');input.reportValidity();return null}if(n.length>68){input.setCustomValidity('Utiliza como máximo 68 caracteres.');input.reportValidity();return null}if(nameUsed(n,except)){input.setCustomValidity('Ya existe otro menú con este nombre.');input.reportValidity();return null}input.setCustomValidity('');return n}
+function rename(m){openDialog('Renombrar menú',`<p>Cambia el nombre de este menú sin modificar sus alimentos ni su configuración.</p><div class="menu-summary"><b>Nombre actual:</b> ${esc(m.name)}</div><label for="dialog-name">Nuevo nombre</label><input id="dialog-name" type="text" maxlength="68" value="${esc(m.name)}" autocomplete="off">`,[{label:'Cancelar',action:closeDialog},{label:'Guardar nombre',primary:true,action:()=>{const input=$('dialog-name');const n=validation(input,m.id);if(!n)return;m.name=n;persist();render();closeDialog();toast('Nombre actualizado correctamente.')}}],'lib-edit')}
+function duplicate(m){const draftBase=m.name.replace(/\s*\(copia(?:\s\d+)?\)$/i,'');let draft=draftBase+' (copia)',i=2;while(nameUsed(draft)){draft=draftBase+` (copia ${i++})`}openDialog('Duplicar menú',`<p>Se creará una copia independiente. El menú original permanecerá intacto.</p>${summary(m)}<label for="dialog-name">Nombre de la copia</label><input id="dialog-name" type="text" maxlength="68" value="${esc(draft)}">`,[{label:'Cancelar',action:closeDialog},{label:'Crear copia',primary:true,action:()=>{const n=validation($('dialog-name'));if(!n)return;let clone={...m,id:U(),name:n,date:today()};menus.push(clone);selected=clone.id;persist();render();closeDialog();toast('Copia creada. El menú original se ha conservado.')}}],'lib-copy')}
+function remove(m){openDialog('Eliminar menú',`<div class="danger-box"><b>¿Seguro que quieres eliminar definitivamente este menú?</b>${summary(m)}Esta acción no se puede deshacer desde esta pantalla.</div>`,[{label:'Cancelar',action:closeDialog},{label:'Eliminar definitivamente',danger:true,action:()=>{menus=menus.filter(x=>x.id!==m.id);if(active===m.id)active=null;if(selected===m.id)selected=menus[0]?.id||null;persist();render();closeDialog();toast('Menú eliminado.')}}],'lib-delete')}
+function openMenu(m){openDialog('Abrir menú guardado',`<p>Vas a recuperar el siguiente menú:</p>${summary(m)}<p class="muted">Si existieran modificaciones sin guardar en el menú actual, el programa solicitará confirmación antes de reemplazarlas. En este prototipo aún no hay un plan activo conectado.</p>`,[{label:'Cancelar',action:closeDialog},{label:'Seleccionar menú',primary:true,action:()=>{selected=m.id;active=m.id;render();closeDialog();toast('Menú seleccionado. Su apertura en Mi semana se conectará durante la integración.')}}],'ico-folder')}
+function startNew(){openDialog('Nuevo menú',`<p>En el programa completo, este botón abrirá <strong>Inicio y perfil</strong> para generar un nuevo menú sin sobrescribir los anteriores.</p><p class="muted">Este HTML independiente contiene únicamente «Mis menús guardados». La navegación real se conectará cuando integremos los paneles aprobados.</p>`,[{label:'Entendido',primary:true,action:closeDialog}],'lib-plus')}
+function saveMenu(){if(!active){toast('No hay un menú generado abierto. Primero abre o genera un menú.');return}const m=find(active);if(!m){toast('No hay un menú activo para guardar.');return}openDialog('Guardar menú',`<p>Elige cómo guardar los cambios. No hay ninguna opción preseleccionada.</p>${summary(m)}<label class="radio-choice"><input type="radio" name="save-choice" value="update"><span><b>Actualizar menú existente</b><small>Guardar sobre «${esc(m.name)}».</small></span></label><label class="radio-choice"><input type="radio" name="save-choice" value="copy"><span><b>Guardar una copia nueva</b><small>Conservar el original y crear un menú independiente.</small></span></label>`,[{label:'Cancelar',action:closeDialog},{label:'Continuar',primary:true,action:()=>{const v=document.querySelector('input[name=save-choice]:checked')?.value;if(!v){toast('Selecciona primero cómo quieres guardar.');return}closeDialog();if(v==='copy')duplicate(m);else{m.date=today();persist();render();toast('Fecha de guardado actualizada en esta demostración.')}}}],'ico-save')}
+function printMenu(){if(!active){toast('No hay un menú abierto para imprimir.');return}const m=find(active);if(!m){toast('No hay un menú abierto para imprimir.');return}openDialog('Imprimir menú',`<p>El menú seleccionado es <b>${esc(m.name)}</b>. La impresión del plan completo estará disponible cuando se conecte el contenido de «Mi semana».</p>`,[{label:'Entendido',primary:true,action:closeDialog}],'ico-printer')}
+function importMenu(){const picker=$('import-file');picker.value='';picker.click()}
+$('import-file').addEventListener('change',async(ev)=>{const file=ev.target.files?.[0];if(!file)return;if(file.size>3_000_000){toast('El archivo supera el límite de 3 MB.');return}let value;try{value=JSON.parse(await file.text())}catch(e){toast('El archivo no contiene JSON válido.');return}const arr=Array.isArray(value)?value:Array.isArray(value?.menus)?value.menus:null;if(!arr||!arr.length||arr.length>100){toast('La copia debe contener una lista de entre 1 y 100 menús.');return}const valid=arr.map(cleanMenu).filter(Boolean);if(!valid.length){toast('No se han encontrado menús válidos en la copia.');return}openDialog('Importar copia',`<p>Se han encontrado <b>${valid.length} menús</b> en el archivo «${esc(file.name)}».</p><p>Se importarán como copias independientes. Los menús existentes no se sustituirán.</p><p class="muted">Este prototipo importa el resumen y la configuración visual. Los ingredientes y platos completos se incorporarán cuando se conecte el sistema de almacenamiento definitivo.</p>`,[{label:'Cancelar',action:closeDialog},{label:`Importar ${valid.length}`,primary:true,action:()=>{valid.forEach(x=>{x.id=U();let orig=x.name,n=2;while(nameUsed(x.name)){x.name=orig+` (${n++})`}menus.push(x)});selected=menus.at(-1).id;persist();render();closeDialog();toast(`${valid.length} menú(s) importado(s).`)}}],'lib-download')});
+$('menu-grid').addEventListener('click',e=>{const btn=e.target.closest('[data-action]');if(!btn)return;const m=find(btn.dataset.id);if(!m)return;selected=m.id;render();({'open':openMenu,'rename':rename,'duplicate':duplicate,'delete':remove})[btn.dataset.action]?.(m)});
+$('new-menu').addEventListener('click',startNew);$('import-menu').addEventListener('click',importMenu);
+$('dialog-close').addEventListener('click',closeDialog);$('dialog-overlay').addEventListener('click',e=>{if(e.target===$('dialog-overlay'))closeDialog()});document.addEventListener('keydown',e=>{const overlay=$('dialog-overlay');if(!overlay.classList.contains('show'))return;if(e.key==='Escape'){e.preventDefault();closeDialog()}if(e.key==='Tab'){const nodes=[...overlay.querySelectorAll('button:not([disabled]),input:not([disabled])')].filter(x=>x.offsetParent!==null);if(!nodes.length)return;const first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+document.querySelectorAll('[data-nav]').forEach(btn=>btn.addEventListener('click',()=>{const v=btn.dataset.nav;if(v==='Mis menús guardados')return;if(v==='Guardar menú'){saveMenu();return}if(v==='Imprimir menú'){printMenu();return}toast(`«${v}» se conectará cuando integremos los paneles.`)}));
+render();window.dfPanel10={
+ getMenus:()=>JSON.parse(JSON.stringify(menus)),
+ select:(id)=>{let m=find(id);if(!m)return false;selected=m.id;render();return true},
+ setMenus:(incoming)=>{if(!Array.isArray(incoming))return false;menus=incoming.map(cleanMenu).filter(Boolean);render();return true}
+};
+})();</script><script>window.DF3_PAGE="biblioteca";</script><script src="../puente.js"></script></body></html>

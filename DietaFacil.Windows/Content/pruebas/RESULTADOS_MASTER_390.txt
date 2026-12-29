@@ -1,0 +1,62 @@
+colecciones [ 'economicas_sencillas', 'tradicionales' ]
+  kcal: 1500.9, 1499, 1502.2, 1497.7, 1500
+OK rapidas 1500 kcal 3 tomas
+  kcal: 1501.5, 1500.5, 1499.6, 1505.1, 1502
+OK rapidas 1500 kcal 4 tomas
+  kcal: 1508.8, 1517.8, 1537.1, 1543.6, 1499.4
+OK rapidas 1500 kcal 5 tomas
+  kcal: 1801.2, 1800.8, 1799.2, 1799.3, 1799.8
+OK rapidas 1800 kcal 3 tomas
+  kcal: 1798.5, 1799, 1799.6, 1799.6, 1800.1
+OK rapidas 1800 kcal 4 tomas
+  kcal: 1802.2, 1805.3, 1802.9, 1801.3, 1812.3
+OK rapidas 1800 kcal 5 tomas
+  kcal: 2225.5, 2226.5, 2225, 2225.5, 2227.9
+OK rapidas 2225 kcal 3 tomas
+  kcal: 2226.3, 2224.8, 2225, 2223.2, 2224.1
+OK rapidas 2225 kcal 4 tomas
+  kcal: 2224.7, 2222.6, 2227.4, 2226.8, 2230.1
+OK rapidas 2225 kcal 5 tomas
+FALLO rapidas 2800 kcal 3 tomas No hay combinación del recetario nuevo con raciones razonables para Miércoles. Ajusta las tomas, restricciones u objetivo.
+  kcal: 2799.1, 2794.1, 2799.4, 2796.5, 2797
+OK rapidas 2800 kcal 4 tomas
+  kcal: 2801, 2799.5, 2801.4, 2803.3, 2798.2
+OK rapidas 2800 kcal 5 tomas
+  kcal: 1501.1, 1501.5, 1501, 1499.5, 1499.8
+OK tradicionales 1500 kcal 3 tomas
+  kcal: 1500.2, 1500.8, 1501.4, 1500.7, 1500
+OK tradicionales 1500 kcal 4 tomas
+  kcal: 1498.4, 1513.8, 1522.5, 1537.5, 1521.4
+OK tradicionales 1500 kcal 5 tomas
+  kcal: 1799.1, 1798.6, 1798.9, 1800.4, 1810.1
+OK tradicionales 1800 kcal 3 tomas
+  kcal: 1800, 1800, 1802, 1799.7, 1800
+OK tradicionales 1800 kcal 4 tomas
+  kcal: 1800.6, 1800.6, 1801, 1790.2, 1805.6
+OK tradicionales 1800 kcal 5 tomas
+  kcal: 2225.2, 2224.1, 2224.3, 2226.1, 2224.1
+OK tradicionales 2225 kcal 3 tomas
+  kcal: 2223.4, 2222.9, 2231.1, 2217.8, 2226
+OK tradicionales 2225 kcal 4 tomas
+  kcal: 2225.4, 2221.6, 2225.3, 2227.4, 2224.3
+OK tradicionales 2225 kcal 5 tomas
+  kcal: 2798.8, 2793.8, 2790.1, 2782.7, 2795.4
+OK tradicionales 2800 kcal 3 tomas
+  kcal: 2801.5, 2800.1, 2796.2, 2799.7, 2796.3
+OK tradicionales 2800 kcal 4 tomas
+  kcal: 2798.2, 2803.3, 2799.2, 2801, 2803.1
+OK tradicionales 2800 kcal 5 tomas
+OK Ayuno por recetas
+OK Por alimentos
+OK Ayuno por alimentos
+OK Keto 1500 kcal
+OK 7 días, 5 tomas, 2225 kcal, rapidas
+OK 7 días, 5 tomas, 2225 kcal, tradicionales
+OK Sin pescado
+{
+  "pass": 30,
+  "fail": 1,
+  "errors": [
+    "rapidas 2800 kcal 3 tomas: No hay combinación del recetario nuevo con raciones razonables para Miércoles. Ajusta las tomas, restricciones u objetivo."
+  ]
+}

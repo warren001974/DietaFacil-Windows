@@ -1,0 +1,16 @@
+DIETA FÁCIL 3.9.1 — PARCHE DE MEDIDAS CASERAS
+Base: Windows 3.9.0 + parche culinario previo. No contiene el nuevo motor de suplementación, que no está disponible en esta copia.
+No es instalador ni versión completa. No sustituir el motor de una rama con suplementación nueva: integrar el diff revisando conflictos.
+
+Archivos:
+- motor_29_medidas.diff: cambios incrementales respecto al motor con el parche de recetas.
+- DietaFacil.Windows/Content/motor_29.js: motor combinado recetas + medidas, para la base indicada únicamente.
+- pruebas: comparación determinista antes/después, prueba de catálogo y resultados de ambas.
+- referencia/motor_29_antes.js: motor previo para reproducir la comparación.
+
+Aplicación: guardar una copia del proyecto. En la copia que ya incluye el parche de recetas, comprobar que el SHA256 del motor previo es 5417e32e31212da74404cdb1c97ae262c03c7b896e701fd6cd5e0144b5a2e9b7. Aplicar el diff o copiar el motor combinado. No usar la copia completa sobre una rama distinta.
+SHA256 del motor resultante: 9373dda73879dce331a8f98afe1621ab297995707fe459c3efe156df62a11986
+Prueba reproducible desde el directorio Content: node pruebas/PRUEBAS_MEDIDAS_391.js RUTA_AL_MOTOR_ANTERIOR ; node pruebas/PRUEBAS_MEDIDAS_382.js
+Requiere los catálogos y los demás archivos del proyecto base.
+
+Cambios de presentación, no de composición ni redondeo de gramajes. 6 variantes, 120 tomas, 476 registros; 408 conversiones aproximadas frente a 404 anteriores. Prueba de catálogo: 803/978 (769 registrados en 3.9.0), 1028 cantidades ajustadas, 40 comidas, 4 alternativas. Sin validación clínica de equivalencias, ni de UI Windows, PDF impreso, lista de compra o configuración de suplementos nueva. Las medidas son orientativas y se conservan gramos o ml si no hay una equivalencia suficientemente cercana. No se resuelve en este parche el ajuste de raciones a unidades enteras en el generador Keto.

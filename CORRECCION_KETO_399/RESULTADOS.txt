@@ -1,0 +1,38 @@
+OK 2225/4/7 seed 0 1463
+OK 2225/4/7 seed 1 649
+OK 2225/4/7 seed 2 1465
+OK 2225/4/7 seed 3 493
+OK 2225/4/7 seed 4 808
+OK 2225/4/7 seed 5 422
+OK 2225/4/7 seed 6 1136
+OK 2225/4/7 seed 7 1333
+OK 2225/4/7 seed 8 485
+OK 2225/4/7 seed 9 1382
+OK 2225/4/7 seed 10 561
+OK 2225/4/7 seed 11 676
+OK 2225/4/7 seed 12 1058
+OK 2225/4/7 seed 13 493
+OK 2225/4/7 seed 14 423
+OK 2225/4/7 seed 15 1112
+OK 2225/4/7 seed 16 1309
+OK 2225/4/7 seed 17 2678
+OK 2225/4/7 seed 18 1269
+OK 2225/4/7 seed 19 784
+OK 2225/4/5 seed 0 490
+OK 2225/4/5 seed 1 312
+OK 2225/4/5 seed 2 329
+OK 2225/4/5 seed 3 185
+OK 2225/4/5 seed 4 726
+OK 1500/3/7 35
+OK 1500/4/7 47
+OK 1500/5/7 47
+OK 1800/3/7 66
+OK 1800/4/7 56
+OK 1800/5/7 74
+EXCLUSION OK sin-pescado
+EXCLUSION OK sin-carne
+EXCLUSION BLOQUEO sin-lacteos El recetario Keto aún no admite esta combinación de alimentación y exclusiones (desayuno: 3 disponibles; necesarias 7; tentempie: 5 disponibles; necesarias 7; cena: 5 disponibles; necesarias 7). Prueba la modalidad normal o retira alguna exclusión. No se generará un menú incompleto.
+EXCLUSION BLOQUEO sin-huevo El recetario Keto aún no admite esta combinación de alimentación y exclusiones (desayuno: 4 disponibles; necesarias 7). Prueba la modalidad normal o retira alguna exclusión. No se generará un menú incompleto.
+EXCLUSION OK sin-frutos-secos
+EXCLUSION OK sin-legumbres
+{"pass":31,"fail":0,"maxHC":28.6,"maxGap":0.04939325842696633,"maxMs":2678}

@@ -1,0 +1,7 @@
+OK: sardinas, aceite y huevos del ejemplo antiguo, sin mutar el menú guardado ni sus cálculos.
+OK: 162 etiquetas de los 54 ingredientes Keto.
+OK: el PDF de un menú antiguo reconstruye las etiquetas desde los ingredientes reales.
+OK: 1650 kcal, 3 tomas, 5 días: ingredientes y macros idénticos a 4.0.0
+OK: 2225 kcal, 3 tomas, 7 días: ingredientes y macros idénticos a 4.0.0
+OK: 2225 kcal, 4 tomas, 7 días: ingredientes y macros idénticos a 4.0.0
+OK: 1800 kcal, 5 tomas, 5 días: ingredientes y macros idénticos a 4.0.0

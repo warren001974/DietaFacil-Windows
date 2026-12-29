@@ -1,0 +1,87 @@
+rapidas [
+  {
+    nombre: 'Café con leche y galletas de avena con fruta',
+    cantidades: [
+      '≈ ½ taza pequeña de café (50 ml)',
+      '≈ 1 ¼ vasos de leche semidesnatada (225 ml)',
+      '≈ 5 galletas de avena de tamaño medio (75 g)',
+      '≈ 1 pera de tamaño mediano (150 g)'
+    ]
+  },
+  {
+    nombre: 'Pollo con pisto y arroz',
+    cantidades: [
+      '≈ 1 ½ filetes medianos de pechuga de pollo (160 g)',
+      '≈ ½ vaso de arroz en seco (90 g · seco)',
+      '≈ ¾ vaso de pisto preparado (150 g)',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  },
+  {
+    nombre: 'Queso fresco batido con pera y avena',
+    cantidades: [
+      'Queso fresco batido natural 0 %: 175 g',
+      '1 pera (150 g · comestibles)',
+      '≈ 2 cucharadas soperas de avena (20 g · seca)'
+    ]
+  },
+  {
+    nombre: 'Pasta con atún y tomate',
+    cantidades: [
+      '≈ 1 vaso de pasta en seco (90 g · seca)',
+      '≈ 2 latas pequeñas de atún escurridas (100 g · escurrido)',
+      '≈ ¾ vaso de tomate triturado (150 g)',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  }
+]
+tradicionales [
+  {
+    nombre: 'Bocadillo de lomo a la plancha',
+    cantidades: [
+      '≈ 3 rebanadas de pan (110 g)',
+      '≈ 1 filete fino de lomo de cerdo (90 g)',
+      '≈ ½ tomate de tamaño mediano (60 g)',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  },
+  {
+    nombre: 'Berenjenas rellenas de carne',
+    cantidades: [
+      'Berenjena: 250 g',
+      '≈ ½ bandeja de 400 g de carne picada de ternera (190 g)',
+      '≈ ⅔ vaso de tomate triturado (120 g)',
+      '≈ ½ cebolla de tamaño mediano (50 g)',
+      'Queso rallado: 20 g',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  },
+  {
+    nombre: 'Tostada de mantequilla y mermelada',
+    cantidades: [
+      '≈ ½ rebanada de pan (20 g)',
+      'Mantequilla: 10 g',
+      '≈ 1 ½ cucharadas de mermelada (20 g)',
+      '≈ 1 vaso de leche semidesnatada (200 ml)'
+    ]
+  },
+  {
+    nombre: 'Merluza a la vasca',
+    cantidades: [
+      '≈ 1 ración de merluza (170 g)',
+      'Guisantes: 80 g',
+      'Espárragos blancos: 80 g · escurridos',
+      '2 huevos (100 g)',
+      '≈ 1 patata mediana (150 g)',
+      'Ajo: 5 g',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  }
+]
+{
+  "items": 978,
+  "converted": 712,
+  "adjusted": 1028,
+  "meals": 40,
+  "alternatives": 6
+}

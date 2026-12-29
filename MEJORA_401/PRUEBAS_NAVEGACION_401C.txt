@@ -1,0 +1,162 @@
+=== ARRANQUE_342 ===
+OK: La aplicación solicita leer biblioteca nativa al arrancar
+OK: No crea Inicio con estado obsoleto antes de recibir la biblioteca
+OK: El inicio se monta una sola vez cuando llega el estado nativo
+OK: Perfil nativo se guarda antes de abrir el iframe (evita recarga inicial)
+OK: Leer la biblioteca no provoca una escritura nativa innecesaria
+OK: Objetivo recibe su estado antes del primer renderizado
+OK: Configuración recibe su estado antes del primer renderizado
+OK: El temporizador de seguridad no duplica el montaje después de iniciar
+OK: En primer arranque sin biblioteca se conserva la migración al archivo de Windows
+
+9 verificaciones de arranque 3.4.2 superadas.
+
+=== RENDIMIENTO_34 ===
+OK: Primer mensaje nativo solicita biblioteca
+OK: Inicio visible tras su carga
+OK: Inicio recibe su contexto al cargar y al recuperar el estado nativo
+OK: Mientras se carga Objetivo permanece visible Inicio
+OK: Objetivo reemplaza Inicio solamente cuando termina su carga
+OK: Las señales ready + load no duplican el mismo renderizado
+OK: Volver a Inicio no rehidrata datos iguales
+OK: Navegar sin cambios no fuerza escritura de biblioteca
+OK: Objetivo cacheado tampoco vuelve a inicializarse
+OK: Una modificación de objetivo sí escribe el estado persistente
+OK: Una modificación real sí vuelve a sincronizar Objetivo
+OK: La recarga real de un documento vuelve a recibir el contexto
+OK: Navegación repetida no añade guardados
+
+13 pruebas de navegación optimizada superadas.
+
+=== RECUPERACION_400 ===
+OK: Error nativo: no se abre una biblioteca vacía
+OK: Reintento solicita nueva lectura
+OK: Lectura recuperada sin sobreescribir datos
+OK: Respuesta duplicada no vuelve a inicializar
+OK: Sin respuesta nativa: no abre estado local obsoleto
+5 pruebas de recuperación de biblioteca superadas.
+
+=== ESTABILIDAD_400 ===
+OK: generación inicial real
+OK: fallo desde Configuración no borra el plan ni duplica el aviso
+OK: plan incompatible conservado pero no habilitado para el nuevo objetivo
+
+=== ESPERA_401 ===
+OK: indicador antes de calcular, dos frames, doble clic bloqueado y retirada al completar.
+OK: indicador retirado al fallar, plan anterior intacto y aviso visible.
+
+=== WORKER_401 ===
+OK: worker real y cálculo directo idénticos con semilla fija: alimentos
+OK: indicador permanece visible durante el cálculo y hasta confirmación del nuevo panel; doble clic y token incorrecto bloqueados.
+OK: error del worker conserva panel y estado, retira indicador.
+OK: worker real y cálculo directo idénticos con semilla fija: recetas
+OK: worker real y cálculo directo idénticos con semilla fija: keto
+OK: error de motor transportado por worker.
+
+=== COMPRA_396 ===
+OK Huevos: 500 g comestibles → 10 huevos aprox. → caja de 12
+OK Huevos: múltiplo de 6 y cantidades superiores a 12
+OK Leche: 900 ml → 1 l; no convierte masa a volumen
+OK Yogures: 625 g → 5 unidades en formatos de referencia
+OK Atún: 180 g escurridos → 3 latas; atún genérico sin inferencia
+OK Arroz: 350 g secos → 500 g; cocido sin conversión
+OK Legumbres cocidas: compra neta de referencia, no peso seco
+OK Patatas: 850 g → 1 kg orientativo con aviso de mermas
+OK Suma sin redondear a la baja y sin mutar el plan
+OK Unidades incompatibles y referencias distintas no se mezclan
+OK Macarrones, fideos, fideuá y espaguetis no se mezclan
+OK No sumar tomas de suplementos a los alimentos
+OK Sin plan o cantidades inválidas
+  líneas: 33 con cantidad de compra: 24
+OK Plan real: recetas rapidas recetas
+  líneas: 40 con cantidad de compra: 18
+OK Plan real: recetas tradicionales recetas
+  líneas: 32 con cantidad de compra: 24
+OK Plan real: alimentos rapidas alimentos
+  líneas: 33 con cantidad de compra: 24
+OK Plan real: ayuno rapidas recetas
+  líneas: 32 con cantidad de compra: 24
+OK Plan real: ayuno rapidas alimentos
+  líneas: 34 con cantidad de compra: 4
+OK Plan real: keto rapidas recetas
+19 pruebas de compra superadas.
+
+=== VISTA_COMPRA_396 ===
+OK renderizado y escape HTML
+OK impresión parcial
+OK seleccionar todo e impresión completa
+OK persistencia
+OK desmarcar y borrar
+5 pruebas de vista con DOM simulado superadas.
+
+=== CALORIAS_350 ===
+9 comprobaciones del objetivo automático superadas
+
+=== FLUJO_SUPLEMENTOS_392 ===
+OK recetas tradicionales 4 fuera fuera 6
+OK recetas rapidas 3 fuera fuera 5
+OK recetas rapidas 4 dentro dentro 4
+OK alimentos rapidas 3 dentro fuera 4
+OK alimentos rapidas 4 fuera fuera 5
+OK alimentos rapidas 4 solo solo 4
+
+=== PRESENTACION_401 ===
+OK: sardinas, aceite y huevos del ejemplo antiguo, sin mutar el menú guardado ni sus cálculos.
+OK: 162 etiquetas de los 54 ingredientes Keto.
+OK: el PDF de un menú antiguo reconstruye las etiquetas desde los ingredientes reales.
+
+=== CORRECCIONES ===
+OK: Firma original coincide con el perfil empleado
+OK: Cambio de calorías detectado antes de guardar o imprimir
+OK: Cambio de peso y restricciones detectado
+OK: Cambio del número de tomas y suplementos detectado
+OK: Orden equivalente de las restricciones no anula el menú
+OK: Ayuno por recetas: guarda, importa y recupera su submodo
+OK: Ayuno por alimentos: guarda, importa y recupera su submodo
+OK: Compra sin suplementos agrega todos los alimentos
+OK: Compra con proteína extra incluye sección sin inventar dosis
+OK: Creatina sola en Keto aparece sin gramos asignados
+OK: Importación válida de recetas, alimentos y Keto
+OK: Importación de menú anterior sin firma se migra con las opciones guardadas
+OK: Se rechazan calorías del objetivo alteradas
+OK: Se rechazan ingredientes inexistentes
+OK: Se rechazan gramos negativos o infinitos
+OK: Se rechazan totales nutricionales incoherentes
+OK: Se rechazan orígenes falsificados y menús de ejemplo
+OK: Se rechazan versiones de copia incompatibles
+OK: Se rechaza ayuno con horario inconsistente
+OK: Lote inválido rechazado sin devolver importación parcial
+
+20 pruebas de corrección superadas.
+
+=== INTEGRACION_391 ===
+OK alimentos rapidas 3 fuera fuera
+OK alimentos rapidas 3 dentro fuera
+OK alimentos rapidas 3 dentro dentro
+OK alimentos rapidas 4 dentro dentro
+OK recetas rapidas 4 fuera fuera
+OK recetas tradicionales 4 dentro fuera
+OK ayuno rapidas 4 fuera dentro
+OK keto rapidas 4 fuera fuera
+8/8
+OK creatina comercial independiente y 7 días
+OK bloqueo preventivo de una sola comida ordinaria
+OK bloqueo Keto de hidratos incompatibles
+
+=== NAVEGACION_401C ===
+OK: Inicio conserva cubierta mientras se carga el documento
+OK: Una carga about:blank no activa el panel
+OK: Una señal load no activa sin contexto aplicado
+OK: Una confirmación con token incorrecto no activa
+OK: Al confirmar, la cubierta sigue dos fotogramas después de activar Inicio
+OK: Objetivo mantiene Inicio visible durante carga y contexto
+OK: Objetivo cambia tras confirmación, no antes
+OK: Configuración descarta confirmación de otro panel
+OK: Regreso a un panel en caché no recarga ni reenvía contexto igual
+OK: Fallo de renderizado conserva panel anterior y libera cubierta
+OK: Timeout conserva panel anterior y descarta la confirmación tardía
+OK: Un segundo intento vuelve a solicitar contexto correctamente
+OK: Generación conserva ambos avisos hasta que Mi semana confirma sus comidas
+13 comprobaciones de coordinación superadas.
+
+FLUJO_APLICACION: fallo preexistente (espera motorPlan nulo). MASTER_38: tiempo límite.

@@ -1,0 +1,15 @@
+OK: Primer mensaje nativo solicita biblioteca
+OK: Inicio visible tras su carga
+OK: Inicio recibe su contexto al cargar y al recuperar el estado nativo
+OK: Mientras se carga Objetivo permanece visible Inicio
+OK: Objetivo reemplaza Inicio solamente cuando termina su carga
+OK: Las señales ready + load no duplican el mismo renderizado
+OK: Volver a Inicio no rehidrata datos iguales
+OK: Navegar sin cambios no fuerza escritura de biblioteca
+OK: Objetivo cacheado tampoco vuelve a inicializarse
+OK: Una modificación de objetivo sí escribe el estado persistente
+OK: Una modificación real sí vuelve a sincronizar Objetivo
+OK: La recarga real de un documento vuelve a recibir el contexto
+OK: Navegación repetida no añade guardados
+
+13 pruebas de navegación optimizada superadas.

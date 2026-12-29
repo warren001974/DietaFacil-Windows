@@ -1,0 +1,11 @@
+OK: La aplicación solicita leer biblioteca nativa al arrancar
+OK: No crea Inicio con estado obsoleto antes de recibir la biblioteca
+OK: El inicio se monta una sola vez cuando llega el estado nativo
+OK: Perfil nativo se guarda antes de abrir el iframe (evita recarga inicial)
+OK: Leer la biblioteca no provoca una escritura nativa innecesaria
+OK: Objetivo recibe su estado antes del primer renderizado
+OK: Configuración recibe su estado antes del primer renderizado
+OK: El temporizador de seguridad no duplica el montaje después de iniciar
+OK: En primer arranque sin biblioteca se conserva la migración al archivo de Windows
+
+9 verificaciones de arranque 3.4.2 superadas.

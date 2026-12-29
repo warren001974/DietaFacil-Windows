@@ -1,0 +1,62 @@
+colecciones [ 'economicas_sencillas', 'tradicionales' ]
+  kcal: 1500.8, 1501.2, 1500.1, 1500.3, 1500.2
+OK rapidas 1500 kcal 3 tomas
+  kcal: 1496.5, 1506, 1505.9, 1506.5, 1497
+OK rapidas 1500 kcal 4 tomas
+  kcal: 1510.9, 1530.8, 1572.1, 1571.9, 1540.5
+OK rapidas 1500 kcal 5 tomas
+  kcal: 1798.2, 1799.5, 1799.8, 1798.3, 1797.3
+OK rapidas 1800 kcal 3 tomas
+  kcal: 1801.3, 1800.3, 1807.8, 1830.8, 1802.7
+OK rapidas 1800 kcal 4 tomas
+  kcal: 1821.5, 1777, 1838.6, 1853, 1814.2
+OK rapidas 1800 kcal 5 tomas
+  kcal: 2223.2, 2223, 2225.1, 2220.7, 2223.9
+OK rapidas 2225 kcal 3 tomas
+  kcal: 2225.5, 2226.4, 2227.5, 2225.9, 2220.8
+OK rapidas 2225 kcal 4 tomas
+  kcal: 2228.1, 2251.3, 2240.1, 2225.2, 2226.9
+OK rapidas 2225 kcal 5 tomas
+FALLO rapidas 2800 kcal 3 tomas No hay combinación del recetario nuevo con raciones razonables para Lunes. Ajusta las tomas, restricciones u objetivo.
+  kcal: 2802.7, 2797.7, 2795.4, 2799.1, 2796.9
+OK rapidas 2800 kcal 4 tomas
+  kcal: 2798.3, 2796.9, 2801.2, 2802.3, 2800.6
+OK rapidas 2800 kcal 5 tomas
+  kcal: 1500.2, 1499.2, 1500.5, 1497.7, 1498
+OK tradicionales 1500 kcal 3 tomas
+  kcal: 1502.8, 1544.9, 1498.6, 1503.6, 1531.5
+OK tradicionales 1500 kcal 4 tomas
+  kcal: 1540, 1498, 1529.8, 1567.2, 1507.6
+OK tradicionales 1500 kcal 5 tomas
+  kcal: 1799.5, 1801, 1805.9, 1798.2, 1803.4
+OK tradicionales 1800 kcal 3 tomas
+  kcal: 1810.5, 1788, 1809.4, 1807.5, 1784.9
+OK tradicionales 1800 kcal 4 tomas
+  kcal: 1847, 1791.1, 1801, 1852.1, 1793.7
+OK tradicionales 1800 kcal 5 tomas
+  kcal: 2223.5, 2219, 2224.1, 2222.1, 2224.3
+OK tradicionales 2225 kcal 3 tomas
+  kcal: 2221.7, 2225.7, 2226.5, 2227, 2224.6
+OK tradicionales 2225 kcal 4 tomas
+  kcal: 2202.5, 2253.6, 2226.3, 2230.5, 2212.3
+OK tradicionales 2225 kcal 5 tomas
+FALLO tradicionales 2800 kcal 3 tomas No hay combinación del recetario nuevo con raciones razonables para Miércoles. Ajusta las tomas, restricciones u objetivo.
+FALLO tradicionales 2800 kcal 4 tomas No hay combinación del recetario nuevo con raciones razonables para Miércoles. Ajusta las tomas, restricciones u objetivo.
+  kcal: 2799.5, 2797.5, 2798.6, 2794, 2797.4
+OK tradicionales 2800 kcal 5 tomas
+OK Ayuno por recetas
+OK Por alimentos
+OK Ayuno por alimentos
+OK Keto 1500 kcal
+OK 7 días, 5 tomas, 2225 kcal, rapidas
+OK 7 días, 5 tomas, 2225 kcal, tradicionales
+OK Sin pescado
+{
+  "pass": 28,
+  "fail": 3,
+  "errors": [
+    "rapidas 2800 kcal 3 tomas: No hay combinación del recetario nuevo con raciones razonables para Lunes. Ajusta las tomas, restricciones u objetivo.",
+    "tradicionales 2800 kcal 3 tomas: No hay combinación del recetario nuevo con raciones razonables para Miércoles. Ajusta las tomas, restricciones u objetivo.",
+    "tradicionales 2800 kcal 4 tomas: No hay combinación del recetario nuevo con raciones razonables para Miércoles. Ajusta las tomas, restricciones u objetivo."
+  ]
+}

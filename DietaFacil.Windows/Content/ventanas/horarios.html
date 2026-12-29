@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Dieta Fácil 3.0 — Configurar ayuno intermitente</title>
+<style>
+:root{--green:#00452f;--green2:#006646;--dark:#002f22;--gold:#d7a429;--goldlight:#fae2a1;--ink:#063c29;--cream:#fffaf0;--sidebar:270px}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Segoe UI,Arial,sans-serif;color:var(--ink)}
+body{background:#f8f6f0}
+button,input{font:inherit}
+button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #e3ba37;outline-offset:3px}
+svg{display:block}
+.app{min-height:100vh;display:flex}
+.sidebar{position:sticky;top:0;height:100vh;width:var(--sidebar);flex:0 0 var(--sidebar);display:flex;flex-direction:column;z-index:5;background:linear-gradient(125deg,#004d37 0%,#002d22 50%,#003f2c 100%);color:white;box-shadow:4px 0 9px #001b1840;overflow:hidden}
+.brand{padding:12px 14px 5px;min-height:104px;display:flex;align-items:flex-start;justify-content:center;gap:6px;background:linear-gradient(120deg,#003c2e,#002c21);border-bottom-right-radius:27px}
+.brand-mark{width:59px;height:63px;flex:none;filter:drop-shadow(0 3px 2px #001d1699)}
+.brand-type{padding-top:12px;white-space:nowrap;letter-spacing:-1.1px;font:bold italic 26px/1.08 Georgia,serif;color:white;text-shadow:0 2px 1px #001e14}
+.brand-type em{color:#f7c64e;font-style:normal}
+.brand-type:after{content:"";display:block;height:3px;width:90px;margin:12px auto 0;border-radius:100%;background:#fffcf0;transform:rotate(-8deg)}
+.nav-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#b58f45 transparent;padding:13px 12px 3px}
+.group-label{margin:2px 7px 10px;color:#ffdb81;font-size:12px;font-weight:850;letter-spacing:.6px}
+.nav-item{display:flex;align-items:center;gap:13px;width:100%;margin:0 0 5px;min-height:46px;border:1px solid transparent;border-radius:15px;background:transparent;color:#fff;text-align:left;padding:5px 14px;font-size:17px;font-weight:650;line-height:1.15}
+.nav-item:hover{background:#ffffff1a}.nav-item.active{background:linear-gradient(115deg,#ffe09a,#f5c861);border-color:#ebba4d;color:#064329;box-shadow:0 3px 7px #03170c3e}.nav-item svg{width:25px;height:25px;flex:none;stroke:currentColor;stroke-width:2.2}
+.nav-divider{height:2px;margin:11px 11px 15px;background:linear-gradient(90deg,transparent,#e6ae4b 15% 85%,transparent)}
+.sidebar-photo{height:clamp(100px,24vh,290px);flex:0 0 auto;background:linear-gradient(0deg,#00372755,#00372705),url("../assets/imagenes-compartidas/05dea5a22baea1f4b398.webp") center bottom/cover no-repeat;pointer-events:none}
+.stage{position:relative;flex:1;min-width:0;min-height:100vh;padding:15px 20px 25px;isolation:isolate;background:linear-gradient(135deg,#fdfbf7f2,#fffdf9e8 46%,#f7f2e9f5),repeating-linear-gradient(125deg,#d2b97f22 0 2px,transparent 2px 132px),#f7f5f1}
+.stage:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.33;background:linear-gradient(133deg,transparent 19%,#b9985555 19.15%,transparent 19.4%),linear-gradient(32deg,transparent 53%,#ba914543 53.15%,transparent 53.4%),linear-gradient(152deg,transparent 80%,#c8a66655 80.15%,transparent 80.5%)}
+.window{position:relative;overflow:hidden;max-width:1170px;margin:0 auto;border:2px solid var(--gold);border-radius:23px;box-shadow:0 12px 32px #243b2e2c,0 0 0 2px #fff8ed inset;background:linear-gradient(125deg,#fffcf9ed,#fffdfbed)}
+.window:before{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;opacity:.23;background:repeating-linear-gradient(128deg,transparent 0 118px,#b3925550 119px,transparent 121px,transparent 323px)}
+.win-top{position:relative;z-index:1;min-height:62px;display:flex;align-items:center;gap:10px;padding:10px 22px;background:linear-gradient(90deg,#006b47,#00422f 55%,#006744);color:#fff;box-shadow:inset 0 2px 2px #ffffff60;border-bottom:2px solid #e8c472;font:700 24px Georgia,serif}
+.win-top svg{height:30px;width:30px;color:#ffdb79}
+.win-controls{margin-left:auto;display:flex;align-items:center;gap:26px;color:white;opacity:.95;font:500 24px Segoe UI,Arial}
+.win-controls span{display:block;line-height:1}
+.hero{position:relative;z-index:1;min-height:130px;display:flex;align-items:center;gap:25px;padding:16px 28px 15px;overflow:hidden;background:linear-gradient(103deg,#fffdfaef 0 66%,#f9efd8a8 100%);border-bottom:1px solid #eeddb3}
+.hero:after{content:"";position:absolute;right:-26px;top:-88px;width:440px;height:172px;border-bottom-left-radius:100% 120%;transform:rotate(5deg);background:linear-gradient(162deg,#00432f 0%,#00734d 55%,#003622 100%);border-bottom:7px solid #d2a431;box-shadow:0 6px 0 #e7d494;z-index:-1}
+.hero-icon{height:84px;width:84px;flex:none;filter:drop-shadow(0 3px 3px #8f7b5680)}
+.hero h1{font:bold clamp(28px,3.2vw,42px)/1.1 Georgia,serif;color:#063c27;margin:0 0 4px}
+.hero p{font-size:clamp(14px,1.4vw,19px);color:#1c2822;margin:0}
+.content{position:relative;z-index:1;padding:17px 22px 20px}
+.panel{margin-bottom:15px;background:linear-gradient(140deg,#fffefa,#fff9f2);border:1.8px solid #e1ad3b;border-radius:20px;box-shadow:0 5px 11px #45371620,inset 0 0 0 2px #ffffffad;overflow:hidden}
+.panel h2{display:flex;align-items:center;gap:15px;min-height:47px;padding:7px 21px;margin:0;color:white;background:linear-gradient(170deg,#00774e,#004631 56%,#006644);font:700 clamp(20px,2.2vw,30px) Georgia,serif;text-shadow:0 2px #002d20;border-bottom:1px solid #c79b2b}
+.panel h2 svg{height:33px;width:34px;stroke:#f6ce6a;stroke-width:2;flex:none}
+.pane-body{padding:14px 20px 17px}
+.protocol-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.protocol{position:relative;min-height:116px;border:1.8px solid #dad2c5;border-radius:18px;background:linear-gradient(#fffefd,#f9f6f2);color:#141b16;font-size:clamp(20px,2vw,29px);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 3px 6px #4b352326,inset 0 2px #fff;transition:background .16s,transform .16s,border-color .16s}
+.protocol:hover{transform:translateY(-2px);border-color:#cfac52}.protocol.active{border:2px solid #07833b;background:linear-gradient(125deg,#f2ffe7,#d3f3b3);box-shadow:0 3px 10px #0b6c3044,inset 0 0 0 2px #fff5a5}
+.protocol svg{width:37px;height:39px;color:#b47e18;stroke-width:2.2;filter:drop-shadow(1px 2px 1px #5c3d1d22)}.protocol .tick{position:absolute;top:-9px;right:-9px;display:none;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#008a13;color:white;font-size:24px;box-shadow:0 2px 4px #052c11aa}.protocol.active .tick{display:flex}
+.time-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;max-width:770px;margin:0 auto 10px}
+.time-field{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.time-field label{display:flex;align-items:center;gap:10px;white-space:nowrap;color:#132a1e;font-size:18px;font-weight:700}
+.time-field label svg{height:28px;width:28px;color:#005a3b;stroke-width:2.1}
+.time-field input{width:154px;padding:6px 10px;border:1.5px solid #c8ad7a;border-radius:11px;background:#fff;color:#122a20;text-align:center;font-weight:750;font-size:21px;box-shadow:0 3px 7px #3e34242c}
+.time-result{background:linear-gradient(110deg,#ecfacf,#e3f4bb);border-radius:11px;padding:10px 17px;display:flex;align-items:center;gap:15px;font-size:17px;color:#173b20;line-height:1.3}
+.time-result svg{width:27px;height:27px;flex:none;color:#45961a}.small-meta{margin:7px 5px 0;color:#587261;font-size:13px}
+.reminders{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.reminder-col{display:grid;gap:10px}.reminder-col+ .reminder-col{border-left:1.5px solid #d8ae54;padding-left:22px}
+.reminder{display:flex;align-items:flex-start;gap:12px;font-size:17px;line-height:1.25;color:#19271f;cursor:pointer}.reminder input{appearance:none;flex:none;margin:0;width:24px;height:24px;border:2px solid #476552;border-radius:6px;background:#fff;position:relative;cursor:pointer}.reminder input:checked{background:linear-gradient(#28b224,#00861f);border-color:#008a26}.reminder input:checked:after{content:"";position:absolute;top:3px;left:5px;width:10px;height:6px;transform:rotate(-45deg);border-left:3px solid white;border-bottom:3px solid white}
+.info{display:flex;align-items:center;gap:17px;background:linear-gradient(110deg,#fff4d4,#fff9ea);border:1.4px solid #e3b43c;padding:12px 19px;border-radius:14px;font-size:15px;line-height:1.34;color:#222b22;box-shadow:0 2px 6px #3f2c1a1c}.info svg{width:31px;height:31px;flex:none;color:#b17c22}.info strong{color:#073f2a}
+.actions{display:flex;justify-content:center;align-items:center;gap:23px;margin:18px 0 0}.action{min-height:57px;display:flex;align-items:center;justify-content:center;gap:11px;padding:8px 29px;border:2px solid #d6a32c;border-radius:100px;background:linear-gradient(#fffdfa,#f5efe6);box-shadow:0 4px 8px #413e2d36,inset 0 2px #fff;min-width:250px;color:#1b251e;font-size:22px;font-weight:700}.action svg{width:27px;height:27px}.action.primary{min-width:345px;background:linear-gradient(170deg,#0b9a55,#005438 65%,#003e2b);color:#fff;text-shadow:0 1px #00331d}.action.primary svg{color:#fff}.action:hover{filter:brightness(1.06)}
+.banner-message{display:none;margin-top:13px;padding:12px 14px;border:1px solid #d3ab54;border-radius:12px;background:#f1fae6;color:#17462a;font-size:14px;line-height:1.4}.banner-message.show{display:block}.banner-message.error{background:#fff1e9;border-color:#cc644e;color:#a22f21}
+.time-control{display:flex;align-items:center;justify-content:space-between;width:154px;border:1.5px solid #c8ad7a;border-radius:11px;background:#fff;box-shadow:0 3px 7px #3e34242c;overflow:hidden}
+.time-field .time-control input{width:120px;padding:6px 8px;border:0;border-radius:0;text-align:center;box-shadow:none;background:transparent;outline:none}
+.time-field .time-control:focus-within{outline:3px solid #e3ba37;outline-offset:2px}
+.time-spin{display:grid;grid-template-rows:1fr 1fr;align-self:stretch;padding-right:5px}
+.time-spin button{border:0;background:transparent;color:#055b39;width:22px;padding:0;line-height:13px;font-size:13px;font-weight:bold;cursor:pointer}
+.time-spin button:hover{background:#f1e2b8}
+@media(max-width:1200px){:root{--sidebar:235px}.brand{min-height:92px}.brand-type{font-size:22px}.brand-mark{height:55px;width:51px}.nav-item{font-size:15px;min-height:43px}.stage{padding:10px 12px}.hero{min-height:112px}.content{padding:12px 15px}.protocol{min-height:105px}.pane-body{padding:12px 15px}.panel{margin-bottom:11px}}
+@media(max-width:1100px){.time-row{grid-template-columns:1fr;max-width:470px;gap:9px}.time-field{gap:22px}.time-field label{flex:1}.hero:after{opacity:.75}}
+@media(max-width:850px){:root{--sidebar:206px}.nav-item{font-size:13px;gap:8px;padding:7px}.nav-item svg{width:22px;height:22px}.brand-type{font-size:18px}.brand-mark{width:40px;height:47px}.hero h1{font-size:26px}.protocol-grid{gap:8px}.protocol{min-height:95px;font-size:18px}.protocol svg{width:32px}.reminders{grid-template-columns:1fr}.reminder-col+.reminder-col{border:0;padding:9px 0 0}.actions{gap:11px}.action{min-width:0;font-size:16px}.action.primary{min-width:0}}
+@media(max-height:850px){.sidebar-photo{height:87px}.brand{min-height:77px;padding:7px 9px 2px}.brand-mark{height:46px;width:43px}.brand-type{font-size:20px;padding-top:8px}.nav-scroll{padding-top:7px}.nav-item{min-height:38px;margin-bottom:1px}.group-label{font-size:11px;margin-bottom:5px}.nav-divider{margin:7px 8px 10px}.win-top{min-height:48px;font-size:21px}.hero{min-height:95px;padding:10px 22px}.hero-icon{height:67px;width:67px}.hero h1{font-size:31px}.content{padding:9px 15px}.panel{margin-bottom:10px}.panel h2{min-height:39px;font-size:23px}.panel h2 svg{height:27px;width:28px}.pane-body{padding:10px 14px 12px}.protocol{min-height:89px;gap:2px}.protocol svg{height:32px;width:31px}.time-field label{font-size:16px}.time-field input{font-size:18px}.time-result{padding:7px 12px;font-size:15px}.reminder{font-size:14px}.reminder-col{gap:7px}.reminder input{width:20px;height:20px}.info{padding:8px 12px;font-size:13px}.actions{margin-top:11px}.action{min-height:49px;font-size:18px}}
+@media(max-width:600px){.app{display:block}.sidebar{position:relative;width:100%;height:auto;max-height:none}.brand{min-height:64px}.nav-scroll{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.group-label,.nav-divider{grid-column:1/-1}.nav-item{min-height:38px}.sidebar-photo{display:none}.stage{min-height:0}.hero:after{display:none}.hero{gap:12px}.hero-icon{width:46px;height:46px}.hero h1{font-size:22px}.hero p{font-size:12px}.protocol-grid{grid-template-columns:1fr 1fr}.time-field{flex-wrap:wrap}.time-field input{width:145px}.win-top{font-size:20px}.content{padding:12px}.panel h2{font-size:20px}.actions{flex-direction:column}.action,.action.primary{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="apple" viewBox="0 0 64 68"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M31 20C20 7 7 17 8 34c1 16 14 26 23 22 10 5 23-8 24-24 2-16-13-23-24-12Z"/><path d="M31 20c3-11 12-16 19-14-3 11-11 17-19 14Z"/><path d="M31 20c-2-4-3-8-2-13"/></g><path fill="#fff" d="M22 29h4v16h-4zM29 29h4v16h-4zM36 29h4v16h-4z"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="10" cy="13" r="8" fill="none" stroke="currentColor"/><circle cx="10" cy="13" r="4" fill="none" stroke="currentColor"/><path d="M10 13 21 2M15 2h6v6" stroke="currentColor" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="m9.5 2-.4 2.3-2.1 1-2.1-1.1-2 3.3 1.7 1.5v2.1l-1.8 1.5 2 3.4 2.2-1 2.1 1 .4 2.5h4l.4-2.5 2.2-1 2.1 1 2-3.4-1.7-1.5V9l1.7-1.5-2-3.4-2.1 1.1-2.2-1L13.5 2z" transform="translate(0 1)" fill="none" stroke="currentColor" stroke-linejoin="round"/><circle cx="11.5" cy="11.5" r="3" fill="none" stroke="currentColor"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor"/><path d="M7 2v6M17 2v6M3 10h18" fill="none" stroke="currentColor"/><path d="m8 16 3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="cart" viewBox="0 0 24 24"><path d="M2 3h3l2.5 13h12l2-9H6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="21" r="1.2"/><circle cx="19" cy="21" r="1.2"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2 6h8l2 2h10v13H2z" stroke="currentColor" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M3 3h16l2 3v15H3zM7 3v7h10V3M7 21v-8h10v8" stroke="currentColor" fill="none" stroke-linejoin="round"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H3V9h18v9h-3M6 14h12v8H6z" fill="none" stroke="currentColor" stroke-linejoin="round"/></symbol>
+<symbol id="clock" viewBox="0 0 64 64"><defs><linearGradient id="cgold"><stop stop-color="#9c6708"/><stop offset=".48" stop-color="#ffe6a2"/><stop offset="1" stop-color="#b17a16"/></linearGradient></defs><circle cx="32" cy="33" r="28" fill="#fffaf0" stroke="url(#cgold)" stroke-width="5"/><circle cx="32" cy="33" r="21" fill="none" stroke="#d6ab44" stroke-width="1.5"/><path d="M32 15v4M32 47v4M14 33h4M46 33h4M32 33V21l-7 16" fill="none" stroke="#075d3a" stroke-width="3.2" stroke-linecap="round"/><circle cx="32" cy="33" r="3" fill="#d5a334"/><path d="M22 2h20M28 2v5M39 2v5" stroke="#aa7b14" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="hourglass" viewBox="0 0 48 48"><path d="M12 5h24M12 43h24M15 6v4c0 7 9 10 9 14s-9 7-9 14v4M33 6v4c0 7-9 10-9 14s9 7 9 14v4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M17 13h14l-7 8zM17 38l7-8 7 8" fill="currentColor" opacity=".65"/></symbol>
+<symbol id="sliders" viewBox="0 0 48 48"><path d="M6 12h36M6 24h36M6 36h36" stroke="currentColor" fill="none" stroke-width="2.8" stroke-linecap="round"/><circle cx="17" cy="12" r="4" fill="#ffefb0" stroke="currentColor" stroke-width="2.8"/><circle cx="31" cy="24" r="4" fill="#ffefb0" stroke="currentColor" stroke-width="2.8"/><circle cx="21" cy="36" r="4" fill="#ffefb0" stroke="currentColor" stroke-width="2.8"/></symbol>
+<symbol id="info" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M18 15v10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="10" r="2" fill="currentColor"/></symbol>
+<symbol id="cancel" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" stroke="currentColor" stroke-width="2" fill="none"/><path d="m11 11 8 8M19 11l-8 8" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="utensils" viewBox="0 0 30 30"><path d="M6 3v10M12 3v10M3 3v8c0 4 12 4 12 0V3M9 14v13M23 3c-8 7-6 14 0 15v9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+</svg>
+<div class="app">
+<aside class="sidebar" aria-label="Barra lateral de Dieta Fácil">
+  <div class="brand"><svg class="brand-mark" viewBox="0 0 64 68" style="color:#f3d281"><use href="#apple"/></svg><div class="brand-type">Dieta Fácil <em>3.0</em></div></div>
+  <nav class="nav-scroll" aria-label="Navegación principal">
+    <div class="group-label">NAVEGACIÓN PRINCIPAL</div>
+    <button class="nav-item" type="button" data-nav="Inicio y perfil"><svg><use href="#home"/></svg>Inicio y perfil</button>
+    <button class="nav-item" type="button" data-nav="Objetivo diario"><svg><use href="#target"/></svg>Objetivo diario</button>
+    <button class="nav-item active" type="button" aria-current="page" data-nav="Configuración"><svg><use href="#gear"/></svg>Configuración</button>
+    <button class="nav-item" type="button" data-nav="Mi semana"><svg><use href="#calendar"/></svg>Mi semana</button>
+    <button class="nav-item" type="button" data-nav="Lista de la compra"><svg><use href="#cart"/></svg>Lista de la compra</button>
+    <div class="nav-divider"></div><div class="group-label">GESTIÓN DE MENÚS</div>
+    <button class="nav-item" type="button" data-nav="Mis menús guardados"><svg><use href="#folder"/></svg>Mis menús guardados</button>
+    <div class="nav-divider"></div><div class="group-label">HERRAMIENTAS</div>
+    <button class="nav-item" type="button" data-nav="Guardar menú"><svg><use href="#save"/></svg>Guardar menú</button>
+    <button class="nav-item" type="button" data-nav="Imprimir menú"><svg><use href="#print"/></svg>Imprimir menú</button>
+  </nav>
+  <div class="sidebar-photo" aria-hidden="true"></div>
+</aside>
+<main class="stage" id="mainContent">
+  <div class="window">
+    <header class="win-top"><svg aria-hidden="true"><use href="#gear"/></svg>Configuración<div class="win-controls" aria-hidden="true"><span>−</span><span>□</span><span>×</span></div></header>
+    <div class="hero"><svg class="hero-icon" aria-hidden="true"><use href="#clock"/></svg><div><h1>Configurar ayuno intermitente</h1><p>Define tu protocolo, horarios y recomendaciones de seguridad.</p></div></div>
+    <div class="content">
+      <section class="panel" aria-labelledby="titleProtocol"><h2 id="titleProtocol"><svg aria-hidden="true"><use href="#calendar"/></svg>Protocolo de ayuno</h2>
+        <div class="pane-body protocol-grid" role="group" aria-label="Selecciona protocolo de ayuno">
+          <button type="button" class="protocol" data-protocol="12:12" aria-pressed="false"><svg aria-hidden="true"><use href="#hourglass"/></svg>12:12<span class="tick" aria-hidden="true">✓</span></button>
+          <button type="button" class="protocol active" data-protocol="14:10" aria-pressed="true"><svg aria-hidden="true"><use href="#hourglass"/></svg>14:10<span class="tick" aria-hidden="true">✓</span></button>
+          <button type="button" class="protocol" data-protocol="16:8" aria-pressed="false"><svg aria-hidden="true"><use href="#hourglass"/></svg>16:8<span class="tick" aria-hidden="true">✓</span></button>
+          <button type="button" class="protocol" data-protocol="Personalizado" aria-pressed="false"><svg aria-hidden="true"><use href="#sliders"/></svg>Personalizado<span class="tick" aria-hidden="true">✓</span></button>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="titleWindow"><h2 id="titleWindow"><svg aria-hidden="true"><use href="#clock"/></svg>Ventana para comer</h2>
+        <div class="pane-body">
+          <div class="time-row">
+            <div class="time-field"><label for="startTime"><svg aria-hidden="true"><use href="#calendar"/></svg>Hora de inicio</label><span class="time-control"><input id="startTime" type="text" inputmode="numeric" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" value="10:00" aria-describedby="durationSummary" required><span class="time-spin"><button type="button" data-shift="start" data-minutes="15" aria-label="Adelantar hora de inicio 15 minutos">▲</button><button type="button" data-shift="start" data-minutes="-15" aria-label="Retrasar hora de inicio 15 minutos">▼</button></span></span></div>
+            <div class="time-field"><label for="endTime"><svg aria-hidden="true"><use href="#calendar"/></svg>Hora de fin</label><span class="time-control"><input id="endTime" type="text" inputmode="numeric" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" value="20:00" aria-describedby="durationSummary" required><span class="time-spin"><button type="button" data-shift="end" data-minutes="15" aria-label="Adelantar hora de fin 15 minutos">▲</button><button type="button" data-shift="end" data-minutes="-15" aria-label="Retrasar hora de fin 15 minutos">▼</button></span></span></div>
+          </div>
+          <div class="time-result" aria-live="polite"><svg aria-hidden="true"><use href="#utensils"/></svg><span id="windowSummary">Tu ventana de alimentación será de <strong>10:00 a 20:00</strong>.</span></div>
+          <p class="small-meta" id="durationSummary">10 horas de alimentación · 14 horas de ayuno.</p>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="titleSafety"><h2 id="titleSafety"><svg aria-hidden="true"><use href="#info"/></svg>Recordatorios y seguridad</h2>
+        <div class="pane-body reminders">
+          <div class="reminder-col">
+            <label class="reminder"><input id="rememberWater" type="checkbox" checked>Beber agua durante el ayuno</label>
+            <label class="reminder"><input id="rememberDrinks" type="checkbox" checked>Tomar café o infusiones sin azúcar</label>
+          </div>
+          <div class="reminder-col">
+            <label class="reminder"><input id="rememberStop" type="checkbox">Detener el ayuno si te encuentras mal</label>
+            <label class="reminder"><input id="rememberCaution" type="checkbox">Evitar ayunos prolongados sin supervisión profesional</label>
+          </div>
+        </div>
+      </section>
+      <div class="info" role="note"><svg aria-hidden="true"><use href="#info"/></svg><span><strong>Información orientativa.</strong> Si tienes patologías, embarazo, medicación o antecedentes médicos, consulta con un profesional antes de realizar ayuno intermitente.</span></div>
+      <div class="actions"><button class="action" type="button" id="cancelBtn"><svg aria-hidden="true"><use href="#cancel"/></svg>Cancelar</button><button class="action primary" type="button" id="applyBtn"><svg aria-hidden="true"><use href="#calendar"/></svg>Aplicar horarios</button></div>
+      <div id="message" class="banner-message" aria-live="polite" role="status"></div>
+    </div>
+  </div>
+</main>
+</div>
+<script>
+(function(){'use strict';
+  const key='dieta-facil-3-demo-ayuno-horarios';
+  const $=id=>document.getElementById(id);
+  const defaults={protocol:'14:10',start:'10:00',end:'20:00',water:true,drinks:true,stop:false,caution:false};
+  const state={...defaults};let confirmed={...defaults};
+  const fields=[['water','rememberWater'],['drinks','rememberDrinks'],['stop','rememberStop'],['caution','rememberCaution']];
+  const parseTime=v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v)?Number(v.slice(0,2))*60+Number(v.slice(3,5)):null;
+  const timeString=n=>`${String(Math.floor((n+1440)%1440/60)).padStart(2,'0')}:${String((n+1440)%60).padStart(2,'0')}`;
+  function message(t,bad=false){const el=$('message');el.textContent=t;el.className='banner-message show'+(bad?' error':'');}
+  function clearMessage(){$('message').className='banner-message';$('message').textContent='';}
+  function calc(){const start=parseTime(state.start),end=parseTime(state.end);if(start===null||end===null)return null;const eat=(end-start+1440)%1440;return eat===0?null:{eat,fast:1440-eat,overnight:end<start};}
+  function fmtDuration(n){return Number.isInteger(n/60)?`${n/60} horas`:`${Math.floor(n/60)} h ${n%60} min`;}
+  function render(){
+    document.querySelectorAll('.protocol').forEach(btn=>{const on=btn.dataset.protocol===state.protocol;btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',on?'true':'false');});
+    $('startTime').value=state.start;$('endTime').value=state.end;
+    fields.forEach(([k,id])=>{$(id).checked=!!state[k]});
+    const d=calc();
+    if(!d){$('windowSummary').textContent='Elige dos horas distintas para configurar una ventana válida.';$('durationSummary').textContent='La hora de inicio y la hora de fin no pueden coincidir.';$('applyBtn').disabled=true;}
+    else{$('windowSummary').innerHTML=`Tu ventana de alimentación será de <strong>${state.start} a ${state.end}${d.overnight?' (día siguiente)':''}</strong>.`;$('durationSummary').textContent=`${fmtDuration(d.eat)} de alimentación · ${fmtDuration(d.fast)} de ayuno.`;$('applyBtn').disabled=false;}
+  }
+  function chooseProtocol(protocol){
+    clearMessage();state.protocol=protocol;
+    const eat={'12:12':12,'14:10':10,'16:8':8}[protocol];
+    if(eat){const end=parseTime(state.end)??1200;state.start=timeString(end-eat*60);}
+    render();
+  }
+  document.querySelectorAll('.protocol').forEach(btn=>btn.addEventListener('click',()=>chooseProtocol(btn.dataset.protocol)));
+  ['startTime','endTime'].forEach((id)=>$(id).addEventListener('input',()=>{state.start=$('startTime').value;state.end=$('endTime').value;state.protocol='Personalizado';clearMessage();render()}));
+  document.querySelectorAll('[data-shift]').forEach(btn=>btn.addEventListener('click',()=>{const field=btn.dataset.shift;const value=parseTime(state[field])??parseTime(confirmed[field])??600;state[field]=timeString(value+Number(btn.dataset.minutes));state.protocol='Personalizado';clearMessage();render()}));
+  fields.forEach(([k,id])=>$(id).addEventListener('change',()=>{state[k]=$(id).checked;clearMessage()}));
+  $('applyBtn').addEventListener('click',()=>{
+    const d=calc();if(!d){message('Indica una ventana de alimentación válida, con horas de inicio y fin diferentes.',true);return;}
+    confirmed={...state};try{localStorage.setItem(key,JSON.stringify(confirmed));}catch(e){}
+    message(`Horario aplicado en este prototipo: ${state.start}–${state.end} · ${fmtDuration(d.eat)} para comer y ${fmtDuration(d.fast)} de ayuno. Se conectará con el menú real durante la integración.`);
+  });
+  $('cancelBtn').addEventListener('click',()=>{Object.assign(state,confirmed);render();message('Cambios descartados. Se mantienen los horarios confirmados anteriormente.');});
+  document.querySelectorAll('[data-nav]').forEach(btn=>btn.addEventListener('click',()=>{
+    const name=btn.dataset.nav;
+    if(name==='Configuración')message('Ya estás en la configuración del ayuno intermitente.');
+    else if(name==='Guardar menú'||name==='Imprimir menú')message('Primero debes generar un menú. Este archivo es solo el prototipo de la configuración.');
+    else message(`La navegación a «${name}» se conectará cuando integremos los paneles HTML.`);
+  }));
+  try{const saved=JSON.parse(localStorage.getItem(key));if(saved && typeof saved==='object' && parseTime(saved.start)!==null && parseTime(saved.end)!==null){const p=['12:12','14:10','16:8','Personalizado'].includes(saved.protocol)?saved.protocol:'Personalizado';confirmed={...defaults,...saved,protocol:p};Object.assign(state,confirmed);}}catch(e){}
+  render();
+})();
+</script>
+<script>window.DF3_MODAL="horarios";</script><script src="../puente.js"></script></body>
+</html>

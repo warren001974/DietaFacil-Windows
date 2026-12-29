@@ -1,0 +1,47 @@
+OK recetas rapidas recetas 20 tomas; composición y cantidades idénticas
+[
+  '≈ 1 yogur natural (125 g)',
+  '≈ 1 ½ puñados grandes de fresas (150 g)',
+  '≈ ½ puñado pequeño de almendras (15 g)',
+  '≈ 4 cucharadas soperas de avena (40 g · seca)'
+]
+OK recetas tradicionales recetas 20 tomas; composición y cantidades idénticas
+[
+  '≈ 2 ½ rebanadas de pan de pueblo (80 g)',
+  'Tomate: 100 g',
+  '≈ 1 ½ cucharadas rasas de aceite de oliva virgen extra (15 g)'
+]
+OK alimentos rapidas alimentos 20 tomas; composición y cantidades idénticas
+[
+  '≈ 1 huevo mediano (55 g)',
+  '≈ ⅔ vaso de claras (130 g)',
+  '≈ 4 ½ cucharadas soperas de avena (45 g · seco)',
+  '≈ 1 ¼ puñados de fresas (150 g)'
+]
+OK ayuno rapidas recetas 20 tomas; composición y cantidades idénticas
+[
+  '≈ 1 yogur natural (125 g)',
+  '≈ 1 ½ puñados grandes de fresas (150 g)',
+  '≈ ½ puñado pequeño de almendras (15 g)',
+  '≈ 4 cucharadas soperas de avena (40 g · seca)'
+]
+OK ayuno rapidas alimentos 20 tomas; composición y cantidades idénticas
+[
+  '≈ 1 huevo mediano (55 g)',
+  '≈ ⅔ vaso de claras (130 g)',
+  '≈ 4 ½ cucharadas soperas de avena (45 g · seco)',
+  '≈ 1 ¼ puñados de fresas (150 g)'
+]
+OK keto rapidas recetas 20 tomas; composición y cantidades idénticas
+[
+  'Huevo entero sin cáscara, crudo: 132 g',
+  'Col rizada fresca cruda: 66 g · crudo',
+  'Queso parmesano curado: 22 g',
+  '≈ 1 ½ cucharaditas de aceite de oliva (7,7 g)'
+]
+{
+  "meals": 120,
+  "items": 476,
+  "oldConverted": 404,
+  "newConverted": 408
+}

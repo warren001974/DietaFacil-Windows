@@ -1,0 +1,6 @@
+OK: worker real y cálculo directo idénticos con semilla fija: alimentos
+OK: indicador permanece visible durante el cálculo y hasta confirmación del nuevo panel; doble clic y token incorrecto bloqueados.
+OK: error del worker conserva panel y estado, retira indicador.
+OK: worker real y cálculo directo idénticos con semilla fija: recetas
+OK: worker real y cálculo directo idénticos con semilla fija: keto
+OK: error de motor transportado por worker.

@@ -1,0 +1,15 @@
+colecciones [ 'economicas_sencillas', 'tradicionales' ]
+  kcal: 2800.4, 2798.4, 2792.1, 2785.5, 2785.5
+OK tradicionales 2800 kcal 5 tomas
+OK Ayuno por recetas
+OK Por alimentos
+OK Ayuno por alimentos
+OK Keto 1500 kcal
+OK 7 días, 5 tomas, 2225 kcal, rapidas
+OK 7 días, 5 tomas, 2225 kcal, tradicionales
+OK Sin pescado
+{
+  "pass": 8,
+  "fail": 0,
+  "errors": []
+}

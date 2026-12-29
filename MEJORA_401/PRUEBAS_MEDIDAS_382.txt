@@ -1,0 +1,85 @@
+rapidas [
+  {
+    nombre: 'Yogur con fresas y almendras',
+    cantidades: [
+      '≈ 1 yogur natural (125 g)',
+      '≈ 1 ½ puñados grandes de fresas (150 g)',
+      '≈ ½ puñado pequeño de almendras (15 g)',
+      '≈ 9 cucharadas de avena (90 g · seca)'
+    ]
+  },
+  {
+    nombre: 'Jamón fresco de cerdo con arroz y verduras',
+    cantidades: [
+      'Jamón fresco: 190 g',
+      '≈ ⅔ vaso de arroz en seco (100 g)',
+      '≈ 1 ½ puñados grandes de verduras congeladas (150 g)',
+      '≈ 3 cucharaditas de aceite (15 g)'
+    ]
+  },
+  {
+    nombre: 'Bebida de soja con cereales y manzana',
+    cantidades: [
+      '≈ 1 vaso de bebida de soja (200 ml)',
+      '≈ 1 vaso de copos de maíz (30 g)',
+      '≈ 1 manzana (150 g)'
+    ]
+  },
+  {
+    nombre: 'Pavo con macarrones y tomate',
+    cantidades: [
+      '≈ 1 ración de filete de pavo (120 g)',
+      '≈ ¾ vaso de macarrones en seco (75 g · secos)',
+      '≈ ⅔ vaso de tomate triturado (120 g)',
+      '≈ 3 cucharaditas de aceite (15 g)'
+    ]
+  }
+]
+tradicionales [
+  {
+    nombre: 'Mollete con jamón y tomate',
+    cantidades: [
+      '≈ 1 ½ molletes medianos (120 g)',
+      '≈ 2 lonchas de jamón serrano (35 g)',
+      '≈ ½ tomate de tamaño mediano (80 g)',
+      '≈ 3 cucharaditas de aceite (15 g)'
+    ]
+  },
+  {
+    nombre: 'Arroz caldoso con pescado',
+    cantidades: [
+      '≈ ⅔ vaso de arroz en seco (100 g · seco)',
+      'Merluza: 210 g',
+      '≈ ½ tomate de tamaño mediano (80 g)',
+      '≈ ½ pimiento de tamaño mediano (60 g)',
+      '≈ ½ cebolla de tamaño mediano (50 g)',
+      '≈ 1 ½ vasos de caldo de pescado (300 ml)',
+      '≈ 3 cucharaditas de aceite (15 g)'
+    ]
+  },
+  {
+    nombre: 'Yogur natural y plátano + Naranja',
+    cantidades: [
+      '≈ 1 yogur natural (125 g)',
+      '1 plátano (120 g)',
+      '≈ 1 naranja (160 g) · acompañamiento'
+    ]
+  },
+  {
+    nombre: 'Tortilla de ajos tiernos',
+    cantidades: [
+      '2 huevos (100 g)',
+      'Ajos tiernos: 100 g',
+      '≈ 3 rebanadas de pan (110 g)',
+      'Tomate: 100 g',
+      '≈ 3 cucharaditas de aceite (15 g)'
+    ]
+  }
+]
+{
+  "items": 978,
+  "converted": 766,
+  "adjusted": 1028,
+  "meals": 40,
+  "alternatives": 4
+}

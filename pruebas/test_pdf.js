@@ -1,0 +1,15 @@
+const fs=require('fs'),assert=require('assert'),vm=require('vm'),path=require('path');
+const src=fs.readFileSync(path.join(__dirname,'../DietaFacil.Windows/Content/aplicacion.js'),'utf8');
+const code=src.slice(src.indexOf(' function escapeHtml('),src.indexOf(' function openPrintPreview('));
+const m=(kcal,proteinas=10,hidratos=20,grasas=5)=>({kcal,proteinas,hidratos,grasas});
+const food={toma:'Comida',nombre:'Pollo con arroz',cantidades:['1 filete (150 g · HEREDADO_PENDIENTE_REVISION)','½ vaso de arroz (70 g · seco)'],macros:m(500),pasos:['Cocinar.']};
+const shake={toma:'Suplementos',slot:'supp',suplemento:true,nombre:'Batido de proteína',cantidades:['Según etiqueta'],macros:m(126,24,3,2)};
+let plan={modalidad:'alimentos',objetivo:{calorias:1000},configuracion:{tomas:3,contabilizacion:'fuera'},dias:[{dia:'Lunes',tomas:[food,food],extraSuplementos:shake,macros:m(1126,44,43,12)}]};
+const c={window:{DF3_MOTOR29:{displayPlan:p=>p}},planSnapshot:()=>structuredClone(plan)};vm.createContext(c);vm.runInContext(code,c);
+let html=c.renderPrintDocument('<Ana>');assert(html.includes('&lt;Ana&gt;'));assert(!html.includes('HEREDADO_PENDIENTE_REVISION'));assert(html.includes('Alimentación: 1000 kcal'));assert(html.includes('Suplementación: 126 kcal'));assert(html.includes('El plan guardado suma'));assert(!html.includes('Prototipo'));
+plan.dias[0].tomas=[food,shake];plan.dias[0].extraSuplementos=null;plan.dias[0].macros=m(626);html=c.renderPrintDocument();assert(html.includes('1 toma de suplementación'));assert(html.includes('Toma de suplementación'));assert(!html.includes('El plan guardado suma'));
+plan.dias[0].extraSuplementos=[{...shake,nombre:'Creatina',macros:m(0,0,0,0)},{...shake,nombre:'Batido de hidratos',macros:m(200,0,50,0)}];plan.dias[0].macros=m(826,34,73,null);html=c.renderPrintDocument();assert(html.includes('Creatina'));assert(html.includes('Suplementación: 326 kcal'));assert(html.includes('Grasas — g'));
+plan.modalidad='ayuno';plan.protocoloAyuno={start:'12:00',end:'20:00'};assert(c.renderPrintDocument().includes('12:00–20:00'));
+plan.modalidad='keto';assert(c.renderPrintDocument().includes('Keto'));
+console.log('5 escenarios de representación HTML: correctos. No ejecutan el motor ni WebView2.');
+if(process.argv[2])fs.writeFileSync(process.argv[2],html);

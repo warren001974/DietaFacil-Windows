@@ -1,0 +1,11 @@
+DIETA FÁCIL WINDOWS 4.0.3 — CONSOLIDACIÓN
+
+1. Exporta una copia de tus menús y conserva la versión 4.0.2 aprobada.
+2. Extrae este ZIP completo en una carpeta nueva.
+3. Ejecuta 01_CREAR_INSTALADOR_WINDOWS.cmd con .NET SDK 10 e Inno Setup instalados.
+4. Comprueba el resultado de compilación y si desaparece MSB3277 (WindowsBase).
+5. Prueba SALIDA_PUBLICACION\DietaFacil.exe. El título indica 4.0.3 · consolidación. No ejecutes simultáneamente otra instancia.
+6. Comprueba arranque, navegación, generación y recuperación de un menú antiguo. Si todo funciona, instala el EXE de INSTALADORES.
+7. Conserva este proyecto fuente y el instalador definitivo cuando lo valides.
+
+El diseño aprobado, el motor, los catálogos y SQLite no cambian. Tampoco cambian AppId, origen virtual ni ubicación de datos. No se incluyen binarios antiguos. Se intenta resolver MSB3277 excluyendo solo la referencia WPF de WebView2 en WinForms; no se actualiza la dependencia. Los cambios en el instalador necesitan confirmación real en Windows. Consulta MEJORA_403/INFORME.md. Keto con suplemento sustitutivo sigue aplazado por decisión del usuario. No se modifica la exportación PDF.

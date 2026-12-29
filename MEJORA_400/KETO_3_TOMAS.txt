@@ -1,0 +1,28 @@
+OK 2225/3/7 seed 0 241
+OK 2225/3/7 seed 1 101
+OK 2225/3/7 seed 2 143
+OK 2225/3/7 seed 3 88
+OK 2225/3/7 seed 4 105
+OK 2225/3/7 seed 5 127
+OK 2225/3/7 seed 6 133
+OK 2225/3/7 seed 7 84
+OK 2225/3/7 seed 8 79
+OK 2225/3/7 seed 9 85
+OK 2225/3/7 seed 10 134
+OK 2225/3/7 seed 11 74
+OK 2225/3/7 seed 12 82
+OK 2225/3/7 seed 13 114
+OK 2225/3/7 seed 14 95
+OK 2225/3/7 seed 15 208
+OK 2225/3/7 seed 16 76
+OK 2225/3/7 seed 17 72
+OK 2225/3/7 seed 18 89
+OK 2225/3/7 seed 19 94
+OK 2225/3/5 seed 0 60
+OK 2225/3/5 seed 1 52
+OK 2225/3/5 seed 2 56
+OK 2225/3/5 seed 3 57
+OK 2225/3/5 seed 4 50
+OK 1500/3/7 49
+OK 1800/3/7 110
+{"pass":27,"fail":0,"maxHC":25.6,"maxGap":0.03128089887640445,"maxMs":241}

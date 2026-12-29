@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Dieta Fácil 3.0 · Guardar menú</title>
+<style>
+:root{--green:#00462f;--green-dark:#002d23;--green-mid:#087347;--gold:#c99426;--gold-soft:#f7dc8b;--ink:#082d23;--cream:#fffaf0;--shadow:0 18px 55px #0b261d4a}
+*{box-sizing:border-box}html{background:#ecede7}body{margin:0;min-height:100dvh;font-family:Segoe UI,Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#e5eae4,#f8f7ef 42%,#e1e9e0)}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #f0bd3e;outline-offset:3px}
+.stage{position:relative;min-height:100dvh;display:grid;place-items:center;padding:16px;isolation:isolate;overflow:hidden}.stage:before{content:"";position:absolute;inset:-20px;z-index:-1;filter:blur(9px);opacity:.4;background:linear-gradient(90deg,#064a36 0 23%,transparent 23%),repeating-linear-gradient(125deg,#f9f7ef 0 55px,#e6e1d4 57px,#fefdfa 100px);}
+.modal{position:relative;width:min(1370px,100%);border:3px solid #c7982c;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#fffcf7f7,#fdfaf3 48%,#f6f1e6);box-shadow:inset 0 0 0 2px #fff4c1,0 0 0 1px #92701e88,var(--shadow);isolation:isolate}
+.modal:before{content:"";z-index:-1;position:absolute;inset:0;opacity:.7;background:repeating-linear-gradient(130deg,transparent 0 90px,#b6ae9330 92px,transparent 94px,transparent 255px),repeating-linear-gradient(35deg,transparent 0 140px,#d1c8aa20 143px,transparent 147px,transparent 360px),radial-gradient(ellipse at 73% 31%,#fff 0 12%,transparent 70%)}
+.modal:after{content:"";position:absolute;pointer-events:none;left:0;right:0;bottom:0;height:60px;background:linear-gradient(170deg,#dfb341,#fff6c8 22%,#b2851c 30%,#006443 44%,#003e2c);clip-path:polygon(0 18%,22% 100%,78% 100%,100% 18%,100% 100%,0 100%);opacity:.98;z-index:-1}
+.top{display:flex;align-items:center;gap:21px;min-height:83px;padding:12px 24px;color:white;background:linear-gradient(110deg,#006641,#003728 40%,#006343 76%,#003022);border-bottom:4px double #e6c06b;box-shadow:inset 0 2px 0 #f7d875,0 5px 10px #3e3d2e33}
+.brand{display:flex;gap:11px;align-items:center;font:700 clamp(21px,2.3vw,34px)/1 Georgia,'Times New Roman',serif;white-space:nowrap;text-shadow:0 2px #003523}.brand strong{color:#f5c95c}.brand svg{width:47px;height:47px;color:#f7d673;filter:drop-shadow(0 2px 1px #00291f)}
+.gold-rule{background:linear-gradient(90deg,transparent,#ffdb86,transparent);height:2px;flex:1;min-width:15px}.title-top{display:flex;align-items:center;gap:14px;white-space:nowrap;font:700 clamp(23px,2.8vw,39px)/1.1 Georgia,'Times New Roman',serif;text-shadow:0 2px #003627}.title-top svg{width:39px;height:39px;color:#f9d671}.x{margin-left:auto;width:43px;height:43px;flex:none;display:grid;place-items:center;border:2px solid #f6d476;border-radius:12px;background:#003e2d;color:#ffdb87;font-size:33px;line-height:1}.x:hover{background:#10714c}
+.content{padding:22px 29px 39px}.intro{display:grid;grid-template-columns:270px minmax(0,1fr);align-items:center;gap:23px;margin-bottom:21px}.hero-art{display:flex;align-items:center;justify-content:center;color:#bf8b24;min-height:138px;border-right:2px solid #d8a845}.hero-art svg{width:225px;height:139px;filter:drop-shadow(0 3px 1px #997f493d)}.intro h1{margin:0 0 10px;font:700 clamp(36px,4.25vw,59px)/1.09 Georgia,'Times New Roman',serif;letter-spacing:-1px;color:#073522}.intro p{background:linear-gradient(90deg,#f8e8bd,#ffefcd);border-radius:20px;display:inline-block;padding:10px 22px;margin:0;font:600 clamp(17px,2vw,26px)/1.27 Georgia,'Times New Roman',serif;color:#243a2c;box-shadow:inset 0 1px #fff9e7}
+.name-row{display:grid;grid-template-columns:33% 1fr;gap:0;border:2px solid #d4a22f;border-radius:21px;overflow:hidden;min-height:94px;background:linear-gradient(90deg,#006846,#003c2b 45%,#006744);box-shadow:inset 0 3px #ffeda7,0 4px 11px #392c192b;margin-bottom:22px}.name-label{display:flex;gap:14px;align-items:center;padding:14px 22px;font:700 clamp(23px,2.5vw,32px)/1.14 Georgia,'Times New Roman',serif;color:white}.name-label svg{width:49px;height:49px;color:#f5d17b;flex:none}.name-edit{display:flex;align-items:center;gap:8px;margin:9px 9px 9px 0;border-radius:16px;border:2px solid #eed9a2;background:white;box-shadow:inset 0 1px 7px #90826f24;padding:7px 10px}.name-edit input{border:0;background:transparent;width:100%;min-width:0;font:700 clamp(20px,2.3vw,31px)/1.12 Georgia,'Times New Roman',serif;color:#0c271b;outline:none}.clear-name{border-radius:50%;flex:none;background:#00633b;color:white;border:2px solid #e3c477;width:38px;height:38px;display:grid;place-items:center;font-size:29px;line-height:1}.clear-name:hover{background:#00935c}.hint{font-size:12px;margin:-15px 0 18px 34%;color:#516454;min-height:16px}
+.choice{border:2px solid #d0a331;border-radius:23px;background:linear-gradient(137deg,#fffdf8,#faf5ed 65%,#f7f0dc);box-shadow:0 6px 12px #4e42222b;padding:19px 20px 16px;min-height:275px}.choice-grid{display:grid;grid-template-columns:40% 1fr;gap:20px}.existing{padding-right:24px;border-right:1.5px solid #d5a32b}.section-heading{display:flex;align-items:center;gap:13px;padding:6px 12px 7px 8px;font:700 clamp(22px,2.45vw,31px)/1.2 Georgia,'Times New Roman',serif;color:#0a3023;background:linear-gradient(90deg,#f5e0a3,#fff4d7);border-radius:18px;width:fit-content;max-width:100%;margin-bottom:17px}.section-heading svg{width:43px;height:43px;color:#075c3b;flex:none}.details{display:grid;gap:13px;padding:0 6px}.detail{display:flex;align-items:center;gap:12px;font:600 clamp(16px,1.4vw,20px)/1.26 Georgia,'Times New Roman',serif}.detail svg{width:27px;height:27px;color:#006245;flex:none}.detail b{margin-right:4px}.right{padding-left:5px}.right .section-heading{margin-left:14px;margin-bottom:14px}.options{display:grid;gap:13px}.option{position:relative;display:flex;align-items:center;gap:20px;text-align:left;min-height:87px;padding:12px 19px;border:1.6px solid #d6a234;border-radius:17px;background:linear-gradient(125deg,#fffcf9,#fdf9ed);box-shadow:0 3px 6px #463b1f25;cursor:pointer;color:#0e3024}.option:hover{background:#f1f9eb}.option:has(input:checked){border:2.5px solid #087f39;background:linear-gradient(90deg,#e7f8d9,#f3fbe9);box-shadow:0 0 0 2px #d3ecbf}.option input{appearance:none;flex:none;margin:0;width:30px;height:30px;border:2px solid #85651d;border-radius:50%;background:#fffef8;display:grid;place-items:center;cursor:pointer}.option input:checked{border:2px solid #05663b;background:radial-gradient(circle,#077f40 0 45%,#fffdf8 49% 100%)}.option-icon{color:#046c42;flex:none;width:52px;height:51px}.option strong{font:700 clamp(21px,2.3vw,29px)/1.15 Georgia,'Times New Roman',serif;display:block}.option small{font-size:clamp(12px,1.22vw,17px);line-height:1.3;display:block;margin-top:4px;color:#33443a}.new-summary{display:grid;grid-template-columns:58px 1fr;align-items:center;gap:13px;background:#f1f7e9;border:1px solid #c1d3ad;padding:17px 18px;border-radius:17px;font-size:18px;line-height:1.45;max-width:820px;margin:8px auto 0}.new-summary svg{width:55px;height:55px;color:#08724a}.new-summary strong{display:block;font:700 24px Georgia,serif;margin-bottom:5px}.new-summary{width:min(820px,100%);text-align:left;color:var(--ink);font-family:inherit;cursor:pointer}.new-summary:hover{background:#e8f4dc;border-color:#20834f;box-shadow:0 3px 14px #1156372d}.new-summary:focus-visible{outline:3px solid #d5a12b;outline-offset:3px}.new-summary:disabled{opacity:.55;cursor:not-allowed}.new-summary-cta{display:block;margin-top:8px;font-size:15px;font-weight:700;color:#08734b}
+.notice{margin:13px 8px 0;min-height:30px;font-size:14px;color:#9a4d17;text-align:center;line-height:1.3}.notice.success{color:#06603f}.actions{display:flex;align-items:center;justify-content:center;gap:24px;margin:6px 0 0;position:relative;z-index:2}.action{display:flex;align-items:center;justify-content:center;gap:14px;min-width:290px;min-height:71px;padding:12px 22px;border:2px solid #c99522;border-radius:999px;background:linear-gradient(#fffdf4,#f4ecda);color:#172f21;font:700 clamp(23px,2.4vw,31px)/1 Georgia,'Times New Roman',serif;box-shadow:inset 0 0 0 2px #fff3cb,0 5px 9px #40321d35}.action svg{width:34px;height:34px}.action:hover{filter:brightness(1.04)}.action.primary{background:linear-gradient(#009b5b,#006841 49%,#003e2d);color:white;border-color:#d4a431;box-shadow:inset 0 3px #9ce0b4,0 5px 9px #34280f40}.action.primary:disabled{cursor:not-allowed;opacity:.53;filter:saturate(.5)}.action.primary svg{color:#f7d179}
+.demo-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 15px 10px;font-size:12px;color:#536858}.demo-bar button{border:0;background:none;color:#075d3f;text-decoration:underline;padding:4px;font-size:12px}.demo-bar button:hover{color:#002e21}.toast{position:fixed;top:22px;right:22px;z-index:50;width:min(430px,calc(100vw - 44px));border:1px solid #d1a03b;border-radius:16px;padding:15px 18px;background:#f5ffed;color:#08442b;box-shadow:0 10px 32px #15322240;display:none;font-size:15px;line-height:1.45}.toast.show{display:block}.toast.error{background:#fff4e4;color:#8c361a}
+.closed{display:none;width:min(570px,100%);background:#fffdf6;border:2px solid #d7aa37;border-radius:25px;padding:32px;box-shadow:var(--shadow);text-align:center}.closed h2{font:700 32px Georgia,serif;margin:0 0 13px}.closed p{font-size:16px;line-height:1.5}.closed button{background:#005a3b;color:white;padding:13px 25px;border-radius:30px;border:2px solid #d1a22d}.stage[data-closed="true"] .modal{display:none}.stage[data-closed="true"] .closed{display:block}
+.sr{position:absolute;white-space:nowrap;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}
+@media(max-width:1100px){.stage{padding:8px}.top{min-height:72px;padding:8px 15px;gap:10px}.brand{font-size:23px}.brand svg{width:37px;height:37px}.title-top{font-size:27px}.title-top svg{width:29px;height:29px}.gold-rule{display:none}.x{width:37px;height:37px;font-size:27px}.content{padding:14px 17px 31px}.intro{grid-template-columns:175px 1fr;gap:15px;margin-bottom:13px}.hero-art svg{width:157px;height:104px}.hero-art{min-height:102px}.intro h1{font-size:39px;margin-bottom:7px}.intro p{font-size:18px;padding:8px 13px}.name-row{min-height:74px;margin-bottom:14px}.name-label{padding:10px 12px;font-size:24px}.name-label svg{width:36px;height:36px}.name-edit{margin:6px 6px 6px 0}.name-edit input{font-size:22px}.choice{padding:12px;min-height:230px}.choice-grid{gap:12px}.existing{padding-right:14px}.section-heading{font-size:23px;gap:7px;margin-bottom:12px}.section-heading svg{width:34px;height:34px}.details{gap:10px}.detail{font-size:16px}.detail svg{width:24px;height:24px}.option{min-height:73px;padding:9px 12px;gap:10px}.option strong{font-size:23px}.option small{font-size:12px}.option-icon{width:39px;height:39px}.option input{width:26px;height:26px}.actions{gap:13px}.action{min-height:58px;min-width:225px;font-size:23px}.action svg{width:28px;height:28px}.demo-bar{font-size:11px}}
+@media(max-width:750px){.top{flex-wrap:wrap;justify-content:center}.brand{font-size:20px}.title-top{font-size:22px}.top .x{margin-left:auto}.content{padding:13px 11px 25px}.intro{grid-template-columns:90px 1fr;gap:10px}.hero-art svg{width:84px;height:84px}.intro h1{font-size:27px}.intro p{font-size:14px}.name-row{grid-template-columns:1fr}.name-label{font-size:21px;justify-content:center;padding:7px}.name-edit{margin:0 7px 7px;min-height:46px}.hint{margin:2px 5px 11px}.choice-grid{grid-template-columns:1fr}.existing{padding:0 0 13px;border:0;border-bottom:1px solid #d6ac4b}.right{padding:0}.right .section-heading{margin:10px 0}.option{min-height:65px}.section-heading{font-size:21px}.detail{font-size:15px}.actions{flex-direction:column;gap:10px}.action{width:100%;max-width:440px}.demo-bar{padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<defs>
+<symbol id="logo" viewBox="0 0 50 50"><path d="M23 14C16 7 6 13 6 23c0 15 18 24 20 25C39 40 45 29 43 19c-1-11-13-15-20-5Z" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/><path d="M24 16c1-7 6-12 13-13-1 7-7 11-13 13M22 17C17 7 12 6 8 6c3 8 7 12 14 11" fill="#f1d384" stroke="currentColor" stroke-width="1.5"/><path d="M22 19c1-6 4-9 6-12" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="save" viewBox="0 0 48 48"><path d="M7 5h30l6 6v32H7Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M14 5v14h21V5M15 43V28h20v15" fill="none" stroke="currentColor" stroke-width="3"/><rect x="27" y="8" width="5" height="8" rx="1" fill="currentColor"/></symbol>
+<symbol id="cross" viewBox="0 0 48 48"><path d="M11 11L37 37M37 11L11 37" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="tag" viewBox="0 0 48 48"><path d="M7 21V7h15l20 20-15 15L7 22Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="17" cy="16" r="3.2" fill="currentColor"/></symbol>
+<symbol id="folder" viewBox="0 0 48 48"><path d="M4 15V9h14l6 6h20v26H4Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M4 19h40" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="refresh" viewBox="0 0 48 48"><path d="M37 14A17 17 0 0 0 10 19M10 8v12h12M11 34a17 17 0 0 0 27-5m0 12V29H26" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="copy" viewBox="0 0 48 48"><rect x="6" y="13" width="26" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 12V7h26v27h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="cal" viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="33" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 22h38M14 4v13m20-13v13M15 30h7m5 0h7M15 37h7" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+<symbol id="utensil" viewBox="0 0 48 48"><path d="M8 5v15c0 7 12 7 12 0V5M14 5v36M32 42V6c-10 8-11 21 0 22h5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="target" viewBox="0 0 48 48"><circle cx="22" cy="27" r="17" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="27" r="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="27" r="2.7" fill="currentColor"/><path d="m22 27 19-20m-1 0V3m0 4h6" stroke="currentColor" stroke-width="2.5"/></symbol>
+<symbol id="chef" viewBox="0 0 230 145">
+<g fill="none" stroke="#ac7819" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M18 68Q4 50 17 32q10-13 25-7Q47 5 72 10q19 0 24 18 21-4 30 14 8 17-9 30v35H29V74Q20 74 18 68Z" fill="#fff8df"/>
+<path d="M32 88h81M37 103h71"/>
+<rect x="132" y="29" width="76" height="102" rx="7" fill="#fbf5d6"/><path d="M154 28v-8m33 8v-8"/><rect x="143" y="47" width="15" height="15" rx="2"/><path d="m146 54 5 5 10-13" stroke="#007349" stroke-width="4"/><path d="M168 54h29M143 79h15m-12 6 5 5 10-14" stroke="#007349" stroke-width="4"/><path d="M168 83h29M144 109h15m-12 6 5 5 10-14" stroke="#007349" stroke-width="4"/><path d="M168 114h29"/>
+</g><path d="M0 126q19-30 43-17-8 25-43 17M26 140q20-28 45-23-9 26-45 23" fill="#2c8850" stroke="#066444" stroke-width="2"/><path d="M18 137q13-16 27-22" stroke="#d6a632" stroke-width="2" fill="none"/>
+</symbol>
+</defs></svg>
+<main class="stage" id="stage" data-closed="false">
+<section class="modal" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+<header class="top">
+ <div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg><span>Dieta Fácil <strong>3.0</strong></span></div>
+ <span class="gold-rule"></span>
+ <div class="title-top" id="dialog-title"><svg aria-hidden="true"><use href="#save"/></svg> Guardar menú</div>
+ <span class="gold-rule"></span>
+ <button type="button" class="x" id="x" aria-label="Cancelar y cerrar">×</button>
+</header>
+<div class="content">
+ <div class="intro"><div class="hero-art"><svg aria-hidden="true"><use href="#chef"/></svg></div><div><h1>Guardar menú</h1><p>Guarda tu plan de alimentación para utilizarlo cuando quieras.</p></div></div>
+ <div class="name-row"><label class="name-label" for="menuName"><svg aria-hidden="true"><use href="#tag"/></svg> Nombre del menú</label><div class="name-edit"><input type="text" id="menuName" maxlength="72" autocomplete="off" value="Mi menú semanal 1" aria-describedby="nameHelp"/><button type="button" class="clear-name" id="clearName" title="Borrar el nombre" aria-label="Borrar nombre">×</button></div></div>
+ <div class="hint" id="nameHelp">Introduce un nombre que te permita reconocer este menú más adelante.</div>
+ <div class="choice" id="existingSection">
+ <div class="choice-grid">
+ <section class="existing" aria-label="Menú guardado actual"><div class="section-heading"><svg aria-hidden="true"><use href="#folder"/></svg>Este menú ya existe</div>
+  <div class="details"><div class="detail"><svg aria-hidden="true"><use href="#cal"/></svg><span><b>Nombre:</b> <span id="originalName">Mi menú semanal 1</span></span></div><div class="detail"><svg aria-hidden="true"><use href="#utensil"/></svg><span><b>Modalidad:</b> <span id="originalMode">Por recetas</span></span></div><div class="detail"><svg aria-hidden="true"><use href="#target"/></svg><span><b>Objetivo:</b> <span id="originalGoal">Perder peso</span></span></div><div class="detail"><svg aria-hidden="true"><use href="#cal"/></svg><span><b>Guardado:</b> <span id="originalDate">24/11/2026</span></span></div></div>
+ </section>
+ <section class="right" aria-label="Forma de guardar"><div class="section-heading">¿Qué quieres hacer?</div>
+  <fieldset class="options" style="border:0;padding:0;margin:0" aria-label="Elige cómo guardar el menú">
+   <label class="option"><input type="radio" name="saveMode" value="update" aria-describedby="descUpdate"/><svg class="option-icon" aria-hidden="true"><use href="#refresh"/></svg><span><strong>Actualizar menú existente</strong><small id="descUpdate">Se reemplazará por la versión actual.</small></span></label>
+   <label class="option"><input type="radio" name="saveMode" value="copy" aria-describedby="descCopy"/><svg class="option-icon" aria-hidden="true"><use href="#copy"/></svg><span><strong>Guardar como copia nueva</strong><small id="descCopy">Se creará un menú nuevo conservando el original.</small></span></label>
+  </fieldset>
+ </section></div></div>
+ <div class="choice" id="newSection" hidden><button type="button" class="new-summary" id="saveNewNow" title="Guardar este menú en Mi biblioteca" aria-label="Guardar este menú nuevo en Mi biblioteca"><svg aria-hidden="true"><use href="#save"/></svg><span><strong>Guardar un menú nuevo</strong>El menú se guardará con el nombre indicado y podrá recuperarse desde «Mis menús guardados».<span class="new-summary-cta">Pulsa aquí para guardarlo ahora.</span></span></button></div>
+ <div id="feedback" class="notice" aria-live="polite"></div>
+ <div class="actions"><button type="button" class="action" id="cancel"><svg aria-hidden="true"><use href="#cross"/></svg>Cancelar</button><button type="button" class="action primary" id="saveBtn"><svg aria-hidden="true"><use href="#save"/></svg>Guardar</button></div>
+ <div class="demo-bar"><span>Prototipo HTML independiente · Los datos mostrados son de ejemplo.</span><button type="button" id="toggleMode">Probar guardado de un menú nuevo</button></div>
+</div>
+</section>
+<section class="closed" aria-live="polite"><h2>Ventana cerrada</h2><p>En la aplicación Windows regresarás a la pantalla anterior sin realizar ningún cambio.</p><button id="reopen" type="button">Volver a abrir</button></section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+'use strict';
+const STORAGE_KEY='dietaFacil3_GuardarMenu_PROTOTIPO_v1';
+const ORIGINAL={id:'ejemplo-001',name:'Mi menú semanal 1',modality:'Por recetas',goal:'Perder peso',days:7,savedAt:'24/11/2026'};
+const $=id=>document.getElementById(id);
+let context='existing';let optionsChosen='';let copyNameSuggested=false;
+function getLibrary(){try{const arr=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(arr)?arr:[]}catch{return []}}
+function writeLibrary(arr){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(arr))}catch{showFeedback('Este navegador no permite guardar datos locales. El diseño sigue disponible, pero los cambios de prueba no persistirán.',true);return false}return true}
+function clean(s){return String(s||'').trim().replace(/\s+/g,' ')}
+function uniqueName(base){const existing=[ORIGINAL,...getLibrary()].map(x=>x.name.toLocaleLowerCase('es'));let candidate=base+' (copia)',n=2;while(existing.includes(candidate.toLocaleLowerCase('es'))){candidate=base+' (copia '+n+')';n++}return candidate}
+function showFeedback(text,error=false){$('feedback').textContent=text;$('feedback').classList.toggle('success',!error);$('feedback').style.color=error?'#9a371c':'#07613b'}
+function showToast(text,error=false){const t=$('toast');t.textContent=text;t.className='toast show'+(error?' error':'');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.className='toast',6200)}
+function modeSelected(){return document.querySelector('input[name="saveMode"]:checked')?.value||''}
+function sync(){const existing=context==='existing';$('existingSection').hidden=!existing;$('newSection').hidden=existing;$('toggleMode').textContent=existing?'Probar guardado de un menú nuevo':'Volver al ejemplo de menú recuperado';const valid=!!clean($('menuName').value)&&(existing?!!modeSelected():true);$('saveBtn').disabled=!valid;$('saveNewNow').disabled=!valid}
+function reset(selectedContext='existing'){
+ context=selectedContext;optionsChosen='';copyNameSuggested=false;$('menuName').value=selectedContext==='existing'?ORIGINAL.name:'';
+ for(const el of document.querySelectorAll('input[name="saveMode"]'))el.checked=false;
+ showFeedback('');sync();
+}
+function choiceChanged(){const m=modeSelected();if(m==='copy'){
+   const current=clean($('menuName').value);
+   if(!current || current===ORIGINAL.name || copyNameSuggested){$('menuName').value=uniqueName(ORIGINAL.name);copyNameSuggested=true;}
+ }else if(m==='update' && copyNameSuggested){$('menuName').value=ORIGINAL.name;copyNameSuggested=false;}
+ optionsChosen=m;showFeedback('');sync();
+}
+function persist(){
+ const newName=clean($('menuName').value);if(!newName){showFeedback('Escribe un nombre para el menú.',true);$('menuName').focus();return}
+ const lib=getLibrary();const today=new Intl.DateTimeFormat('es-ES').format(new Date());
+ if(context==='existing'){
+   const m=modeSelected();if(!m){showFeedback('Selecciona si quieres actualizar el existente o guardar una copia nueva.',true);return}
+   const others=lib.filter(x=>x.id!==ORIGINAL.id);const duplicate=others.some(x=>x.name.toLocaleLowerCase('es')===newName.toLocaleLowerCase('es'));
+   if(m==='copy' && (duplicate||newName.toLocaleLowerCase('es')===ORIGINAL.name.toLocaleLowerCase('es'))){showFeedback('La copia necesita un nombre diferente al de otro menú guardado.',true);$('menuName').focus();return}
+   if(m==='update' && duplicate){showFeedback('Ya existe otro menú con ese nombre.',true);$('menuName').focus();return}
+   const record={...ORIGINAL,id:m==='update'?ORIGINAL.id:'copia-'+Date.now(),name:newName,savedAt:today,kind:m};
+   const filtered=lib.filter(x=>x.id!==record.id);filtered.push(record);
+   if(writeLibrary(filtered)){
+      const msg=m==='update'?'Menú existente actualizado (demostración).':'Copia nueva guardada; el menú original se conserva (demostración).';
+      showFeedback(msg);showToast(msg);
+      window.dispatchEvent(new CustomEvent('dietafacil:menu-guardado-demo',{detail:{mode:m,menu:{...record}}}));
+   }
+ }else{
+   if([ORIGINAL,...lib].some(x=>x.name.toLocaleLowerCase('es')===newName.toLocaleLowerCase('es'))){showFeedback('Ya existe un menú con ese nombre. Elige uno diferente.',true);$('menuName').focus();return}
+   const record={id:'nuevo-'+Date.now(),name:newName,modality:'Por recetas',goal:'Perder peso',days:7,savedAt:today,kind:'new'};
+   if(writeLibrary([...lib,record])){
+     const msg='Menú nuevo guardado (demostración).';showFeedback(msg);showToast(msg);
+     window.dispatchEvent(new CustomEvent('dietafacil:menu-guardado-demo',{detail:{mode:'new',menu:{...record}}}));
+   }
+ }
+}
+function close(){ $('stage').dataset.closed='true';$('reopen').focus() }
+$('toggleMode').addEventListener('click',()=>reset(context==='existing'?'new':'existing'));
+$('clearName').addEventListener('click',()=>{$('menuName').value='';copyNameSuggested=false;showFeedback('');sync();$('menuName').focus()});
+$('menuName').addEventListener('input',()=>{copyNameSuggested=false;showFeedback('');sync()});
+for(const el of document.querySelectorAll('input[name="saveMode"]'))el.addEventListener('change',choiceChanged);
+$('saveNewNow').addEventListener('click',()=>{if(!$('saveBtn').disabled)$('saveBtn').click()});$('saveBtn').addEventListener('click',persist);$('cancel').addEventListener('click',close);$('x').addEventListener('click',close);$('reopen').addEventListener('click',()=>{$('stage').dataset.closed='false';$('menuName').focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('stage').dataset.closed==='false')close()});
+$('originalName').textContent=ORIGINAL.name;$('originalMode').textContent=ORIGINAL.modality;$('originalGoal').textContent=ORIGINAL.goal;$('originalDate').textContent=ORIGINAL.savedAt;
+reset();
+// API de demostración: la integración real recibirá un menú del motor nutricional.
+window.DietaFacilGuardarMenuDemo={setContext(info){if(!info||!['new','existing'].includes(info.type))return;reset(info.type);if(info.name)$('menuName').value=String(info.name);sync()},getDemoLibrary:()=>[...getLibrary()],resetDemoLibrary(){try{localStorage.removeItem(STORAGE_KEY)}catch{};reset()}};
+})();
+</script>
+<script>window.DF3_MODAL="guardar";</script><script src="../puente.js"></script></body>
+</html>

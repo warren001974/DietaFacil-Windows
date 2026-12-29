@@ -1,0 +1,6 @@
+OK renderizado y escape HTML
+OK impresión parcial
+OK seleccionar todo e impresión completa
+OK persistencia
+OK desmarcar y borrar
+5 pruebas de vista con DOM simulado superadas.

@@ -1,0 +1,8 @@
+Cambios 3.9.0
+- Generador deportivo original conservado; solo cambia presentación de cantidades.
+- Recetas: exclusión de cuscús, burritos, hummus, tofu, tempeh, quinoa, chía, crema de cacahuete y tortillas de trigo; menor prioridad de preparaciones deportivas y pescados/carnes de mayor coste en económicas. Coste cualitativo, no precios verificados.
+- Penalización adicional de repetición de familias y grupos.
+- Más equivalencias domésticas en recetas, alimentos y Keto. Son aproximadas; se mantienen gramos de cálculo, no se redondean cantidades internas adicionales. Si no existe equivalencia fiable se mantienen gramos.
+- SQLite y catálogo original intactos; suplementos, interfaz y persistencia sin cambios.
+- Pruebas Node: sintaxis correcta; medidas 978 ingredientes, 769 convertidos, 1028 cantidades ajustadas comprobadas, 40 comidas y 5 alternativas; matriz 30/31, falla económicas 2800 kcal/3 tomas.
+- No compilado ni probado en Windows/WebView2; no validación clínica ni de alérgenos. Los resultados de versiones previas son históricos.

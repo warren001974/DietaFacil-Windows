@@ -1,0 +1,86 @@
+rapidas [
+  {
+    nombre: 'Yogur con fresas y almendras',
+    cantidades: [
+      '≈ 1 yogur natural (125 g)',
+      '≈ 1 ½ puñados grandes de fresas (150 g)',
+      '≈ ½ puñado pequeño de almendras (15 g)',
+      '≈ 8 ½ cucharadas soperas de avena (85 g · seca)'
+    ]
+  },
+  {
+    nombre: 'Ensalada de tomate, mozzarella y pan',
+    cantidades: [
+      '≈ 1 ½ tomate de tamaño mediano (200 g)',
+      '≈ 3 ½ porciones de mozzarella (100 g)',
+      '≈ 3 ½ rebanadas de pan integral (120 g)',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  },
+  {
+    nombre: 'Yogur con kiwi y cereales',
+    cantidades: [
+      'Yogur natural: 150 g',
+      '1 kiwi (90 g)',
+      '≈ 1 vaso de copos de maíz sin azúcares añadidos (30 g)'
+    ]
+  },
+  {
+    nombre: 'Ensalada de pasta con pollo',
+    cantidades: [
+      '≈ 1 vaso de pasta en seco (80 g · seca)',
+      '≈ 1 ración de pollo (140 g)',
+      'Tomate: 100 g',
+      '≈ ½ pepino de tamaño mediano (80 g)',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  }
+]
+tradicionales [
+  {
+    nombre: 'Mollete con jamón y tomate',
+    cantidades: [
+      '≈ 1 ½ molletes medianos (120 g)',
+      '≈ 2 lonchas de jamón serrano (35 g)',
+      '≈ ½ tomate de tamaño mediano (80 g)',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  },
+  {
+    nombre: 'Pimientos rellenos de carne y arroz',
+    cantidades: [
+      '≈ 1 ½ pimiento de tamaño mediano (220 g)',
+      'Carne picada de ternera: 160 g',
+      '≈ ⅓ vaso de arroz en seco (50 g · seco)',
+      '≈ ½ vaso de tomate triturado (100 g)',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  },
+  {
+    nombre: 'Macedonia de fruta de temporada + Yogur natural',
+    cantidades: [
+      'Manzana: 100 g',
+      '≈ ½ naranja de tamaño mediano (100 g)',
+      'Pera: 100 g',
+      '≈ ¼ vaso de zumo de naranja (50 ml)',
+      '≈ 1 yogur natural (125 g) · acompañamiento'
+    ]
+  },
+  {
+    nombre: 'Tortilla de ajos tiernos',
+    cantidades: [
+      '2 huevos (100 g)',
+      'Ajos tiernos: 100 g',
+      '≈ 3 rebanadas de pan (110 g)',
+      'Tomate: 100 g',
+      '≈ 1 ½ cucharadas rasas de aceite de oliva (15 g)'
+    ]
+  }
+]
+{
+  "items": 978,
+  "converted": 803,
+  "adjusted": 1028,
+  "meals": 40,
+  "alternatives": 4
+}

@@ -1,0 +1,13 @@
+SQLite: 237 fichas, 236 completas en energía y macros; inactiva: ['sourdough_bread']
+Fibra conocida: 106 HC disponibles conocidos: 43 aprobaciones de producción: 0
+Catálogos: 335 referencias; 317 con energía/macros; 18 sin datos, no habilitadas: caesar_dressing, cream, dark_chocolate, dried_mushrooms, goat_cheese, granola, hake_roe, mackerel, mixed_fruit, mixed_nuts, mixed_seeds, nora, pork_lean, pumpkin_soup, seeds, sourdough_bread, turkey_bacon, white_wine
+183 referencias históricas con macros coinciden con la base (<0,1 por 100 g/ml)
+207 recetas exportadas: 978/978 cálculos de ingredientes concordantes (<0,01)
+207/207 sumas por receta coherentes (<0,1)
+Keto: 80/80 recetas con kcal, proteína y HC disponibles coherentes (<0,01); no se inventan grasas o fibra ausentes.
+Keto: grasas con intervalo: 14 fibra ausente: 8
+Alertas orientativas 4-4-9 (>35 kcal y >25%); NO equivalen a error (fibra/alcohol/factores energéticos):
+white_wine 69.0 66.2 https://www.matvaretabellen.no/en/wine-white-dry-12-vol-alcohol/
+df_cond_canela 261.0 -102.67 FatSecret; referencia recogida en conversación, no recotejada https://www.fatsecret.com.mx/calor%C3%ADas-nutrici%C3%B3n/gen%C3%A9rico/canela
+df_cond_pimenton 289.0 -109.55 FatSecret; referencia recogida en conversación, no recotejada (paprika)
+CONTROL INTERNO COMPLETADO; no valida etiquetas ni fuentes externas ni certifica seguridad clínica.

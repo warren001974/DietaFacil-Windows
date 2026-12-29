@@ -1,0 +1,22 @@
+OK: Firma original coincide con el perfil empleado
+OK: Cambio de calorías detectado antes de guardar o imprimir
+OK: Cambio de peso y restricciones detectado
+OK: Cambio del número de tomas y suplementos detectado
+OK: Orden equivalente de las restricciones no anula el menú
+OK: Ayuno por recetas: guarda, importa y recupera su submodo
+OK: Ayuno por alimentos: guarda, importa y recupera su submodo
+OK: Compra sin suplementos agrega todos los alimentos
+OK: Compra con proteína extra incluye sección sin inventar dosis
+OK: Creatina sola en Keto aparece sin gramos asignados
+OK: Importación válida de recetas, alimentos y Keto
+OK: Importación de menú anterior sin firma se migra con las opciones guardadas
+OK: Se rechazan calorías del objetivo alteradas
+OK: Se rechazan ingredientes inexistentes
+OK: Se rechazan gramos negativos o infinitos
+OK: Se rechazan totales nutricionales incoherentes
+OK: Se rechazan orígenes falsificados y menús de ejemplo
+OK: Se rechazan versiones de copia incompatibles
+OK: Se rechaza ayuno con horario inconsistente
+OK: Lote inválido rechazado sin devolver importación parcial
+
+20 pruebas de corrección superadas.
