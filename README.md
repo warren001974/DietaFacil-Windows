@@ -13,6 +13,22 @@ Aplicación gratuita y de código abierto para generar dietas semanales sencilla
 [Descargar aplicación APK para Android](https://github.com/warren001974/DietaFacil-Android/releases/tag/v1.0.2)
 
 [Acceder al código fuente de Android](https://github.com/warren001974/DietaFacil-Android)
+## 📸 Capturas de la aplicación
+
+### Inicio y perfil
+![Inicio y perfil](capturas/01-inicio.webp)
+
+### Objetivo diario
+![Objetivo diario](capturas/02-objetivo.webp)
+
+### Configuración de la dieta
+![Configuración](capturas/03-configuracion.webp)
+
+### Colección de recetas
+![Tipo de recetas](capturas/06-tipo-recetas.webp)
+
+### Lista de la compra
+![Lista de la compra](capturas/05-compra.webp)
 
 ## Funcionalidades
 
