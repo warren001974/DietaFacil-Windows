@@ -1,43 +1,88 @@
-# Dieta Fácil Windows
+# 🌿 Dieta Fácil Windows
 
-Versión de referencia: **4.0.3**. Herramienta de planificación de alimentación cotidiana, basada en recetas, alimentos y cantidades prácticas.
+Aplicación gratuita y de código abierto para generar dietas semanales sencillas, económicas y personalizadas.
 
-## Funciones
+## 📥 Descargar Dieta Fácil
 
-- Estimación de calorías y objetivos diarios para adultos.
-- Planificación semanal por recetas o alimentos, ayuno y Keto.
-- Configuración de suplementos y exclusiones.
-- Biblioteca de menús, lista de compra e impresión.
-- Funcionamiento local del motor nutricional.
+### 💻 Windows 4.0.3 — Versión estable
 
-## Compilación
+[Descargar instalador EXE para Windows](https://github.com/warren001974/DietaFacil-Windows/releases/tag/v4.0.3)
 
-Requisitos: Windows x64, SDK .NET 10 e Inno Setup para crear el instalador.
+### 📱 Android 1.0.2 — Versión preliminar
 
-1. Ejecuta `01_CREAR_INSTALADOR_WINDOWS.cmd`.
-2. Prueba `SALIDA_PUBLICACION/DietaFacil.exe`.
-3. El instalador se genera en `INSTALADORES/`.
+[Descargar aplicación APK para Android](https://github.com/warren001974/DietaFacil-Android/releases/tag/v1.0.2)
 
-El bootstrapper de WebView2 se ha retirado de esta copia; el script existente intenta obtenerlo desde Microsoft si falta. Consulta `00_LEEME_PRIMERO.txt`. Para revisar la entrega sin compilar, ejecuta `python Herramientas/Verificar-Entrega-403.py`.
+[Acceder al código fuente de Android](https://github.com/warren001974/DietaFacil-Android)
 
-## Código y datos
+## Funcionalidades
 
-El código web y los catálogos se encuentran en `DietaFacil.Windows/Content/` y `DietaFacil.sqlite`. No se han alterado los cálculos, las pantallas ni los datos nutricionales para preparar esta copia.
+- 237 alimentos y 734 recetas.
+- Cálculo de calorías y macronutrientes.
+- Generación de dietas semanales personalizadas.
+- Recetas sencillas, económicas y tradicionales.
+- Dietas por alimentos.
+- Ayuno intermitente.
+- Dieta Keto.
+- Suplementación configurable.
+- Exclusiones alimentarias.
+- Sustitución de comidas.
+- Aprovechamiento semanal de alimentos.
+- Lista de la compra optimizada.
+- Medidas caseras.
+- Biblioteca de menús guardados.
+- Exportación PDF.
+- Funcionamiento sin conexión a Internet.
 
-## Limitaciones
+## 🛠️ Compilación
 
-Valores estimados y orientativos: no sustituye la atención de profesionales sanitarios ni garantiza ausencia de alérgenos. Se mantienen los bloqueos conocidos en algunas configuraciones de Keto con suplementos sustitutivos. En Android quedan pendientes la validación real de PDF y del botón Atrás y el mecanismo de compartir directo.
+Requisitos:
 
-## Colaboración y licencias
+- Windows x64.
+- SDK .NET 10.
+- Inno Setup.
 
-## Colaboración y licencias
+Descarga el código fuente, descomprime el proyecto y ejecuta:
 
-El código fuente propio de Dieta Fácil se distribuye bajo la licencia MIT.
+`01_CREAR_INSTALADOR_WINDOWS.cmd`
 
-Cualquier desarrollador puede descargarlo, utilizarlo, modificarlo, mejorarlo y redistribuirlo respetando dicha licencia.
+El instalador se generará en la carpeta INSTALADORES.
 
-Las contribuciones y propuestas de mejora son bienvenidas mediante Issues y Pull Requests.
+## Tecnologías utilizadas
 
-Los recursos gráficos, datos nutricionales y componentes de terceros están sujetos a sus respectivas licencias y derechos de autor. Sus condiciones de redistribución están pendientes de verificar.
+- C#
+- .NET
+- HTML
+- CSS
+- JavaScript
+- SQLite
+- WebView2
 
-Consulta los archivos LICENSE, CONTRIBUTING.md y CHANGELOG.md para más información.
+## 🚀 ¡Trastea, modifica y mejora Dieta Fácil!
+
+Dieta Fácil nace como un proyecto abierto y colaborativo.
+
+Puedes descargar el código, experimentar, modificarlo, mejorar el motor nutricional, cambiar el diseño, añadir funcionalidades o crear tu propia versión.
+
+Todas las aportaciones son bienvenidas.
+
+Puedes comunicar errores mediante Issues y proponer mejoras mediante Pull Requests.
+
+¡Libertad para crear, aprender y compartir!
+
+## Licencia MIT
+
+El código fuente propio se distribuye bajo licencia MIT.
+
+Los recursos gráficos, datos nutricionales y componentes de terceros están sujetos a sus respectivas licencias. Sus derechos de redistribución están pendientes de verificar.
+
+## Aviso
+
+Los valores nutricionales son orientativos. La aplicación no sustituye el asesoramiento de un profesional sanitario ni garantiza la ausencia de alérgenos.
+
+Algunas configuraciones extremas y combinaciones Keto con suplementos sustitutivos pueden impedir la generación de dietas.
+
+## Autor
+
+jaime retro — 2026
+
+Proyecto gratuito y abierto a la colaboración.
