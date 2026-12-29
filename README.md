@@ -2,8 +2,6 @@
 
 Versión de referencia: **4.0.3**. Herramienta de planificación de alimentación cotidiana, basada en recetas, alimentos y cantidades prácticas.
 
-> **Copia local de preparación. No publicar ni redistribuir todavía.** Está pendiente el inventario de derechos de imágenes, catálogos y otros contenidos. La intención es ofrecer el código propio bajo MIT una vez confirmado su alcance; esta copia no concede licencias nuevas.
-
 ## Funciones
 
 - Estimación de calorías y objetivos diarios para adultos.
@@ -32,4 +30,14 @@ Valores estimados y orientativos: no sustituye la atención de profesionales san
 
 ## Colaboración y licencias
 
-Consulta `CONTRIBUTING.md`, `CHANGELOG.md` y `docs/PUBLICACION_PENDIENTE.md`. No se aporta una licencia global ni se autoriza el uso de recursos de terceros sin comprobar las condiciones aplicables.
+## Colaboración y licencias
+
+El código fuente propio de Dieta Fácil se distribuye bajo la licencia MIT.
+
+Cualquier desarrollador puede descargarlo, utilizarlo, modificarlo, mejorarlo y redistribuirlo respetando dicha licencia.
+
+Las contribuciones y propuestas de mejora son bienvenidas mediante Issues y Pull Requests.
+
+Los recursos gráficos, datos nutricionales y componentes de terceros están sujetos a sus respectivas licencias y derechos de autor. Sus condiciones de redistribución están pendientes de verificar.
+
+Consulta los archivos LICENSE, CONTRIBUTING.md y CHANGELOG.md para más información.
